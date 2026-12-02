@@ -1,0 +1,105 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..bcc3cc1 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2930,6 +2930,11 @@ class Option(Parameter):
+                                parameter will be pulled from an environment
+                                variable in case a prefix is defined on the
+                                context.
++    :param envvar_file_suffix: suffix appended to each environment variable name
++        consulted for this option (for example ``"_FILE"``). When the variable
++        ``NAME`` is not set but ``NAME + suffix`` is, its value is read as a path
++        to a file whose content is used as the value. An empty string means
++        ``None``.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+@@ -2979,6 +2984,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    envvar_file_suffix: str | None
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3005,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        envvar_file_suffix: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3060,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.envvar_file_suffix = envvar_file_suffix or None
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3562,6 +3570,9 @@ class Option(Parameter):
+ 
+         :meta private:
+         """
++        if self.envvar_file_suffix:
++            return self._resolve_envvar_with_file(ctx)
++
+         rv = super().resolve_envvar_value(ctx)
+ 
+         if rv is not None:
+@@ -3576,6 +3587,54 @@ class Option(Parameter):
+ 
+         return None
+ 
++    def _resolve_envvar_with_file(self, ctx: Context) -> str | None:
++        """Lookup used when :attr:`envvar_file_suffix` is set. For each candidate
++        name, in order, a directly set variable wins; otherwise the variable
++        ``name + envvar_file_suffix`` is read as a file path.
++        """
++        names: list[str] = []
++
++        if self.envvar:
++            if isinstance(self.envvar, str):
++                names.append(self.envvar)
++            else:
++                names.extend(self.envvar)
++
++        if self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name:
++            names.append(f"{ctx.auto_envvar_prefix}_{self.name.upper()}")
++
++        for name in names:
++            rv = os.environ.get(name)
++
++            if rv:
++                return rv
++
++            file_var = f"{name}{self.envvar_file_suffix}"
++            path = os.environ.get(file_var)
++
++            if not path:
++                continue
++
++            try:
++                with open(path, "rb") as f:
++                    content = f.read().decode("utf-8")
++            except (OSError, UnicodeDecodeError) as e:
++                raise BadParameter(
++                    f"Could not read '{path}' given by environment variable {file_var}.",
++                    ctx=ctx,
++                    param=self,
++                ) from e
++
++            if content.endswith("\r\n"):
++                content = content[:-2]
++            elif content.endswith("\n"):
++                content = content[:-1]
++
++            if content:
++                return content
++
++        return None
++
+     def value_from_envvar(self, ctx: Context) -> t.Any:
+         """For :class:`Option`, this method processes the raw environment variable
+         string the same way as :func:`Parameter.value_from_envvar` does.

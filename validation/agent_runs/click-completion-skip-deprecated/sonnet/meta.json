@@ -1,0 +1,5 @@
+{
+ "model": "Claude Sonnet (Claude Code subagent, model alias 'sonnet')",
+ "provenance": "blind attempt: the agent saw only ISSUE.md (= instruction.md) and a clean checkout at base_commit; no tests, no reference solution",
+ "graded_with": "harbor run -a crucible.harbor_agents:PatchReplayAgent"
+}

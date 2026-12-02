@@ -1,0 +1,181 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..7fa766e 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,150 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class DurationInfoDict(ParamTypeInfoDict):
++    min: timedelta | None
++    max: timedelta | None
++
++
++_DURATION_NUMBER = r"([0-9]+(?:\.[0-9]+)?)"
++# Each unit is optional and they must appear in order from largest to
++# smallest. The ``m`` group uses a lookahead so that ``ms`` is not read as
++# minutes followed by a stray ``s``.
++_DURATION_RE = re.compile(
++    rf"(?:{_DURATION_NUMBER}w)?"
++    rf"(?:{_DURATION_NUMBER}d)?"
++    rf"(?:{_DURATION_NUMBER}h)?"
++    rf"(?:{_DURATION_NUMBER}m(?!s))?"
++    rf"(?:{_DURATION_NUMBER}s)?"
++    rf"(?:{_DURATION_NUMBER}ms)?"
++)
++_BARE_NUMBER_RE = re.compile(r"[0-9]+(?:\.[0-9]+)?")
++_DURATION_UNITS = (
++    "weeks",
++    "days",
++    "hours",
++    "minutes",
++    "seconds",
++    "milliseconds",
++)
++
++
++class Duration(ParamType[timedelta]):
++    """Converts duration strings such as ``1h30m`` or ``90s`` to
++    `datetime.timedelta` objects.
++
++    A duration string is one or more ``<amount><unit>`` parts written without
++    spaces, with units ``w`` (weeks), ``d`` (days), ``h`` (hours), ``m``
++    (minutes), ``s`` (seconds) and ``ms`` (milliseconds). Each unit may appear
++    at most once, from largest to smallest. A bare number is a number of
++    seconds. Existing `datetime.timedelta` objects and non-negative ``int`` or
++    ``float`` values are also accepted.
++
++    :param min: The minimum allowed duration, inclusive. ``None`` means no
++        lower bound.
++    :param max: The maximum allowed duration, inclusive. ``None`` means no
++        upper bound.
++
++    .. versionadded:: 8.3
++    """
++
++    name = "duration"
++
++    def __init__(
++        self, min: timedelta | None = None, max: timedelta | None = None
++    ) -> None:
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> DurationInfoDict:
++        return {"min": self.min, "max": self.max, **super().to_info_dict()}
++
++    def __repr__(self) -> str:
++        return "Duration"
++
++    @staticmethod
++    def _parse_string(text: str) -> timedelta | None:
++        text = text.strip()
++
++        try:
++            if _BARE_NUMBER_RE.fullmatch(text):
++                return timedelta(seconds=float(text))
++
++            match = _DURATION_RE.fullmatch(text)
++
++            if match is None or not any(match.groups()):
++                return None
++
++            total = timedelta()
++
++            for amount, unit in zip(match.groups(), _DURATION_UNITS):
++                if amount is not None:
++                    total += timedelta(**{unit: float(amount)})
++
++            return total
++        except OverflowError:
++            return None
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            result = value
++        elif isinstance(value, (int, float)) and not isinstance(value, bool):
++            if value < 0:
++                self.fail(
++                    _("{value!r} is not a valid duration.").format(value=value),
++                    param,
++                    ctx,
++                )
++
++            try:
++                result = timedelta(seconds=value)
++            except (ValueError, OverflowError):
++                self.fail(
++                    _("{value!r} is not a valid duration.").format(value=value),
++                    param,
++                    ctx,
++                )
++        elif isinstance(value, str):
++            parsed = self._parse_string(value)
++
++            if parsed is None:
++                self.fail(
++                    _("{value!r} is not a valid duration.").format(value=value),
++                    param,
++                    ctx,
++                )
++
++            result = parsed
++        else:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        if self.min is not None and result < self.min:
++            self.fail(
++                _(
++                    "{value} is shorter than the minimum duration {min}."
++                ).format(value=str(result), min=str(self.min)),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and result > self.max:
++            self.fail(
++                _("{value} is longer than the maximum duration {max}.").format(
++                    value=str(result), max=str(self.max)
++                ),
++                param,
++                ctx,
++            )
++
++        return result
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):

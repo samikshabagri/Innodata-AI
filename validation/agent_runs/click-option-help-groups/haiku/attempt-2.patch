@@ -1,0 +1,79 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..9582edb 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1294,17 +1294,37 @@ class Command:
+                 formatter.write_text(text)
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes all the options into the formatter if they exist."""
++        """Writes all the options into the formatter if they exist.
++
++        Options without a ``help_group`` go into the ``Options`` section. Options
++        with a ``help_group`` are written into one section per group name, after
++        the ``Options`` section, in the order each group name is first used.
++        """
+         opts = []
++        groups: dict[str, list[tuple[str, str]]] = {}
+         for param in self.get_params(ctx):
++            group = getattr(param, "help_group", None)
++            if group is not None:
++                groups.setdefault(group, [])
++
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
++            if rv is None or isinstance(param, Argument):
++                continue
++
++            if group is None:
+                 opts.append(rv)
++            else:
++                groups[group].append(rv)
+ 
+         if opts:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        for group, rows in groups.items():
++            if rows:
++                with formatter.section(group):
++                    formatter.write_dl(rows)
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -2914,6 +2934,9 @@ class Option(Parameter):
+     :param prompt_required: If set to ``False``, the user will be
+         prompted for input only when the option was specified as a flag
+         without a value.
++    :param help_group: Name of a custom section in the ``--help`` output
++        that this option is listed under, instead of the ``Options``
++        section. Options sharing a group name are listed together.
+     :param hide_input: If this is ``True`` then the input on the prompt
+         will be hidden from the user. This is useful for password input.
+     :param is_flag: forces this option to act as a flag.  The default is
+@@ -2979,6 +3002,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    help_group: str | None
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3023,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3035,8 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        self.help_group = help_group
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:

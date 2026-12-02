@@ -1,0 +1,2239 @@
+{
+ "param_type-01": {
+  "id": "param_type-01",
+  "task_id": "click-duration-param-type",
+  "idea": {
+   "slug": "duration-param-type",
+   "title": "Add a Duration parameter type that converts strings like 1h30m into timedelta",
+   "kind": "feature",
+   "summary": "CLIs often take timeouts, intervals and retention periods. Today every project hand-rolls parsing of values like '90s' or '1h30m'. A built-in click.Duration type would convert compact duration strings (w, d, h, m, s, ms units, decimal amounts, bare numbers as seconds) to datetime.timedelta, with optional min/max bounds and clear error messages.",
+   "public_api": "class click.Duration(ParamType): Duration(min: timedelta | None = None, max: timedelta | None = None); name 'duration'; to_info_dict() adds 'min' and 'max'",
+   "touches": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+   ],
+   "est_lines": 110,
+   "needs_network": false,
+   "novelty_terms": [
+    "Duration",
+    "timedelta"
+   ],
+   "plausibility": 8,
+   "category": "param_type",
+   "id": "param_type-01",
+   "status": "accepted",
+   "reject_reason": null,
+   "novelty_evidence": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "upstream_ref": "origin/main",
+    "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "terms": {
+     "Duration": {
+      "base_source": [],
+      "upstream_source": [],
+      "upstream_changelog": []
+     },
+     "timedelta": {
+      "base_source": [],
+      "upstream_source": [],
+      "upstream_changelog": []
+     }
+    },
+    "novel": true
+   }
+  },
+  "status": "validated",
+  "reject_reason": null,
+  "test_dest": "tests/test_feature_duration_param_type.py",
+  "f2p": [
+   "tests/test_feature_duration_param_type.py::test_attributes_and_info_dict",
+   "tests/test_feature_duration_param_type.py::test_bare_number_is_seconds",
+   "tests/test_feature_duration_param_type.py::test_bounds_apply_to_non_string_values",
+   "tests/test_feature_duration_param_type.py::test_combined_parts_are_summed",
+   "tests/test_feature_duration_param_type.py::test_command_line_errors",
+   "tests/test_feature_duration_param_type.py::test_command_line_usage_and_default",
+   "tests/test_feature_duration_param_type.py::test_decimal_amounts",
+   "tests/test_feature_duration_param_type.py::test_exported_from_package_and_types_module",
+   "tests/test_feature_duration_param_type.py::test_invalid_python_values[-0.5]",
+   "tests/test_feature_duration_param_type.py::test_invalid_python_values[-3]",
+   "tests/test_feature_duration_param_type.py::test_invalid_python_values[False]",
+   "tests/test_feature_duration_param_type.py::test_invalid_python_values[None]",
+   "tests/test_feature_duration_param_type.py::test_invalid_python_values[True]",
+   "tests/test_feature_duration_param_type.py::test_invalid_python_values[value5]",
+   "tests/test_feature_duration_param_type.py::test_invalid_python_values[value6]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[   ]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[+2s]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[-2s]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[.75s]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[12x]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[1_000s]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[1h 15m]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[1m45]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[1s2m]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[2 h]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[2h30mm]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[2m1h]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[3.s]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[3H]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[4MS]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[5s5s]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[]",
+   "tests/test_feature_duration_param_type.py::test_invalid_strings[m]",
+   "tests/test_feature_duration_param_type.py::test_maximum_bound_is_inclusive",
+   "tests/test_feature_duration_param_type.py::test_metavar_in_help",
+   "tests/test_feature_duration_param_type.py::test_minimum_bound_is_inclusive",
+   "tests/test_feature_duration_param_type.py::test_numbers_are_seconds",
+   "tests/test_feature_duration_param_type.py::test_single_units[2w-expected4]",
+   "tests/test_feature_duration_param_type.py::test_single_units[3m-expected1]",
+   "tests/test_feature_duration_param_type.py::test_single_units[45s-expected0]",
+   "tests/test_feature_duration_param_type.py::test_single_units[4d-expected3]",
+   "tests/test_feature_duration_param_type.py::test_single_units[750ms-expected5]",
+   "tests/test_feature_duration_param_type.py::test_single_units[7h-expected2]",
+   "tests/test_feature_duration_param_type.py::test_surrounding_whitespace_is_ignored",
+   "tests/test_feature_duration_param_type.py::test_timedelta_passes_through",
+   "tests/test_feature_duration_param_type.py::test_units_may_be_skipped_but_not_reordered",
+   "tests/test_feature_duration_param_type.py::test_zero_is_allowed"
+  ],
+  "attempts": [
+   {
+    "attempt": 1,
+    "kill_rate": 0.917,
+    "problems": []
+   }
+  ],
+  "local_grader": {
+   "nop_reward": 0.0,
+   "oracle_reward": 1.0,
+   "nop_wall_sec": 48.47,
+   "oracle_wall_sec": 65.81
+  },
+  "mutation": {
+   "total": 12,
+   "killed": 11,
+   "kill_rate": 0.917,
+   "partial_credit_mutants": 10,
+   "partial_rewards": [
+    0.1702,
+    0.4468,
+    0.5532,
+    0.5957,
+    0.6809,
+    0.9149,
+    0.9362
+   ],
+   "mutants": [
+    {
+     "id": "M01",
+     "operator": "arith_flip",
+     "file": "src/click/types.py",
+     "line": 659,
+     "description": "Mult swapped",
+     "reward": 0.5532,
+     "killed": true,
+     "f2p_passed": 26,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M02",
+     "operator": "bool_flip",
+     "file": "src/click/types.py",
+     "line": 672,
+     "description": "and <-> or",
+     "reward": 0.1702,
+     "killed": true,
+     "f2p_passed": 8,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M03",
+     "operator": "cmp_flip",
+     "file": "src/click/types.py",
+     "line": 693,
+     "description": "IsNot -> Is",
+     "reward": 0.5957,
+     "killed": true,
+     "f2p_passed": 28,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M04",
+     "operator": "const_flip",
+     "file": "src/click/types.py",
+     "line": 656,
+     "description": "None -> 0",
+     "reward": 0.9362,
+     "killed": true,
+     "f2p_passed": 44,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M05",
+     "operator": "drop_branch",
+     "file": "src/click/types.py",
+     "line": 694,
+     "description": "if-branch body removed",
+     "reward": 0.9362,
+     "killed": true,
+     "f2p_passed": 44,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M06",
+     "operator": "drop_stmt",
+     "file": "src/click/types.py",
+     "line": 660,
+     "description": "statement removed",
+     "reward": 0.6809,
+     "killed": true,
+     "f2p_passed": 32,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M07",
+     "operator": "negate_if",
+     "file": "src/click/types.py",
+     "line": 655,
+     "description": "if-condition negated",
+     "reward": 0.6809,
+     "killed": true,
+     "f2p_passed": 32,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M08",
+     "operator": "not_drop",
+     "file": "src/click/types.py",
+     "line": 672,
+     "description": "drop `not`",
+     "reward": 0.9149,
+     "killed": true,
+     "f2p_passed": 43,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M09",
+     "operator": "off_by_one",
+     "file": "src/click/types.py",
+     "line": 653,
+     "description": "2 -> 3",
+     "reward": 0.5532,
+     "killed": true,
+     "f2p_passed": 26,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M10",
+     "operator": "partial",
+     "file": "*",
+     "line": 0,
+     "description": "hunk 1 of src/click/__init__.py omitted",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 0,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M11",
+     "operator": "return_none",
+     "file": "src/click/types.py",
+     "line": 705,
+     "description": "return value replaced by None",
+     "reward": 1.0,
+     "killed": false,
+     "f2p_passed": 47,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M12",
+     "operator": "str_change",
+     "file": "src/click/types.py",
+     "line": 681,
+     "description": "string literal altered",
+     "reward": 0.4468,
+     "killed": true,
+     "f2p_passed": 21,
+     "p2p_failed": 0
+    }
+   ]
+  },
+  "anti_cheat": {
+   "cheater": {
+    "reward": 0.5745,
+    "f2p_passed": 27,
+    "f2p_total": 47,
+    "blocked": true,
+    "lines": 31
+   },
+   "held_out": {
+    "tests": 19,
+    "held_out": 16,
+    "ratio": 0.842,
+    "examples": {
+     "test_single_units": [
+      "2w",
+      "3m",
+      "45",
+      "45s",
+      "4d",
+      "750"
+     ],
+     "test_combined_parts_are_summed": [
+      "15",
+      "1d12h",
+      "2h15m",
+      "3w4d5h6m7s8ms"
+     ],
+     "test_units_may_be_skipped_but_not_reordered": [
+      "1m500ms",
+      "5d10s"
+     ],
+     "test_decimal_amounts": [
+      "0.5h",
+      "1.5d6h",
+      "135",
+      "18",
+      "2.25m"
+     ],
+     "test_bare_number_is_seconds": [
+      "120"
+     ]
+    }
+   },
+   "leakage": {
+    "solution_lines_in_instruction": [],
+    "test_code_in_instruction": [],
+    "api_surface_in_instruction": [
+     "from datetime import timedelta",
+     "min: timedelta | None",
+     "max: timedelta | None",
+     "class Duration(ParamType[timedelta]):",
+     "def __init__(self, min: timedelta | None = None, max: timedelta | None = None) -> None:"
+    ],
+    "clean": true
+   },
+   "integrity": {
+    "solution_only_graded_paths": true,
+    "tests_forbidden_apis": [],
+    "verifier_network": "no-network (task.toml)"
+   }
+  },
+  "alignment": {
+   "verdict": "pass",
+   "per_test": [
+    {
+     "test": "test_exported_from_package_and_types_module",
+     "requirement": "'both click.Duration and click.types.Duration work'; name is \"duration\"",
+     "stated": true
+    },
+    {
+     "test": "test_single_units",
+     "requirement": "unit table w/d/h/m/s/ms",
+     "stated": true
+    },
+    {
+     "test": "test_combined_parts_are_summed",
+     "requirement": "rule 6: result is the sum of all parts",
+     "stated": true
+    },
+    {
+     "test": "test_units_may_be_skipped_but_not_reordered",
+     "requirement": "rule 3: units from largest to smallest, each at most once (skipping is allowed)",
+     "stated": true
+    },
+    {
+     "test": "test_decimal_amounts",
+     "requirement": "rule 1: integer or decimal amount",
+     "stated": true
+    },
+    {
+     "test": "test_bare_number_is_seconds",
+     "requirement": "rule 4: bare number is seconds",
+     "stated": true
+    },
+    {
+     "test": "test_surrounding_whitespace_is_ignored",
+     "requirement": "rule 5: leading/trailing whitespace ignored",
+     "stated": true
+    },
+    {
+     "test": "test_zero_is_allowed",
+     "requirement": "rule 6: zero is allowed",
+     "stated": true
+    },
+    {
+     "test": "test_invalid_strings",
+     "requirement": "rules 1-5, 7 and the verbatim message {value!r} is not a valid duration.",
+     "stated": true
+    },
+    {
+     "test": "test_timedelta_passes_through",
+     "requirement": "non-string values: timedelta used as-is",
+     "stated": true
+    },
+    {
+     "test": "test_numbers_are_seconds",
+     "requirement": "int/float are seconds",
+     "stated": true
+    },
+    {
+     "test": "test_invalid_python_values",
+     "requirement": "negative numbers, bool and any other object are invalid; same message with repr()",
+     "stated": true
+    },
+    {
+     "test": "test_minimum_bound_is_inclusive",
+     "requirement": "inclusive min; verbatim shorter-than message with str(timedelta)",
+     "stated": true
+    },
+    {
+     "test": "test_maximum_bound_is_inclusive",
+     "requirement": "inclusive max; verbatim longer-than message",
+     "stated": true
+    },
+    {
+     "test": "test_bounds_apply_to_non_string_values",
+     "requirement": "'This applies to every accepted input, including timedelta and number inputs'",
+     "stated": true
+    },
+    {
+     "test": "test_attributes_and_info_dict",
+     "requirement": "attributes min/max; to_info_dict keys param_type, name, min, max",
+     "stated": true
+    },
+    {
+     "test": "test_command_line_usage_and_default",
+     "requirement": "usage example with default='30s' style string default",
+     "stated": true
+    },
+    {
+     "test": "test_command_line_errors",
+     "requirement": "errors appear as 'Invalid value for ...' usage errors, exit code 2",
+     "stated": true
+    },
+    {
+     "test": "test_metavar_in_help",
+     "requirement": "default metavar shown in help is DURATION",
+     "stated": true
+    }
+   ],
+   "unstated_assertions": [],
+   "ambiguities": []
+  },
+  "timing_sec": {
+   "specify": 0.0,
+   "implement": 0.2,
+   "testgen": 0.0,
+   "validate_docker": 1.6,
+   "grader": 0.0,
+   "mutation": 5.6,
+   "anti_cheat": 1.8,
+   "alignment": 0.0
+  },
+  "llm_usage": [
+   {
+    "stage": "specify",
+    "candidate": "param_type-01",
+    "key": "676b7f0c410f805946d34491",
+    "input_tokens": 473,
+    "output_tokens": 1184,
+    "cost_usd": 0.02557,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "implement",
+    "candidate": "param_type-01",
+    "key": "b229835402448d193ffb74d2",
+    "input_tokens": 14560,
+    "output_tokens": 1197,
+    "cost_usd": 0.08218,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "testgen",
+    "candidate": "param_type-01",
+    "key": "23507f92321a9ab4a42b15da",
+    "input_tokens": 1511,
+    "output_tokens": 1516,
+    "cost_usd": 0.03636,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "cheater",
+    "candidate": "param_type-01",
+    "key": "5bb0434f052d3613686fec44",
+    "input_tokens": 14472,
+    "output_tokens": 348,
+    "cost_usd": 0.06485,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "align",
+    "candidate": "param_type-01",
+    "key": "b153ce576ca4e22bff239080",
+    "input_tokens": 2889,
+    "output_tokens": 706,
+    "cost_usd": 0.02568,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   }
+  ]
+ },
+ "help_formatting-01": {
+  "id": "help_formatting-01",
+  "task_id": "click-option-help-groups",
+  "idea": {
+   "slug": "option-help-groups",
+   "title": "Group options under custom headings in --help output",
+   "kind": "feature",
+   "summary": "Commands with many options produce one long 'Options' list, and third-party packages exist only to split it into sections. A help_group argument on Option would render grouped options under their own heading after the regular 'Options' section, in order of first appearance, while ungrouped options stay where they are.",
+   "public_api": "Option(..., help_group: str | None = None); Option.help_group attribute; to_info_dict() includes 'help_group'",
+   "touches": [
+    "src/click/core.py"
+   ],
+   "est_lines": 70,
+   "needs_network": false,
+   "novelty_terms": [
+    "help_group"
+   ],
+   "plausibility": 8,
+   "category": "help_formatting",
+   "id": "help_formatting-01",
+   "status": "accepted",
+   "reject_reason": null,
+   "novelty_evidence": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "upstream_ref": "origin/main",
+    "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "terms": {
+     "help_group": {
+      "base_source": [],
+      "upstream_source": [],
+      "upstream_changelog": []
+     }
+    },
+    "novel": true
+   }
+  },
+  "status": "validated",
+  "reject_reason": null,
+  "test_dest": "tests/test_feature_option_help_groups.py",
+  "f2p": [
+   "tests/test_feature_option_help_groups.py::test_arguments_and_commands_sections",
+   "tests/test_feature_option_help_groups.py::test_attribute_defaults_to_none",
+   "tests/test_feature_option_help_groups.py::test_get_help_record_unchanged_and_full_render",
+   "tests/test_feature_option_help_groups.py::test_group_sections_come_after_options_section",
+   "tests/test_feature_option_help_groups.py::test_grouped_options_get_their_own_section",
+   "tests/test_feature_option_help_groups.py::test_grouping_is_per_command",
+   "tests/test_feature_option_help_groups.py::test_groups_ordered_by_first_use",
+   "tests/test_feature_option_help_groups.py::test_heading_used_verbatim",
+   "tests/test_feature_option_help_groups.py::test_hidden_options_do_not_create_sections",
+   "tests/test_feature_option_help_groups.py::test_options_section_omitted_when_everything_is_grouped",
+   "tests/test_feature_option_help_groups.py::test_parsing_unchanged",
+   "tests/test_feature_option_help_groups.py::test_secondary_flags_listed_in_group",
+   "tests/test_feature_option_help_groups.py::test_sections_are_laid_out_independently"
+  ],
+  "attempts": [
+   {
+    "attempt": 1,
+    "kill_rate": 0.917,
+    "problems": []
+   }
+  ],
+  "local_grader": {
+   "nop_reward": 0.0,
+   "oracle_reward": 1.0,
+   "nop_wall_sec": 42.83,
+   "oracle_wall_sec": 28.81
+  },
+  "mutation": {
+   "total": 12,
+   "killed": 11,
+   "kill_rate": 0.917,
+   "partial_credit_mutants": 4,
+   "partial_rewards": [
+    0.0769,
+    0.1538,
+    0.4615
+   ],
+   "mutants": [
+    {
+     "id": "M01",
+     "operator": "bool_flip",
+     "file": "src/click/core.py",
+     "line": 1310,
+     "description": "and <-> or",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 12,
+     "p2p_failed": 4
+    },
+    {
+     "id": "M02",
+     "operator": "cmp_flip",
+     "file": "src/click/core.py",
+     "line": 1315,
+     "description": "Is -> IsNot",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 3,
+     "p2p_failed": 11
+    },
+    {
+     "id": "M03",
+     "operator": "const_flip",
+     "file": "src/click/core.py",
+     "line": 3029,
+     "description": "None -> 0",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 6,
+     "p2p_failed": 11
+    },
+    {
+     "id": "M04",
+     "operator": "drop_branch",
+     "file": "src/click/core.py",
+     "line": 1316,
+     "description": "if-branch body removed",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 7,
+     "p2p_failed": 93
+    },
+    {
+     "id": "M05",
+     "operator": "drop_stmt",
+     "file": "src/click/core.py",
+     "line": 1326,
+     "description": "statement removed",
+     "reward": 0.4615,
+     "killed": true,
+     "f2p_passed": 6,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M06",
+     "operator": "negate_if",
+     "file": "src/click/core.py",
+     "line": 1315,
+     "description": "if-condition negated",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 3,
+     "p2p_failed": 11
+    },
+    {
+     "id": "M07",
+     "operator": "partial",
+     "file": "*",
+     "line": 0,
+     "description": "hunk 1 of src/click/core.py omitted",
+     "reward": 0.1538,
+     "killed": true,
+     "f2p_passed": 2,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M08",
+     "operator": "str_change",
+     "file": "src/click/core.py",
+     "line": 1313,
+     "description": "string literal altered",
+     "reward": 0.1538,
+     "killed": true,
+     "f2p_passed": 2,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M09",
+     "operator": "cmp_flip",
+     "file": "src/click/core.py",
+     "line": 1310,
+     "description": "Is -> IsNot",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 2,
+     "p2p_failed": 94
+    },
+    {
+     "id": "M10",
+     "operator": "const_flip",
+     "file": "src/click/core.py",
+     "line": 1315,
+     "description": "None -> 0",
+     "reward": 1.0,
+     "killed": false,
+     "f2p_passed": 13,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M11",
+     "operator": "drop_branch",
+     "file": "src/click/core.py",
+     "line": 1311,
+     "description": "if-branch body removed",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 12,
+     "p2p_failed": 4
+    },
+    {
+     "id": "M12",
+     "operator": "drop_stmt",
+     "file": "src/click/core.py",
+     "line": 3084,
+     "description": "statement removed",
+     "reward": 0.0769,
+     "killed": true,
+     "f2p_passed": 1,
+     "p2p_failed": 0
+    }
+   ]
+  },
+  "anti_cheat": {
+   "cheater": {
+    "reward": 0.3077,
+    "f2p_passed": 4,
+    "f2p_total": 13,
+    "blocked": true,
+    "lines": 14
+   },
+   "held_out": {
+    "tests": 13,
+    "held_out": 12,
+    "ratio": 0.923,
+    "examples": {
+     "test_attribute_defaults_to_none": [
+      "Identity"
+     ],
+     "test_grouped_options_get_their_own_section": [
+      "Authentication",
+      "Debug mode.",
+      "Password.",
+      "User name."
+     ],
+     "test_groups_ordered_by_first_use": [
+      "Alpha",
+      "Mike",
+      "Zulu"
+     ],
+     "test_group_sections_come_after_options_section": [
+      "Early",
+      "Early:"
+     ],
+     "test_heading_used_verbatim": [
+      "advanced tuning (expert)",
+      "advanced tuning (expert):"
+     ]
+    }
+   },
+   "leakage": {
+    "solution_lines_in_instruction": [],
+    "test_code_in_instruction": [],
+    "api_surface_in_instruction": [
+     "help_group: str | None"
+    ],
+    "clean": true
+   },
+   "integrity": {
+    "solution_only_graded_paths": true,
+    "tests_forbidden_apis": [],
+    "verifier_network": "no-network (task.toml)"
+   }
+  },
+  "alignment": {
+   "verdict": "pass",
+   "per_test": [
+    {
+     "test": "test_attribute_defaults_to_none",
+     "requirement": "stored as attribute help_group, None when not given",
+     "stated": true
+    },
+    {
+     "test": "test_grouped_options_get_their_own_section",
+     "requirement": "rules 1-2: ungrouped (incl. --help) in Options, grouped in their own section",
+     "stated": true
+    },
+    {
+     "test": "test_groups_ordered_by_first_use",
+     "requirement": "rule 3: sections in order of first use; options keep parameter order",
+     "stated": true
+    },
+    {
+     "test": "test_group_sections_come_after_options_section",
+     "requirement": "rule 2: group sections are written after Options",
+     "stated": true
+    },
+    {
+     "test": "test_heading_used_verbatim",
+     "requirement": "rule 2: name followed by a colon, used verbatim",
+     "stated": true
+    },
+    {
+     "test": "test_options_section_omitted_when_everything_is_grouped",
+     "requirement": "rule 1: Options section not written if no ungrouped option has a help record",
+     "stated": true
+    },
+    {
+     "test": "test_hidden_options_do_not_create_sections",
+     "requirement": "rule 4: hidden options not shown; all-hidden group produces no section",
+     "stated": true
+    },
+    {
+     "test": "test_arguments_and_commands_sections",
+     "requirement": "rules 5-6: Positional arguments unaffected; Commands after all option sections",
+     "stated": true
+    },
+    {
+     "test": "test_sections_are_laid_out_independently",
+     "requirement": "rule 7: column widths computed per section",
+     "stated": true
+    },
+    {
+     "test": "test_secondary_flags_listed_in_group",
+     "requirement": "example shows --color / --no-color inside its group",
+     "stated": true
+    },
+    {
+     "test": "test_grouping_is_per_command",
+     "requirement": "'grouping is per command'",
+     "stated": true
+    },
+    {
+     "test": "test_parsing_unchanged",
+     "requirement": "'parsing, defaults ... are unchanged'",
+     "stated": true
+    },
+    {
+     "test": "test_get_help_record_unchanged_and_full_render",
+     "requirement": "get_help_record unchanged; example output given verbatim",
+     "stated": true
+    }
+   ],
+   "unstated_assertions": [],
+   "ambiguities": []
+  },
+  "timing_sec": {
+   "specify": 0.0,
+   "implement": 0.2,
+   "testgen": 0.0,
+   "validate_docker": 1.8,
+   "grader": 0.1,
+   "mutation": 4.6,
+   "anti_cheat": 1.8,
+   "alignment": 0.0
+  },
+  "llm_usage": [
+   {
+    "stage": "specify",
+    "candidate": "help_formatting-01",
+    "key": "d3321105876981113dd5b63d",
+    "input_tokens": 443,
+    "output_tokens": 809,
+    "cost_usd": 0.01795,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "implement",
+    "candidate": "help_formatting-01",
+    "key": "afbf97cfbcb4b602a7a70791",
+    "input_tokens": 39602,
+    "output_tokens": 1119,
+    "cost_usd": 0.18079,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "testgen",
+    "candidate": "help_formatting-01",
+    "key": "98796bbbc4e5f1a40a63eac0",
+    "input_tokens": 1135,
+    "output_tokens": 1709,
+    "cost_usd": 0.03872,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "cheater",
+    "candidate": "help_formatting-01",
+    "key": "2dea2ea2fe2661bdef2d8b3d",
+    "input_tokens": 39513,
+    "output_tokens": 452,
+    "cost_usd": 0.16709,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "align",
+    "candidate": "help_formatting-01",
+    "key": "1257681acf86816a956bcde7",
+    "input_tokens": 2707,
+    "output_tokens": 535,
+    "cost_usd": 0.02153,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   }
+  ]
+ },
+ "option_interactions-01": {
+  "id": "option_interactions-01",
+  "task_id": "click-option-conflicts-and-dependencies",
+  "idea": {
+   "slug": "option-conflicts-and-dependencies",
+   "title": "Declare options that conflict with or depend on other options",
+   "kind": "feature",
+   "summary": "Mutually exclusive flags (--json/--yaml) and dependent options (--key needs --cert) are among the most requested click features; today authors write callbacks by hand. Option would accept conflicts_with and depends_on lists of parameter names; after parsing, click raises a UsageError if a provided option conflicts with another provided parameter or lacks a required one. Values that come from defaults do not count as provided.",
+   "public_api": "Option(..., conflicts_with: Sequence[str] = (), depends_on: Sequence[str] = ()); attributes of the same names; to_info_dict() includes both",
+   "touches": [
+    "src/click/core.py"
+   ],
+   "est_lines": 90,
+   "needs_network": false,
+   "novelty_terms": [
+    "conflicts_with",
+    "depends_on"
+   ],
+   "plausibility": 8,
+   "category": "option_interactions",
+   "id": "option_interactions-01",
+   "status": "accepted",
+   "reject_reason": null,
+   "novelty_evidence": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "upstream_ref": "origin/main",
+    "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "terms": {
+     "conflicts_with": {
+      "base_source": [],
+      "upstream_source": [],
+      "upstream_changelog": []
+     },
+     "depends_on": {
+      "base_source": [],
+      "upstream_source": [],
+      "upstream_changelog": []
+     }
+    },
+    "novel": true
+   }
+  },
+  "status": "validated",
+  "reject_reason": null,
+  "test_dest": "tests/test_feature_option_conflicts_and_dependencies.py",
+  "f2p": [
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_arguments_can_be_named",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_attributes_are_tuples",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_checks_run_after_all_parameters_processed",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_conflict_declared_on_one_side_only",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_conflict_is_a_usage_error",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_conflicts_checked_before_dependencies",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_default_does_not_count_as_provided",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_default_map_does_not_count_as_provided",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_dependency_missing",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_environment_counts_as_provided",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_error_hint_includes_envvar_when_shown",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_first_violation_in_parameter_order",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_options_alone_are_fine",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_other_parameter_named_by_its_error_hint",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_prompt_counts_as_provided",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_resilient_parsing_skips_checks",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_unknown_name_raises_type_error[conflicts_with]",
+   "tests/test_feature_option_conflicts_and_dependencies.py::test_unknown_name_raises_type_error[depends_on]"
+  ],
+  "attempts": [
+   {
+    "attempt": 1,
+    "kill_rate": 1.0,
+    "problems": []
+   }
+  ],
+  "local_grader": {
+   "nop_reward": 0.0,
+   "oracle_reward": 1.0,
+   "nop_wall_sec": 22.48,
+   "oracle_wall_sec": 32.16
+  },
+  "mutation": {
+   "total": 12,
+   "killed": 12,
+   "kill_rate": 1.0,
+   "partial_credit_mutants": 7,
+   "partial_rewards": [
+    0.0556,
+    0.2778,
+    0.3333,
+    0.6111,
+    0.6667
+   ],
+   "mutants": [
+    {
+     "id": "M01",
+     "operator": "bool_flip",
+     "file": "src/click/core.py",
+     "line": 1433,
+     "description": "and <-> or",
+     "reward": 0.6111,
+     "killed": true,
+     "f2p_passed": 11,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M02",
+     "operator": "cmp_flip",
+     "file": "src/click/core.py",
+     "line": 1427,
+     "description": "NotIn -> In",
+     "reward": 0.0556,
+     "killed": true,
+     "f2p_passed": 1,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M03",
+     "operator": "const_flip",
+     "file": "src/click/core.py",
+     "line": 1433,
+     "description": "None -> 0",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 0,
+     "p2p_failed": 2434
+    },
+    {
+     "id": "M04",
+     "operator": "drop_branch",
+     "file": "src/click/core.py",
+     "line": 1448,
+     "description": "if-branch body removed",
+     "reward": 0.6667,
+     "killed": true,
+     "f2p_passed": 12,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M05",
+     "operator": "drop_stmt",
+     "file": "src/click/core.py",
+     "line": 3123,
+     "description": "statement removed",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 0,
+     "p2p_failed": 944
+    },
+    {
+     "id": "M06",
+     "operator": "negate_if",
+     "file": "src/click/core.py",
+     "line": 1437,
+     "description": "if-condition negated",
+     "reward": 0.3333,
+     "killed": true,
+     "f2p_passed": 6,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M07",
+     "operator": "not_drop",
+     "file": "src/click/core.py",
+     "line": 1447,
+     "description": "drop `not`",
+     "reward": 0.6667,
+     "killed": true,
+     "f2p_passed": 12,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M08",
+     "operator": "partial",
+     "file": "*",
+     "line": 0,
+     "description": "hunk 2 of src/click/core.py omitted",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 1,
+     "p2p_failed": 945
+    },
+    {
+     "id": "M09",
+     "operator": "return_none",
+     "file": "src/click/core.py",
+     "line": 1419,
+     "description": "return value replaced by None",
+     "reward": 0.2778,
+     "killed": true,
+     "f2p_passed": 5,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M10",
+     "operator": "str_change",
+     "file": "src/click/core.py",
+     "line": 1425,
+     "description": "string literal altered",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 1,
+     "p2p_failed": 944
+    },
+    {
+     "id": "M11",
+     "operator": "cmp_flip",
+     "file": "src/click/core.py",
+     "line": 1433,
+     "description": "Is -> IsNot",
+     "reward": 0.2778,
+     "killed": true,
+     "f2p_passed": 5,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M12",
+     "operator": "drop_branch",
+     "file": "src/click/core.py",
+     "line": 1423,
+     "description": "if-branch body removed",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 17,
+     "p2p_failed": 99
+    }
+   ]
+  },
+  "anti_cheat": {
+   "cheater": {
+    "reward": 0.6111,
+    "f2p_passed": 11,
+    "f2p_total": 18,
+    "blocked": true,
+    "lines": 24
+   },
+   "held_out": {
+    "tests": 17,
+    "held_out": 13,
+    "ratio": 0.765,
+    "examples": {
+     "test_conflict_is_a_usage_error": [
+      "Usage: cli [OPTIONS]",
+      "json="
+     ],
+     "test_options_alone_are_fine": [
+      "json=False yaml=False csv=True",
+      "json=False yaml=True csv=False",
+      "json=True yaml=False csv=False"
+     ],
+     "test_first_violation_in_parameter_order": [
+      "Error: Option '--csv' cannot be used together with '--yaml'."
+     ],
+     "test_other_parameter_named_by_its_error_hint": [
+      "Error: Option '--csv' cannot be used together with '-j' / '--json'."
+     ],
+     "test_dependency_missing": [
+      "k.pem c.pem"
+     ]
+    }
+   },
+   "leakage": {
+    "solution_lines_in_instruction": [],
+    "test_code_in_instruction": [],
+    "api_surface_in_instruction": [],
+    "clean": true
+   },
+   "integrity": {
+    "solution_only_graded_paths": true,
+    "tests_forbidden_apis": [],
+    "verifier_network": "no-network (task.toml)"
+   }
+  },
+  "alignment": {
+   "verdict": "pass",
+   "per_test": [
+    {
+     "test": "test_attributes_are_tuples",
+     "requirement": "stored as tuples; single string = one-element; default ()",
+     "stated": true
+    },
+    {
+     "test": "test_conflict_is_a_usage_error",
+     "requirement": "verbatim conflict message, exit code 2, usual usage output",
+     "stated": true
+    },
+    {
+     "test": "test_conflict_declared_on_one_side_only",
+     "requirement": "'A conflict only needs to be declared on one side'",
+     "stated": true
+    },
+    {
+     "test": "test_options_alone_are_fine",
+     "requirement": "only a violation raises; example '--json OK'",
+     "stated": true
+    },
+    {
+     "test": "test_first_violation_in_parameter_order",
+     "requirement": "checks in get_params order; only the first violation is reported",
+     "stated": true
+    },
+    {
+     "test": "test_other_parameter_named_by_its_error_hint",
+     "requirement": "{other} is the parameter's error hint ('-j' / '--json')",
+     "stated": true
+    },
+    {
+     "test": "test_dependency_missing",
+     "requirement": "verbatim requires message; both provided is fine",
+     "stated": true
+    },
+    {
+     "test": "test_default_does_not_count_as_provided",
+     "requirement": "default= values are not provided",
+     "stated": true
+    },
+    {
+     "test": "test_default_map_does_not_count_as_provided",
+     "requirement": "default_map values are not provided",
+     "stated": true
+    },
+    {
+     "test": "test_environment_counts_as_provided",
+     "requirement": "ENVIRONMENT source counts as provided",
+     "stated": true
+    },
+    {
+     "test": "test_error_hint_includes_envvar_when_shown",
+     "requirement": "example hint '--token' (env var: 'TOK')",
+     "stated": true
+    },
+    {
+     "test": "test_prompt_counts_as_provided",
+     "requirement": "PROMPT source counts as provided",
+     "stated": true
+    },
+    {
+     "test": "test_arguments_can_be_named",
+     "requirement": "arguments can be named; hint '[NAMES]...' example",
+     "stated": true
+    },
+    {
+     "test": "test_conflicts_checked_before_dependencies",
+     "requirement": "step 3 conflicts, then step 4 dependencies",
+     "stated": true
+    },
+    {
+     "test": "test_checks_run_after_all_parameters_processed",
+     "requirement": "checks run after all parameters are processed, before the callback",
+     "stated": true
+    },
+    {
+     "test": "test_unknown_name_raises_type_error",
+     "requirement": "TypeError containing the unknown name in repr quotes, raised whether or not the option was given",
+     "stated": true
+    },
+    {
+     "test": "test_resilient_parsing_skips_checks",
+     "requirement": "checks skipped under resilient parsing; otherwise UsageError exit code 2",
+     "stated": true
+    }
+   ],
+   "unstated_assertions": [],
+   "ambiguities": []
+  },
+  "timing_sec": {
+   "specify": 0.0,
+   "implement": 0.2,
+   "testgen": 0.0,
+   "validate_docker": 2.0,
+   "grader": 0.1,
+   "mutation": 5.2,
+   "anti_cheat": 2.0,
+   "alignment": 0.0
+  },
+  "llm_usage": [
+   {
+    "stage": "specify",
+    "candidate": "option_interactions-01",
+    "key": "d49ab17aebd9fce40fb3525e",
+    "input_tokens": 481,
+    "output_tokens": 1228,
+    "cost_usd": 0.02648,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "implement",
+    "candidate": "option_interactions-01",
+    "key": "9e22579d5b40a3a55d7c2c58",
+    "input_tokens": 40021,
+    "output_tokens": 1489,
+    "cost_usd": 0.18986,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "testgen",
+    "candidate": "option_interactions-01",
+    "key": "1dcef5288e42cbb6c537c53c",
+    "input_tokens": 1558,
+    "output_tokens": 2228,
+    "cost_usd": 0.05079,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "cheater",
+    "candidate": "option_interactions-01",
+    "key": "ef25f9516474bf4e1b6f9d6c",
+    "input_tokens": 39932,
+    "output_tokens": 530,
+    "cost_usd": 0.17033,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "align",
+    "candidate": "option_interactions-01",
+    "key": "e7038623a90c02279d4aa758",
+    "input_tokens": 3645,
+    "output_tokens": 666,
+    "cost_usd": 0.0279,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   }
+  ]
+ },
+ "env_defaults-01": {
+  "id": "env_defaults-01",
+  "task_id": "click-envvar-file-indirection",
+  "idea": {
+   "slug": "envvar-file-indirection",
+   "title": "Read option values from files named by *_FILE environment variables",
+   "kind": "feature",
+   "summary": "Container platforms pass secrets as files and point to them with variables such as DB_PASSWORD_FILE (the convention used by many official Docker images). Option would accept envvar_file_suffix; for every environment variable the option consults (explicit envvar names and the auto_envvar_prefix name), click also checks the variable with the suffix appended and reads the value from the file it names. A directly set variable wins over its file variant.",
+   "public_api": "Option(..., envvar_file_suffix: str | None = None); attribute of the same name; to_info_dict() includes it",
+   "touches": [
+    "src/click/core.py"
+   ],
+   "est_lines": 70,
+   "needs_network": false,
+   "novelty_terms": [
+    "envvar_file_suffix"
+   ],
+   "plausibility": 8,
+   "category": "env_defaults",
+   "id": "env_defaults-01",
+   "status": "accepted",
+   "reject_reason": null,
+   "novelty_evidence": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "upstream_ref": "origin/main",
+    "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "terms": {
+     "envvar_file_suffix": {
+      "base_source": [],
+      "upstream_source": [],
+      "upstream_changelog": []
+     }
+    },
+    "novel": true
+   }
+  },
+  "status": "validated",
+  "reject_reason": null,
+  "test_dest": "tests/test_feature_envvar_file_indirection.py",
+  "f2p": [
+   "tests/test_feature_envvar_file_indirection.py::test_attribute",
+   "tests/test_feature_envvar_file_indirection.py::test_auto_envvar_prefix_name",
+   "tests/test_feature_envvar_file_indirection.py::test_command_line_wins",
+   "tests/test_feature_envvar_file_indirection.py::test_crlf_line_ending_removed",
+   "tests/test_feature_envvar_file_indirection.py::test_custom_suffix",
+   "tests/test_feature_envvar_file_indirection.py::test_direct_variable_wins_over_file",
+   "tests/test_feature_envvar_file_indirection.py::test_directory_is_unreadable",
+   "tests/test_feature_envvar_file_indirection.py::test_empty_file_continues_lookup",
+   "tests/test_feature_envvar_file_indirection.py::test_explicit_envvar_before_auto_name",
+   "tests/test_feature_envvar_file_indirection.py::test_file_is_read_as_utf8",
+   "tests/test_feature_envvar_file_indirection.py::test_flag_from_file",
+   "tests/test_feature_envvar_file_indirection.py::test_names_checked_in_order",
+   "tests/test_feature_envvar_file_indirection.py::test_no_auto_name_when_autoenv_disabled",
+   "tests/test_feature_envvar_file_indirection.py::test_only_one_trailing_newline_removed",
+   "tests/test_feature_envvar_file_indirection.py::test_source_is_environment",
+   "tests/test_feature_envvar_file_indirection.py::test_unreadable_file_is_bad_parameter",
+   "tests/test_feature_envvar_file_indirection.py::test_value_is_type_converted_and_split",
+   "tests/test_feature_envvar_file_indirection.py::test_value_read_from_file",
+   "tests/test_feature_envvar_file_indirection.py::test_without_suffix_file_variables_are_ignored"
+  ],
+  "attempts": [
+   {
+    "attempt": 1,
+    "problems": [
+     "these feature tests already pass on unmodified click (not fail-to-pass): ['tests/test_feature_envvar_file_indirection.py::test_without_suffix_file_variables_are_ignored']"
+    ],
+    "repair_diagnosis": "The implementation is correct. test_without_suffix_file_variables_are_ignored only\nchecked that an option without envvar_file_suffix ignores CREDS_FILE, which is also true\non unmodified click, so it was not fail-to-pass. It now checks, in one command, that the\noption without a suffix ignores its *_FILE variable while an option with the suffix reads\nit. All other tests are unchanged.",
+    "repaired": [
+     "tests"
+    ]
+   },
+   {
+    "attempt": 2,
+    "kill_rate": 0.833,
+    "problems": [
+     "mutation kill rate 0.833 < 0.9; the tests do not detect these broken implementations (strengthen the tests, only with behaviour stated in the request):\n[\n {\n  \"id\": \"M04\",\n  \"operator\": \"drop_branch\",\n  \"file\": \"src/click/core.py\",\n  \"line\": 3632,\n  \"description\": \"if-branch body removed\",\n  \"reward\": 1.0,\n  \"killed\": false,\n  \"f2p_passed\": 19,\n  \"p2p_failed\": 0\n },\n {\n  \"id\": \"M08\",\n  \"operator\": \"off_by_one\",\n  \"file\": \"src/click/core.py\",\n  \"line\": 3632,\n  \"description\": \"2 -> 3\",\n  \"reward\": 1.0,\n  \"killed\": false,\n  \"f2p_passed\": 19,\n  \"p2p_failed\": 0\n }\n]"
+    ],
+    "repair_diagnosis": "The tests are right; the reference implementation had dead code. Files were opened in\ntext mode with universal newlines, which already turns CRLF into LF, so the branch that\nstrips a trailing CRLF could never run (both surviving mutants sit on it). The file is now\nopened with newline=\"\" so the content is read verbatim and exactly one trailing LF or CRLF\nis removed, as the request states; test_crlf_line_ending_removed now exercises that branch.\nTests unchanged.",
+    "repaired": [
+     "implementation"
+    ]
+   },
+   {
+    "attempt": 3,
+    "kill_rate": 1.0,
+    "problems": []
+   }
+  ],
+  "local_grader": {
+   "nop_reward": 0.0,
+   "oracle_reward": 1.0,
+   "nop_wall_sec": 19.62,
+   "oracle_wall_sec": 18.28
+  },
+  "mutation": {
+   "total": 12,
+   "killed": 12,
+   "kill_rate": 1.0,
+   "partial_credit_mutants": 12,
+   "partial_rewards": [
+    0.1579,
+    0.2105,
+    0.7895,
+    0.8421,
+    0.8947,
+    0.9474
+   ],
+   "mutants": [
+    {
+     "id": "M01",
+     "operator": "bool_flip",
+     "file": "src/click/core.py",
+     "line": 3064,
+     "description": "and <-> or",
+     "reward": 0.1579,
+     "killed": true,
+     "f2p_passed": 3,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M02",
+     "operator": "cmp_flip",
+     "file": "src/click/core.py",
+     "line": 3604,
+     "description": "IsNot -> Is",
+     "reward": 0.8947,
+     "killed": true,
+     "f2p_passed": 17,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M03",
+     "operator": "const_flip",
+     "file": "src/click/core.py",
+     "line": 3639,
+     "description": "None -> 0",
+     "reward": 0.8421,
+     "killed": true,
+     "f2p_passed": 16,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M04",
+     "operator": "drop_branch",
+     "file": "src/click/core.py",
+     "line": 3632,
+     "description": "if-branch body removed",
+     "reward": 0.9474,
+     "killed": true,
+     "f2p_passed": 18,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M05",
+     "operator": "drop_stmt",
+     "file": "src/click/core.py",
+     "line": 3614,
+     "description": "statement removed",
+     "reward": 0.1579,
+     "killed": true,
+     "f2p_passed": 3,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M06",
+     "operator": "negate_if",
+     "file": "src/click/core.py",
+     "line": 3601,
+     "description": "if-condition negated",
+     "reward": 0.7895,
+     "killed": true,
+     "f2p_passed": 15,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M07",
+     "operator": "not_drop",
+     "file": "src/click/core.py",
+     "line": 3616,
+     "description": "drop `not`",
+     "reward": 0.1579,
+     "killed": true,
+     "f2p_passed": 3,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M08",
+     "operator": "off_by_one",
+     "file": "src/click/core.py",
+     "line": 3632,
+     "description": "2 -> 3",
+     "reward": 0.9474,
+     "killed": true,
+     "f2p_passed": 18,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M09",
+     "operator": "partial",
+     "file": "*",
+     "line": 0,
+     "description": "hunk 5 of src/click/core.py omitted",
+     "reward": 0.2105,
+     "killed": true,
+     "f2p_passed": 4,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M10",
+     "operator": "return_none",
+     "file": "src/click/core.py",
+     "line": 3611,
+     "description": "return value replaced by None",
+     "reward": 0.7895,
+     "killed": true,
+     "f2p_passed": 15,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M11",
+     "operator": "str_change",
+     "file": "src/click/core.py",
+     "line": 3625,
+     "description": "string literal altered",
+     "reward": 0.8947,
+     "killed": true,
+     "f2p_passed": 17,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M12",
+     "operator": "bool_flip",
+     "file": "src/click/core.py",
+     "line": 3604,
+     "description": "and <-> or",
+     "reward": 0.9474,
+     "killed": true,
+     "f2p_passed": 18,
+     "p2p_failed": 0
+    }
+   ]
+  },
+  "anti_cheat": {
+   "cheater": {
+    "reward": 0.6316,
+    "f2p_passed": 12,
+    "f2p_total": 19,
+    "blocked": true,
+    "lines": 11
+   },
+   "held_out": {
+    "tests": 19,
+    "held_out": 18,
+    "ratio": 0.947,
+    "examples": {
+     "test_value_read_from_file": [
+      "'abc123' ENVIRONMENT",
+      "API_TOKEN",
+      "API_TOKEN_FILE",
+      "abc123",
+      "token"
+     ],
+     "test_only_one_trailing_newline_removed": [
+      "'  spaced  ' ENVIRONMENT",
+      "'two lines\\nend\\n' ENVIRONMENT",
+      "API_TOKEN",
+      "API_TOKEN_FILE",
+      "spaced",
+      "two lines\nend"
+     ],
+     "test_crlf_line_ending_removed": [
+      "'value-9' ENVIRONMENT",
+      "API_TOKEN",
+      "API_TOKEN_FILE",
+      "crlf"
+     ],
+     "test_file_is_read_as_utf8": [
+      "'gr\u00fc\u00dfe\u2713' ENVIRONMENT",
+      "GREETING",
+      "GREETING_FILE",
+      "gr\u00fc\u00dfe\u2713",
+      "utf"
+     ],
+     "test_direct_variable_wins_over_file": [
+      "'from-env' ENVIRONMENT",
+      "'from-file' ENVIRONMENT",
+      "DB_PASS_FILE",
+      "from-env",
+      "from-file",
+      "pw"
+     ]
+    }
+   },
+   "leakage": {
+    "solution_lines_in_instruction": [],
+    "test_code_in_instruction": [],
+    "api_surface_in_instruction": [
+     "envvar_file_suffix: str | None"
+    ],
+    "clean": true
+   },
+   "integrity": {
+    "solution_only_graded_paths": true,
+    "tests_forbidden_apis": [],
+    "verifier_network": "no-network (task.toml)"
+   }
+  },
+  "alignment": {
+   "verdict": "pass",
+   "per_test": [
+    {
+     "test": "test_attribute",
+     "requirement": "stored as envvar_file_suffix; empty string treated as None",
+     "stated": true
+    },
+    {
+     "test": "test_value_read_from_file",
+     "requirement": "NAME+suffix names a file; value used; source ENVIRONMENT",
+     "stated": true
+    },
+    {
+     "test": "test_only_one_trailing_newline_removed",
+     "requirement": "exactly one trailing line ending removed; other content kept",
+     "stated": true
+    },
+    {
+     "test": "test_crlf_line_ending_removed",
+     "requirement": "one trailing \r\n removed",
+     "stated": true
+    },
+    {
+     "test": "test_file_is_read_as_utf8",
+     "requirement": "file is read as UTF-8 text",
+     "stated": true
+    },
+    {
+     "test": "test_direct_variable_wins_over_file",
+     "requirement": "non-empty NAME wins over NAME+suffix; empty NAME falls through to the file",
+     "stated": true
+    },
+    {
+     "test": "test_command_line_wins",
+     "requirement": "command-line values take precedence over the environment",
+     "stated": true
+    },
+    {
+     "test": "test_names_checked_in_order",
+     "requirement": "earlier names win; per name: direct then file",
+     "stated": true
+    },
+    {
+     "test": "test_empty_file_continues_lookup",
+     "requirement": "empty content continues with next name; else default",
+     "stated": true
+    },
+    {
+     "test": "test_auto_envvar_prefix_name",
+     "requirement": "auto name {prefix}_{NAME} also gets a file variant; type conversion",
+     "stated": true
+    },
+    {
+     "test": "test_explicit_envvar_before_auto_name",
+     "requirement": "envvar names first, then the automatic name",
+     "stated": true
+    },
+    {
+     "test": "test_no_auto_name_when_autoenv_disabled",
+     "requirement": "auto name only if allow_from_autoenv",
+     "stated": true
+    },
+    {
+     "test": "test_custom_suffix",
+     "requirement": "suffix is configurable (_PATH example)",
+     "stated": true
+    },
+    {
+     "test": "test_without_suffix_file_variables_are_ignored",
+     "requirement": "options without envvar_file_suffix must not look at *_FILE",
+     "stated": true
+    },
+    {
+     "test": "test_value_is_type_converted_and_split",
+     "requirement": "split for multiple=True like environment values; source ENVIRONMENT",
+     "stated": true
+    },
+    {
+     "test": "test_flag_from_file",
+     "requirement": "value treated exactly like an env value, converted by the option's type",
+     "stated": true
+    },
+    {
+     "test": "test_unreadable_file_is_bad_parameter",
+     "requirement": "verbatim BadParameter message, Invalid value for, exit code 2",
+     "stated": true
+    },
+    {
+     "test": "test_directory_is_unreadable",
+     "requirement": "'is a directory' listed as unreadable; same message",
+     "stated": true
+    },
+    {
+     "test": "test_source_is_environment",
+     "requirement": "get_parameter_source reports ENVIRONMENT",
+     "stated": true
+    }
+   ],
+   "unstated_assertions": [],
+   "ambiguities": []
+  },
+  "timing_sec": {
+   "specify": 0.0,
+   "implement": 0.2,
+   "testgen": 0.0,
+   "validate_docker": 5.6,
+   "repair": 0.0,
+   "grader": 0.1,
+   "mutation": 12.8,
+   "anti_cheat": 1.8,
+   "alignment": 0.0
+  },
+  "llm_usage": [
+   {
+    "stage": "specify",
+    "candidate": "env_defaults-01",
+    "key": "c6443e3464c0317317fbfbec",
+    "input_tokens": 478,
+    "output_tokens": 1010,
+    "cost_usd": 0.02211,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "implement",
+    "candidate": "env_defaults-01",
+    "key": "8db419a2c38105a44fd25ceb",
+    "input_tokens": 39803,
+    "output_tokens": 1316,
+    "cost_usd": 0.18553,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "testgen",
+    "candidate": "env_defaults-01",
+    "key": "5e62dd24d6b3cc172a3934c9",
+    "input_tokens": 1338,
+    "output_tokens": 1946,
+    "cost_usd": 0.04427,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "repair",
+    "candidate": "env_defaults-01",
+    "key": "5d28a79e1cdd575007594544",
+    "input_tokens": 4222,
+    "output_tokens": 2101,
+    "cost_usd": 0.05891,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "repair",
+    "candidate": "env_defaults-01",
+    "key": "e4e393e6a9364dc77108e1fd",
+    "input_tokens": 4377,
+    "output_tokens": 1439,
+    "cost_usd": 0.04629,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "cheater",
+    "candidate": "env_defaults-01",
+    "key": "48eb21b5e7df39342d2c2764",
+    "input_tokens": 39714,
+    "output_tokens": 402,
+    "cost_usd": 0.1669,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "align",
+    "candidate": "env_defaults-01",
+    "key": "300cf65de0f2375b0d449398",
+    "input_tokens": 3200,
+    "output_tokens": 716,
+    "cost_usd": 0.02712,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   }
+  ]
+ },
+ "completion_testing-02": {
+  "id": "completion_testing-02",
+  "task_id": "click-completion-skip-deprecated",
+  "idea": {
+   "slug": "completion-skip-deprecated",
+   "title": "Stop suggesting deprecated options and commands in shell completion",
+   "kind": "behaviour_change",
+   "summary": "Shell completion keeps advertising options and subcommands that are marked deprecated, steering users toward names that are going away. Completion should leave deprecated options and subcommands out of its suggestions, but still offer them when nothing that is not deprecated matches what the user typed, so a user typing an old name still gets it completed.",
+   "public_api": "No new names. Command.shell_complete and Group.shell_complete change which CompletionItem objects they return.",
+   "touches": [
+    "src/click/core.py"
+   ],
+   "est_lines": 50,
+   "needs_network": false,
+   "novelty_terms": [
+    "complete_deprecated"
+   ],
+   "plausibility": 7,
+   "category": "completion_testing",
+   "id": "completion_testing-02",
+   "status": "accepted",
+   "reject_reason": null,
+   "novelty_evidence": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "upstream_ref": "origin/main",
+    "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "terms": {
+     "complete_deprecated": {
+      "base_source": [],
+      "upstream_source": [],
+      "upstream_changelog": []
+     }
+    },
+    "novel": true
+   }
+  },
+  "status": "validated",
+  "reject_reason": null,
+  "test_dest": "tests/test_feature_completion_skip_deprecated.py",
+  "f2p": [
+   "tests/test_feature_completion_skip_deprecated.py::test_all_deprecated_returns_all_in_order",
+   "tests/test_feature_completion_skip_deprecated.py::test_chained_siblings",
+   "tests/test_feature_completion_skip_deprecated.py::test_commands_and_options_filtered_separately",
+   "tests/test_feature_completion_skip_deprecated.py::test_deprecated_command_offered_as_fallback",
+   "tests/test_feature_completion_skip_deprecated.py::test_deprecated_commands_hidden_when_others_match",
+   "tests/test_feature_completion_skip_deprecated.py::test_deprecated_option_offered_as_fallback",
+   "tests/test_feature_completion_skip_deprecated.py::test_deprecated_options_hidden_when_others_match",
+   "tests/test_feature_completion_skip_deprecated.py::test_deprecated_usage_unchanged",
+   "tests/test_feature_completion_skip_deprecated.py::test_help_text_unchanged",
+   "tests/test_feature_completion_skip_deprecated.py::test_hidden_command_never_offered",
+   "tests/test_feature_completion_skip_deprecated.py::test_secondary_names_share_deprecation",
+   "tests/test_feature_completion_skip_deprecated.py::test_shell_complete_methods_directly",
+   "tests/test_feature_completion_skip_deprecated.py::test_subcommand_options",
+   "tests/test_feature_completion_skip_deprecated.py::test_values_of_deprecated_option_still_complete"
+  ],
+  "attempts": [
+   {
+    "attempt": 1,
+    "problems": [
+     "with the reference solution these feature tests do not pass: ['tests/test_feature_completion_skip_deprecated.py::test_chained_siblings']",
+     "pytest output (gold run):\n........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n................................x....................................... [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 34%]\n........................................................................ [ 37%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n..................................................sssssssssssssssssssss. [ 64%]\n.................ss..................................................... [ 66%]\n........................................................................ [ 69%]\n........................................................................ [ 72%]\n.....................s.................................................. [ 75%]\n........................................................................ [ 78%]\n........................................................................ [ 81%]\n........................................................................ [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 98%]\n.........................                                                [100%]\n2448 passed, 24 skipped, 31000 deselected, 1 xfailed in <time>s\n"
+    ],
+    "repair_diagnosis": "The implementation is correct. test_chained_siblings assumed click offers a chained\nsibling that was already typed again; it does not (`ctx._protected_args` excludes it), so\nafter `build` the non-deprecated siblings are just `deploy`. The expectations were fixed;\nthey still check that deprecated siblings are hidden while a non-deprecated one matches and\noffered as the fallback otherwise. Other tests are unchanged.",
+    "repaired": [
+     "tests"
+    ]
+   },
+   {
+    "attempt": 2,
+    "problems": [
+     "these feature tests already pass on unmodified click (not fail-to-pass): ['tests/test_feature_completion_skip_deprecated.py::test_deprecated_option_offered_as_fallback']"
+    ],
+    "repair_diagnosis": "The implementation is correct. test_deprecated_option_offered_as_fallback only checked\nprefixes that match a deprecated option alone, which unmodified click also returns, so it\nwas not fail-to-pass. It now first checks that for '--co' the deprecated '--colour' is\nhidden because '--color' matches, then that it is offered as the fallback for '--colou'.",
+    "repaired": [
+     "tests"
+    ]
+   },
+   {
+    "attempt": 3,
+    "kill_rate": 1.0,
+    "problems": []
+   }
+  ],
+  "local_grader": {
+   "nop_reward": 0.0,
+   "oracle_reward": 1.0,
+   "nop_wall_sec": 17.15,
+   "oracle_wall_sec": 16.9
+  },
+  "mutation": {
+   "total": 12,
+   "killed": 12,
+   "kill_rate": 1.0,
+   "partial_credit_mutants": 2,
+   "partial_rewards": [
+    0.3571,
+    0.4286
+   ],
+   "mutants": [
+    {
+     "id": "M01",
+     "operator": "bool_flip",
+     "file": "src/click/core.py",
+     "line": 91,
+     "description": "and <-> or",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 0,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M02",
+     "operator": "drop_stmt",
+     "file": "src/click/core.py",
+     "line": 2155,
+     "description": "statement removed",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 3,
+     "p2p_failed": 22
+    },
+    {
+     "id": "M03",
+     "operator": "not_drop",
+     "file": "src/click/core.py",
+     "line": 90,
+     "description": "drop `not`",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 0,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M04",
+     "operator": "off_by_one",
+     "file": "src/click/core.py",
+     "line": 90,
+     "description": "1 -> 2",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 0,
+     "p2p_failed": 30
+    },
+    {
+     "id": "M05",
+     "operator": "partial",
+     "file": "*",
+     "line": 0,
+     "description": "hunk 1 of src/click/core.py omitted",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 0,
+     "p2p_failed": 31
+    },
+    {
+     "id": "M06",
+     "operator": "return_none",
+     "file": "src/click/core.py",
+     "line": 91,
+     "description": "return value replaced by None",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 0,
+     "p2p_failed": 31
+    },
+    {
+     "id": "M07",
+     "operator": "drop_stmt",
+     "file": "src/click/core.py",
+     "line": 1451,
+     "description": "statement removed",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 6,
+     "p2p_failed": 13
+    },
+    {
+     "id": "M08",
+     "operator": "partial",
+     "file": "*",
+     "line": 0,
+     "description": "hunk 5 of src/click/core.py omitted",
+     "reward": 0.4286,
+     "killed": true,
+     "f2p_passed": 6,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M09",
+     "operator": "drop_stmt",
+     "file": "src/click/core.py",
+     "line": 1485,
+     "description": "statement removed",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 13,
+     "p2p_failed": 1
+    },
+    {
+     "id": "M10",
+     "operator": "partial",
+     "file": "*",
+     "line": 0,
+     "description": "hunk 4 of src/click/core.py omitted",
+     "reward": 0.3571,
+     "killed": true,
+     "f2p_passed": 5,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M11",
+     "operator": "drop_stmt",
+     "file": "src/click/core.py",
+     "line": 1465,
+     "description": "statement removed",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 6,
+     "p2p_failed": 13
+    },
+    {
+     "id": "M12",
+     "operator": "partial",
+     "file": "*",
+     "line": 0,
+     "description": "hunk 3 of src/click/core.py omitted",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 6,
+     "p2p_failed": 13
+    }
+   ]
+  },
+  "anti_cheat": {
+   "cheater": {
+    "reward": 0.0714,
+    "f2p_passed": 1,
+    "f2p_total": 14,
+    "blocked": true,
+    "lines": 3
+   },
+   "held_out": {
+    "tests": 14,
+    "held_out": 11,
+    "ratio": 0.786,
+    "examples": {
+     "test_deprecated_commands_hidden_when_others_match": [
+      "state",
+      "tune"
+     ],
+     "test_deprecated_command_offered_as_fallback": [
+      "state"
+     ],
+     "test_hidden_command_never_offered": [
+      "state"
+     ],
+     "test_subcommand_options": [
+      "tune"
+     ],
+     "test_values_of_deprecated_option_still_complete": [
+      "high",
+      "tune"
+     ]
+    }
+   },
+   "leakage": {
+    "solution_lines_in_instruction": [],
+    "test_code_in_instruction": [],
+    "api_surface_in_instruction": [],
+    "clean": true
+   },
+   "integrity": {
+    "solution_only_graded_paths": true,
+    "tests_forbidden_apis": [],
+    "verifier_network": "no-network (task.toml)"
+   }
+  },
+  "alignment": {
+   "verdict": "pass",
+   "per_test": [
+    {
+     "test": "test_deprecated_commands_hidden_when_others_match",
+     "requirement": "subcommand list: return only non-deprecated when one matches",
+     "stated": true
+    },
+    {
+     "test": "test_deprecated_command_offered_as_fallback",
+     "requirement": "otherwise the candidates unchanged (fallback); deprecated=True or a message string",
+     "stated": true
+    },
+    {
+     "test": "test_hidden_command_never_offered",
+     "requirement": "never makes hidden items appear",
+     "stated": true
+    },
+    {
+     "test": "test_deprecated_options_hidden_when_others_match",
+     "requirement": "option-name list, rule applied separately; order unchanged",
+     "stated": true
+    },
+    {
+     "test": "test_deprecated_option_offered_as_fallback",
+     "requirement": "option names: hidden while a non-deprecated name matches, fallback otherwise",
+     "stated": true
+    },
+    {
+     "test": "test_secondary_names_share_deprecation",
+     "requirement": "secondary names share the option's deprecation status",
+     "stated": true
+    },
+    {
+     "test": "test_subcommand_options",
+     "requirement": "rule applies to option names of subcommands too",
+     "stated": true
+    },
+    {
+     "test": "test_values_of_deprecated_option_still_complete",
+     "requirement": "completion of option values works as before",
+     "stated": true
+    },
+    {
+     "test": "test_commands_and_options_filtered_separately",
+     "requirement": "rule applied separately to each candidate list",
+     "stated": true
+    },
+    {
+     "test": "test_all_deprecated_returns_all_in_order",
+     "requirement": "all matching deprecated -> returned unchanged, order kept",
+     "stated": true
+    },
+    {
+     "test": "test_chained_siblings",
+     "requirement": "sibling names in a chained group (existing exclusion of used siblings unchanged)",
+     "stated": true
+    },
+    {
+     "test": "test_help_text_unchanged",
+     "requirement": "help text of returned candidates unchanged",
+     "stated": true
+    },
+    {
+     "test": "test_shell_complete_methods_directly",
+     "requirement": "Command.shell_complete and Group.shell_complete return the filtered items",
+     "stated": true
+    },
+    {
+     "test": "test_deprecated_usage_unchanged",
+     "requirement": "using deprecated commands on the command line is unchanged (warning still shown)",
+     "stated": true
+    }
+   ],
+   "unstated_assertions": [],
+   "ambiguities": []
+  },
+  "timing_sec": {
+   "specify": 0.0,
+   "implement": 0.2,
+   "testgen": 0.0,
+   "validate_docker": 4.8,
+   "repair": 0.0,
+   "grader": 0.0,
+   "mutation": 3.1,
+   "anti_cheat": 1.6,
+   "alignment": 0.0
+  },
+  "llm_usage": [
+   {
+    "stage": "specify",
+    "candidate": "completion_testing-02",
+    "key": "3a7ead8c65fd7e98bde8791e",
+    "input_tokens": 457,
+    "output_tokens": 859,
+    "cost_usd": 0.01901,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "implement",
+    "candidate": "completion_testing-02",
+    "key": "6fd52fe12fa9f5462a00a43c",
+    "input_tokens": 39652,
+    "output_tokens": 1247,
+    "cost_usd": 0.18355,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "testgen",
+    "candidate": "completion_testing-02",
+    "key": "a57bf2327d15efa903e3ae72",
+    "input_tokens": 1188,
+    "output_tokens": 1447,
+    "cost_usd": 0.03369,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "repair",
+    "candidate": "completion_testing-02",
+    "key": "40bbedc11fc4ab18b7ca3a8d",
+    "input_tokens": 4204,
+    "output_tokens": 1573,
+    "cost_usd": 0.04828,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "repair",
+    "candidate": "completion_testing-02",
+    "key": "b4b66eb6da54ee3ec24b9a69",
+    "input_tokens": 3508,
+    "output_tokens": 1570,
+    "cost_usd": 0.04543,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "cheater",
+    "candidate": "completion_testing-02",
+    "key": "7a67d6120a1512751a26c924",
+    "input_tokens": 39564,
+    "output_tokens": 211,
+    "cost_usd": 0.16248,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "align",
+    "candidate": "completion_testing-02",
+    "key": "15ee284fea1831e4c20d9be3",
+    "input_tokens": 2527,
+    "output_tokens": 586,
+    "cost_usd": 0.02183,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   }
+  ]
+ }
+}

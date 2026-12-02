@@ -1,0 +1,129 @@
+{
+ "stages": [
+  {
+   "stage": "ideas proposed",
+   "count": 30
+  },
+  {
+   "stage": "passed gates (novelty, scope, bug-fix, network, deprecated)",
+   "count": 18
+  },
+  {
+   "stage": "specified + implemented + tested",
+   "count": 5
+  },
+  {
+   "stage": "passed validation (fail/pass, mutation, anti-cheat, alignment)",
+   "count": 5
+  },
+  {
+   "stage": "passed diversity",
+   "count": 5
+  },
+  {
+   "stage": "final tasks",
+   "count": 5
+  }
+ ],
+ "rejected": [
+  {
+   "id": "param_type-03",
+   "slug": "intrange-clamp",
+   "category": "param_type",
+   "stage": "ideate",
+   "reason": "novelty: already exists upstream (clamp)"
+  },
+  {
+   "id": "param_type-04",
+   "slug": "url-param-type",
+   "category": "param_type",
+   "stage": "ideate",
+   "reason": "network: feature or tests would need network access"
+  },
+  {
+   "id": "param_type-05",
+   "slug": "path-allowed-suffixes",
+   "category": "param_type",
+   "stage": "ideate",
+   "reason": "novelty: already exists upstream (suffixes)"
+  },
+  {
+   "id": "help_formatting-04",
+   "slug": "context-show-default",
+   "category": "help_formatting",
+   "stage": "ideate",
+   "reason": "novelty: already exists upstream (show_default)"
+  },
+  {
+   "id": "help_formatting-05",
+   "slug": "help-content-width-setting",
+   "category": "help_formatting",
+   "stage": "ideate",
+   "reason": "novelty: already exists upstream (max_content_width)"
+  },
+  {
+   "id": "help_formatting-06",
+   "slug": "examples-help-section",
+   "category": "help_formatting",
+   "stage": "ideate",
+   "reason": "novelty: already exists upstream (examples)"
+  },
+  {
+   "id": "option_interactions-05",
+   "slug": "deprecated-option-replacement",
+   "category": "option_interactions",
+   "stage": "ideate",
+   "reason": "novelty: already exists upstream (deprecated)"
+  },
+  {
+   "id": "env_defaults-03",
+   "slug": "argument-auto-envvar",
+   "category": "env_defaults",
+   "stage": "ideate",
+   "reason": "novelty: already exists upstream (allow_from_autoenv)"
+  },
+  {
+   "id": "env_defaults-04",
+   "slug": "flag-envvar-yes-no",
+   "category": "env_defaults",
+   "stage": "ideate",
+   "reason": "novelty: already exists upstream (str_to_bool)"
+  },
+  {
+   "id": "env_defaults-06",
+   "slug": "report-parameter-source",
+   "category": "env_defaults",
+   "stage": "ideate",
+   "reason": "novelty: already exists upstream (get_parameter_source)"
+  },
+  {
+   "id": "completion_testing-01",
+   "slug": "isolated-filesystem-seed-files",
+   "category": "completion_testing",
+   "stage": "ideate",
+   "reason": "deprecated: builds on deprecated API ['isolated_filesystem']"
+  },
+  {
+   "id": "completion_testing-04",
+   "slug": "clirunner-terminal-width",
+   "category": "completion_testing",
+   "stage": "ideate",
+   "reason": "novelty: already exists upstream (terminal_width)"
+  }
+ ],
+ "accepted_not_needed": [
+  "param_type-02",
+  "param_type-06",
+  "help_formatting-02",
+  "help_formatting-03",
+  "option_interactions-02",
+  "option_interactions-03",
+  "option_interactions-04",
+  "option_interactions-06",
+  "env_defaults-02",
+  "env_defaults-05",
+  "completion_testing-03",
+  "completion_testing-05",
+  "completion_testing-06"
+ ]
+}

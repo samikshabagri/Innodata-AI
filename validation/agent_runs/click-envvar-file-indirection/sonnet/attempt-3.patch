@@ -1,0 +1,82 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..2e3a82c 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2999,6 +2999,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        envvar_file_suffix: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3054,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.envvar_file_suffix = envvar_file_suffix or None
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3562,6 +3564,9 @@ class Option(Parameter):
+ 
+         :meta private:
+         """
++        if self.envvar_file_suffix is not None:
++            return self._resolve_envvar_value_with_files(ctx)
++
+         rv = super().resolve_envvar_value(ctx)
+ 
+         if rv is not None:
+@@ -3576,6 +3581,51 @@ class Option(Parameter):
+ 
+         return None
+ 
++    def _resolve_envvar_value_with_files(self, ctx: Context) -> str | None:
++        names: list[str] = []
++
++        if self.envvar:
++            if isinstance(self.envvar, str):
++                names.append(self.envvar)
++            else:
++                names.extend(self.envvar)
++
++        if self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name:
++            names.append(f"{ctx.auto_envvar_prefix}_{self.name.upper()}")
++
++        suffix = self.envvar_file_suffix or ""
++
++        for name in names:
++            rv = os.environ.get(name)
++
++            if rv:
++                return rv
++
++            file_var = name + suffix
++            path = os.environ.get(file_var)
++
++            if path:
++                try:
++                    with open(path, encoding="utf-8", newline="") as f:
++                        content = f.read()
++                except (OSError, UnicodeError) as e:
++                    raise BadParameter(
++                        f"Could not read {path!r} given by environment variable"
++                        f" {file_var}.",
++                        ctx=ctx,
++                        param=self,
++                    ) from e
++
++                if content.endswith("\r\n"):
++                    content = content[:-2]
++                elif content.endswith("\n"):
++                    content = content[:-1]
++
++                if content:
++                    return content
++
++        return None
++
+     def value_from_envvar(self, ctx: Context) -> t.Any:
+         """For :class:`Option`, this method processes the raw environment variable
+         string the same way as :func:`Parameter.value_from_envvar` does.

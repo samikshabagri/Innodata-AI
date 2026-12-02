@@ -1,0 +1,77 @@
+{
+ "duration-param-type": {
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "terms": {
+   "Duration": {
+    "base_source": [],
+    "upstream_source": [],
+    "upstream_changelog": []
+   },
+   "timedelta": {
+    "base_source": [],
+    "upstream_source": [],
+    "upstream_changelog": []
+   }
+  },
+  "novel": true
+ },
+ "option-help-groups": {
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "terms": {
+   "help_group": {
+    "base_source": [],
+    "upstream_source": [],
+    "upstream_changelog": []
+   }
+  },
+  "novel": true
+ },
+ "option-conflicts-and-dependencies": {
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "terms": {
+   "conflicts_with": {
+    "base_source": [],
+    "upstream_source": [],
+    "upstream_changelog": []
+   },
+   "depends_on": {
+    "base_source": [],
+    "upstream_source": [],
+    "upstream_changelog": []
+   }
+  },
+  "novel": true
+ },
+ "envvar-file-indirection": {
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "terms": {
+   "envvar_file_suffix": {
+    "base_source": [],
+    "upstream_source": [],
+    "upstream_changelog": []
+   }
+  },
+  "novel": true
+ },
+ "completion-skip-deprecated": {
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_ref": "origin/main",
+  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+  "terms": {
+   "complete_deprecated": {
+    "base_source": [],
+    "upstream_source": [],
+    "upstream_changelog": []
+   }
+  },
+  "novel": true
+ }
+}

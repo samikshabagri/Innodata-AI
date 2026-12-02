@@ -1,0 +1,112 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..b9009ad 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -99,6 +99,13 @@ def _check_nested_chain(
+     raise RuntimeError(message)
+ 
+ 
++def _normalize_param_names(value: str | cabc.Sequence[str]) -> tuple[str, ...]:
++    """Accept a single parameter name or a sequence of names as a tuple."""
++    if isinstance(value, str):
++        return (value,)
++    return tuple(value)
++
++
+ def _echo_aborted() -> None:
+     """Write the final abort message to standard error."""
+     echo(_("Aborted!"), file=sys.stderr)
+@@ -1384,6 +1391,8 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        self._check_param_relations(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -1397,6 +1406,55 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_param_relations(self, ctx: Context) -> None:
++        """Validate the ``conflicts_with`` and ``depends_on`` declarations of the
++        options of this command, once all parameters have been processed.
++        """
++        params = self.get_params(ctx)
++        by_name = {param.name: param for param in params}
++        options = [param for param in params if isinstance(param, Option)]
++
++        for option in options:
++            for other_name in (*option.conflicts_with, *option.depends_on):
++                if other_name not in by_name:
++                    raise TypeError(
++                        f"Option {option.name!r} refers to unknown parameter"
++                        f" {other_name!r}."
++                    )
++
++        if ctx.resilient_parsing:
++            return
++
++        def _provided(name: str) -> bool:
++            return ctx.get_parameter_source(name) in (
++                ParameterSource.COMMANDLINE,
++                ParameterSource.ENVIRONMENT,
++                ParameterSource.PROMPT,
++            )
++
++        for option in options:
++            if not _provided(option.name):
++                continue
++
++            option_hint = option.get_error_hint(ctx)
++
++            for other_name in option.conflicts_with:
++                if _provided(other_name):
++                    other_hint = by_name[other_name].get_error_hint(ctx)
++                    raise UsageError(
++                        f"Option {option_hint} cannot be used together with"
++                        f" {other_hint}.",
++                        ctx=ctx,
++                    )
++
++            for other_name in option.depends_on:
++                if not _provided(other_name):
++                    other_hint = by_name[other_name].get_error_hint(ctx)
++                    raise UsageError(
++                        f"Option {option_hint} requires {other_hint}.",
++                        ctx=ctx,
++                    )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2962,6 +3020,9 @@ class Option(Parameter):
+ 
+     param_type_name = "option"
+ 
++    conflicts_with: tuple[str, ...]
++    depends_on: tuple[str, ...]
++
+     prompt: str | None
+     confirmation_prompt: bool | str
+     prompt_required: bool
+@@ -2999,6 +3060,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: str | cabc.Sequence[str] = (),
++        depends_on: str | cabc.Sequence[str] = (),
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3073,9 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        self.conflicts_with: tuple[str, ...] = _normalize_param_names(conflicts_with)
++        self.depends_on: tuple[str, ...] = _normalize_param_names(depends_on)
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:

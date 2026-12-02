@@ -1,0 +1,72 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..519dc0c 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1296,15 +1296,31 @@ class Command:
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all the options into the formatter if they exist."""
+         opts = []
++        # Group names in order of first use; each maps to its help records.
++        groups: dict[str, list[tuple[str, str]]] = {}
+         for param in self.get_params(ctx):
++            group = getattr(param, "help_group", None)
++            if group is not None and not isinstance(param, Argument):
++                groups.setdefault(group, [])
++
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
++            if rv is None or isinstance(param, Argument):
++                continue
++
++            if group is None:
+                 opts.append(rv)
++            else:
++                groups[group].append(rv)
+ 
+         if opts:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        for group, rows in groups.items():
++            if rows:
++                with formatter.section(group):
++                    formatter.write_dl(rows)
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -2932,6 +2948,10 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param help_group: list this option under its own section, with this
++        name as the heading, in the help output of its command, instead of
++        in the ``Options`` section. ``None`` (the default) keeps the option
++        in ``Options``.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
+     .. versionchanged:: 8.4.0
+@@ -2979,6 +2999,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    help_group: str | None
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3020,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3075,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.help_group = help_group
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)

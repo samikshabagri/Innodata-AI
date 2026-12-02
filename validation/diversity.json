@@ -1,0 +1,113 @@
+{
+ "pairs": [
+  {
+   "a": "click-completion-skip-deprecated",
+   "b": "click-duration-param-type",
+   "tfidf_cosine": 0.006,
+   "symbol_jaccard": 0.0,
+   "llm_similarity": 0.05,
+   "shared_symbols": [],
+   "too_similar": false
+  },
+  {
+   "a": "click-completion-skip-deprecated",
+   "b": "click-envvar-file-indirection",
+   "tfidf_cosine": 0.013,
+   "symbol_jaccard": 0.0,
+   "llm_similarity": 0.05,
+   "shared_symbols": [],
+   "too_similar": false
+  },
+  {
+   "a": "click-completion-skip-deprecated",
+   "b": "click-option-conflicts-and-dependencies",
+   "tfidf_cosine": 0.014,
+   "symbol_jaccard": 0.143,
+   "llm_similarity": 0.1,
+   "shared_symbols": [
+    "src/click/core.py:Command"
+   ],
+   "too_similar": false
+  },
+  {
+   "a": "click-completion-skip-deprecated",
+   "b": "click-option-help-groups",
+   "tfidf_cosine": 0.059,
+   "symbol_jaccard": 0.2,
+   "llm_similarity": 0.1,
+   "shared_symbols": [
+    "src/click/core.py:Command"
+   ],
+   "too_similar": false
+  },
+  {
+   "a": "click-duration-param-type",
+   "b": "click-envvar-file-indirection",
+   "tfidf_cosine": 0.019,
+   "symbol_jaccard": 0.0,
+   "llm_similarity": 0.05,
+   "shared_symbols": [],
+   "too_similar": false
+  },
+  {
+   "a": "click-duration-param-type",
+   "b": "click-option-conflicts-and-dependencies",
+   "tfidf_cosine": 0.036,
+   "symbol_jaccard": 0.0,
+   "llm_similarity": 0.05,
+   "shared_symbols": [],
+   "too_similar": false
+  },
+  {
+   "a": "click-duration-param-type",
+   "b": "click-option-help-groups",
+   "tfidf_cosine": 0.008,
+   "symbol_jaccard": 0.0,
+   "llm_similarity": 0.05,
+   "shared_symbols": [],
+   "too_similar": false
+  },
+  {
+   "a": "click-envvar-file-indirection",
+   "b": "click-option-conflicts-and-dependencies",
+   "tfidf_cosine": 0.046,
+   "symbol_jaccard": 0.2,
+   "llm_similarity": 0.15,
+   "shared_symbols": [
+    "src/click/core.py:Option"
+   ],
+   "too_similar": false
+  },
+  {
+   "a": "click-envvar-file-indirection",
+   "b": "click-option-help-groups",
+   "tfidf_cosine": 0.04,
+   "symbol_jaccard": 0.333,
+   "llm_similarity": 0.1,
+   "shared_symbols": [
+    "src/click/core.py:Option"
+   ],
+   "too_similar": false
+  },
+  {
+   "a": "click-option-conflicts-and-dependencies",
+   "b": "click-option-help-groups",
+   "tfidf_cosine": 0.032,
+   "symbol_jaccard": 0.5,
+   "llm_similarity": 0.2,
+   "shared_symbols": [
+    "src/click/core.py:Command",
+    "src/click/core.py:Option"
+   ],
+   "too_similar": false
+  }
+ ],
+ "categories_distinct": true,
+ "thresholds": {
+  "tfidf_cosine": 0.5,
+  "symbol_jaccard": 0.5,
+  "llm_similarity": 0.6
+ },
+ "llm_verdict": "diverse",
+ "passed": true
+}

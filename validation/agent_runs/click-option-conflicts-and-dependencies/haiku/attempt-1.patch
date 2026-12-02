@@ -1,0 +1,105 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..449df84 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1374,6 +1374,8 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        _check_param_constraints(ctx, self.get_params(ctx))
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -2206,6 +2208,60 @@ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:
+     return iter(value)
+ 
+ 
++def _normalize_param_names(names: str | cabc.Sequence[str]) -> tuple[str, ...]:
++    if isinstance(names, str):
++        return (names,)
++    return tuple(names)
++
++
++def _param_is_provided(ctx: Context, name: str) -> bool:
++    return ctx.get_parameter_source(name) in (
++        ParameterSource.COMMANDLINE,
++        ParameterSource.ENVIRONMENT,
++        ParameterSource.PROMPT,
++    )
++
++
++def _check_param_constraints(ctx: Context, params: cabc.Sequence[Parameter]) -> None:
++    """Validate the ``conflicts_with`` and ``depends_on`` declarations of the
++    parameters of a command, once all of them have been processed.
++    """
++    by_name = {param.name: param for param in params}
++
++    for param in params:
++        conflicts_with: tuple[str, ...] = getattr(param, "conflicts_with", ())
++        depends_on: tuple[str, ...] = getattr(param, "depends_on", ())
++
++        if not conflicts_with and not depends_on:
++            continue
++
++        for other_name in (*conflicts_with, *depends_on):
++            if other_name not in by_name:
++                raise TypeError(
++                    f"Parameter {param.name!r} refers to unknown parameter"
++                    f" {other_name!r} in 'conflicts_with' or 'depends_on'."
++                )
++
++        if ctx.resilient_parsing or not _param_is_provided(ctx, param.name):
++            continue
++
++        for other_name in conflicts_with:
++            if _param_is_provided(ctx, other_name):
++                raise UsageError(
++                    f"Option {param.get_error_hint(ctx)} cannot be used together"
++                    f" with {by_name[other_name].get_error_hint(ctx)}.",
++                    ctx=ctx,
++                )
++
++        for other_name in depends_on:
++            if not _param_is_provided(ctx, other_name):
++                raise UsageError(
++                    f"Option {param.get_error_hint(ctx)} requires"
++                    f" {by_name[other_name].get_error_hint(ctx)}.",
++                    ctx=ctx,
++                )
++
++
+ class Parameter(ABC):
+     r"""A parameter to a command comes in two versions: they are either
+     :class:`Option`\s or :class:`Argument`\s.  Other subclasses are currently
+@@ -2932,6 +2988,12 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param conflicts_with: name, or list of names, of other parameters of the
++        same command that cannot be provided together with this option. A
++        parameter counts as provided when its value comes from the command
++        line, an environment variable or a prompt.
++    :param depends_on: name, or list of names, of other parameters of the
++        same command that must be provided when this option is provided.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
+     .. versionchanged:: 8.4.0
+@@ -2999,6 +3061,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: str | cabc.Sequence[str] = (),
++        depends_on: str | cabc.Sequence[str] = (),
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3117,8 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.conflicts_with = _normalize_param_names(conflicts_with)
++        self.depends_on = _normalize_param_names(depends_on)
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)

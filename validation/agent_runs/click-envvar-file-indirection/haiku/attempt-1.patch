@@ -1,0 +1,108 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..ef9ec8d 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2979,6 +2979,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    envvar_file_suffix: str | None
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3000,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        envvar_file_suffix: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3055,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.envvar_file_suffix = envvar_file_suffix or None
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3560,8 +3563,15 @@ class Option(Parameter):
+         to build dynamiccaly the environment variable name using the
+         :python:`{ctx.auto_envvar_prefix}_{self.name.upper()}` template.
+ 
++        If :attr:`envvar_file_suffix` is set, each candidate variable name ``NAME``
++        may also be provided as ``NAME + envvar_file_suffix``, whose value is a path
++        to a file that holds the value.
++
+         :meta private:
+         """
++        if self.envvar_file_suffix:
++            return self._resolve_envvar_value_with_files(ctx)
++
+         rv = super().resolve_envvar_value(ctx)
+ 
+         if rv is not None:
+@@ -3576,6 +3586,63 @@ class Option(Parameter):
+ 
+         return None
+ 
++    def _envvar_candidate_names(self, ctx: Context) -> list[str]:
++        """The ordered environment variable names consulted for this option: the
++        names in :attr:`envvar`, then the automatic ``auto_envvar_prefix`` name.
++        """
++        names: list[str] = []
++
++        if self.envvar:
++            if isinstance(self.envvar, str):
++                names.append(self.envvar)
++            else:
++                names.extend(self.envvar)
++
++        if self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name:
++            names.append(f"{ctx.auto_envvar_prefix}_{self.name.upper()}")
++
++        return names
++
++    def _resolve_envvar_value_with_files(self, ctx: Context) -> str | None:
++        """Look up the value for :attr:`envvar_file_suffix` options. For each
++        candidate name, a directly set variable wins over the
++        ``NAME + envvar_file_suffix`` variable, whose value is a path to a file
++        holding the value. Earlier names win over later ones.
++        """
++        for name in self._envvar_candidate_names(ctx):
++            rv = os.environ.get(name)
++
++            if rv:
++                return rv
++
++            file_var = f"{name}{self.envvar_file_suffix}"
++            path = os.environ.get(file_var)
++
++            if not path:
++                continue
++
++            try:
++                with open(path, "rb") as f:
++                    content = f.read().decode("utf-8")
++            except (OSError, UnicodeDecodeError) as e:
++                raise BadParameter(
++                    f"Could not read '{path}' given by environment variable"
++                    f" {file_var}.",
++                    ctx=ctx,
++                    param=self,
++                ) from e
++
++            # Remove exactly one trailing line ending.
++            if content.endswith("\r\n"):
++                content = content[:-2]
++            elif content.endswith("\n"):
++                content = content[:-1]
++
++            if content:
++                return content
++
++        return None
++
+     def value_from_envvar(self, ctx: Context) -> t.Any:
+         """For :class:`Option`, this method processes the raw environment variable
+         string the same way as :func:`Parameter.value_from_envvar` does.

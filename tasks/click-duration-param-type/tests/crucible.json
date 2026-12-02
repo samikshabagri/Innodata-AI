@@ -1,0 +1,11 @@
+{
+ "feature_test_file": "test_feature_duration_param_type.py",
+ "feature_test_dest": "tests/test_feature_duration_param_type.py",
+ "pytest_args": [
+  "-p",
+  "no:cacheprovider",
+  "-q",
+  "tests"
+ ],
+ "timeout_sec": 900
+}

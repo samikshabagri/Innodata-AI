@@ -129,7 +129,17 @@ def run_pytest_report(image: str, plugin_dir: Path, out_dir: Path, args: list[st
 
 
 def _tail(path: Path, n: int = 4000) -> str:
-    return path.read_text(encoding="utf-8", errors="replace")[-n:] if path.exists() else ""
+    """Tail of a log, normalised so that prompts built from it are deterministic.
+
+    Wall-clock durations ("in 13.05s") would otherwise change the prompt hash on
+    every run and break replay mode.
+    """
+    if not path.exists():
+        return ""
+    text = path.read_text(encoding="utf-8", errors="replace")
+    text = re.sub(r"\bin \d+(\.\d+)?s\b", "in <time>s", text)
+    text = re.sub(r"\(\d+:\d{2}:\d{2}\)", "(<time>)", text)
+    return text[-n:]
 
 
 def static_checks(tests: str) -> list[str]:
@@ -181,15 +191,20 @@ def leakage(instruction: str, patch: str, tests: str) -> dict[str, Any]:
     norm = lambda s: re.sub(r"\s+", " ", s).strip()  # noqa: E731
     instr = norm(instruction)
     code_lines = [ln[1:] for ln in patch.splitlines() if ln.startswith("+") and not ln.startswith("+++")]
-    leaked_code = [norm(ln) for ln in code_lines
-                   if len(norm(ln)) >= 30 and not norm(ln).startswith(("#", '"', "'", ":", "..", "-"))
-                   and norm(ln) in instr]
+    matches = [norm(ln) for ln in code_lines
+               if len(norm(ln)) >= 20 and not norm(ln).startswith(("#", '"', "'", ":", "..", "-"))
+               and norm(ln) in instr]
+    # Public API surface (signatures, imports, attribute declarations) MUST be in the
+    # spec; only implementation logic counts as leakage.
+    api = re.compile(r"^(class |def |async def |from \S+ import |import |\w+: [^=]+(= .+)?$)")
+    api_surface = [m for m in matches if api.match(m)]
+    leaked_code = [m for m in matches if m not in api_surface]
     tree = ast.parse(tests)
     test_names = [n.name for n in tree.body if isinstance(n, ast.FunctionDef) and n.name.startswith("test")]
     asserts = [norm(ast.unparse(n)) for n in ast.walk(tree) if isinstance(n, ast.Assert)]
     leaked_tests = [n for n in test_names if n in instruction] + [a for a in asserts if len(a) > 30 and a in instr]
     return {"solution_lines_in_instruction": leaked_code, "test_code_in_instruction": leaked_tests,
-            "clean": not leaked_code and not leaked_tests}
+            "api_surface_in_instruction": api_surface, "clean": not leaked_code and not leaked_tests}
 
 
 class Candidate:

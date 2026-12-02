@@ -1,0 +1,154 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..2c21a8d 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,123 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class DurationInfoDict(ParamTypeInfoDict):
++    min: timedelta | None
++    max: timedelta | None
++
++
++_DURATION_AMOUNT = r"[0-9]+(?:\.[0-9]+)?"
++_DURATION_RE = re.compile(
++    rf"(?:({_DURATION_AMOUNT})w)?"
++    rf"(?:({_DURATION_AMOUNT})d)?"
++    rf"(?:({_DURATION_AMOUNT})h)?"
++    rf"(?:({_DURATION_AMOUNT})m)?"
++    rf"(?:({_DURATION_AMOUNT})s)?"
++    rf"(?:({_DURATION_AMOUNT})ms)?"
++)
++_DURATION_SECONDS_RE = re.compile(_DURATION_AMOUNT)
++
++
++class Duration(ParamType[timedelta]):
++    """Convert a compact duration string such as ``1h30m`` or ``90s`` to a
++    :class:`datetime.timedelta`.
++
++    A duration string is one or more ``<amount><unit>`` parts written without
++    spaces, with units from largest to smallest and each unit at most once.
++    Supported units are ``w`` (weeks), ``d`` (days), ``h`` (hours), ``m``
++    (minutes), ``s`` (seconds) and ``ms`` (milliseconds). A bare number is a
++    number of seconds. Leading and trailing whitespace is ignored.
++
++    :param min: The minimum allowed duration, inclusive. ``None`` means no
++        lower bound.
++    :param max: The maximum allowed duration, inclusive. ``None`` means no
++        upper bound.
++
++    .. versionadded:: 8.3
++    """
++
++    name = "duration"
++
++    def __init__(
++        self, min: timedelta | None = None, max: timedelta | None = None
++    ) -> None:
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> DurationInfoDict:
++        return {
++            **super().to_info_dict(),
++            "min": self.min,
++            "max": self.max,
++        }
++
++    def _parse_string(self, value: str) -> timedelta | None:
++        text = value.strip()
++
++        if _DURATION_SECONDS_RE.fullmatch(text):
++            return _make_timedelta(seconds=float(text))
++
++        match = _DURATION_RE.fullmatch(text)
++
++        if match is None or not any(match.groups()):
++            return None
++
++        weeks, days, hours, minutes, seconds, milliseconds = (
++            float(g) if g is not None else 0.0 for g in match.groups()
++        )
++        return _make_timedelta(
++            weeks=weeks,
++            days=days,
++            hours=hours,
++            minutes=minutes,
++            seconds=seconds,
++            milliseconds=milliseconds,
++        )
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        converted: timedelta | None
++
++        if isinstance(value, timedelta):
++            converted = value
++        elif isinstance(value, (int, float)) and not isinstance(value, bool):
++            if value < 0:
++                converted = None
++            else:
++                converted = _make_timedelta(seconds=float(value))
++        elif isinstance(value, str):
++            converted = self._parse_string(value)
++        else:
++            converted = None
++
++        if converted is None:
++            self.fail(f"{value!r} is not a valid duration.", param, ctx)
++
++        if self.min is not None and converted < self.min:
++            self.fail(
++                f"{converted} is shorter than the minimum duration {self.min}.",
++                param,
++                ctx,
++            )
++
++        if self.max is not None and converted > self.max:
++            self.fail(
++                f"{converted} is longer than the maximum duration {self.max}.",
++                param,
++                ctx,
++            )
++
++        return converted
++
++
++def _make_timedelta(**kwargs: float) -> timedelta | None:
++    try:
++        return timedelta(**kwargs)
++    except (OverflowError, ValueError):
++        return None
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):
