@@ -83,7 +83,7 @@ offline.
 
 ```bash
 git clone <this repo> crucible && cd crucible
-make all          # setup + regenerate the 5 tasks from cache/ + report  (~15-25 min, mostly Docker)
+make all          # setup + regenerate the 5 tasks from cache/ + report  (~25 min, mostly Docker)
 make harbor       # official Harbor runs: nop once + oracle 3x per task   (~20 min)
 make reproducible # git diff --exit-code tasks/  -> regenerated tasks are byte-identical
 ```

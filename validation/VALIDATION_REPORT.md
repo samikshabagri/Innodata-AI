@@ -12,7 +12,7 @@ Baseline: 2434 existing tests pass in all 3 baseline runs (flaky excluded: 0).
 | `click-duration-param-type` | param_type | 47 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92%) | 10 | 0.5745 | easy (always solved) (1.0) | 8.4 |
 | `click-envvar-file-indirection` | env_defaults | 19 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100%) | 12 | 0.6316 | easy (always solved) (1.0) | 8.2 |
 | `click-option-conflicts-and-dependencies` | option_interactions | 18 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100%) | 7 | 0.6111 | easy (always solved) (1.0) | 8.0 |
-| `click-option-help-groups` | help_formatting | 13 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92%) | 4 | 0.3077 | easy (always solved) (1.0) | 8.0 |
+| `click-option-help-groups` | help_formatting | 13 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100%) | 4 | 0.3077 | easy (always solved) (1.0) | 8.2 |
 
 All Harbor checks passed: **True**
 
@@ -227,7 +227,7 @@ Scorecard: spec_clarity 9, realism 7, test_strength 10.0, diversity_distance 8.0
 | M07 | partial | `*` | hunk 1 of src/click/core.py omitted | 0.1538 | yes |
 | M08 | str_change | `src/click/core.py:1313` | string literal altered | 0.1538 | yes |
 | M09 | cmp_flip | `src/click/core.py:1310` | Is -> IsNot | 0.0 | yes |
-| M10 | const_flip | `src/click/core.py:1315` | None -> 0 | 1.0 | **no** |
+| M10 | const_flip | `src/click/core.py:1315` | None -> 0 | 0.0 | yes |
 | M11 | drop_branch | `src/click/core.py:1311` | if-branch body removed | 0.0 | yes |
 | M12 | drop_stmt | `src/click/core.py:3084` | statement removed | 0.0769 | yes |
 
@@ -236,14 +236,14 @@ Scorecard: spec_clarity 9, realism 7, test_strength 10.0, diversity_distance 8.0
 - Leakage check clean: True; integrity: True
 - Spec–test alignment review: **pass**
 - Generation attempts: 1
-  - attempt 1: passed (kill rate 0.917)
+  - attempt 1: passed (kill rate 1.0)
 
 | Agent | Attempts (rewards) | Solve rate |
 |---|---|---|
 | haiku — Claude Haiku (Claude Code subagent, model alias 'haiku') | 1.0, 1.0, 1.0 | 1.0 |
 | sonnet — Claude Sonnet (Claude Code subagent, model alias 'sonnet') | 1.0, 1.0, 1.0 | 1.0 |
 
-Scorecard: spec_clarity 9, realism 8, test_strength 9.2, diversity_distance 8.0, difficulty 5.0, cost 9.1 → overall **8.0**/10
+Scorecard: spec_clarity 9, realism 8, test_strength 10.0, diversity_distance 8.0, difficulty 5.0, cost 9.1 → overall **8.2**/10
 
 > Judge (clarity): Section order, heading format, hidden options, empty sections and the Commands section are all specified, with a byte-exact example.
 > Judge (realism): Grouped help is a common request and the change is small and backwards compatible; maintainers may ask for group ordering control later.
@@ -277,8 +277,8 @@ Categories distinct: True; passed: **True** (thresholds {'tfidf_cosine': 0.5, 's
 
 ## Cost and speed
 
-- LLM calls: 35; tokens in/out: 417,427/36,839; estimated cost $2.41; **$0.48 per validated task**
-- Generation wall time per stage (s): {'prepare': 3.1, 'analyse': 7.9, 'ideate': 12.4, 'select': 57.8}
+- LLM calls: 35; tokens in/out: 417,697/36,839; estimated cost $2.41; **$0.48 per validated task**
+- Generation wall time per stage (s): {'prepare': 49.9, 'analyse': 2.8, 'ideate': 4.6, 'select': 1337.3}
 - Token counts for session-authored responses are estimated (chars/4) and priced at claude-opus-5-5 list price.
 
 ## Failures seen during development
@@ -298,5 +298,6 @@ pipeline code and the outputs were regenerated; no generated task was edited by 
 | 8 | test-gen | Three generated tests were not fail-to-pass or were wrong: `test_without_suffix_file_variables_are_ignored` and `test_deprecated_option_offered_as_fallback` also passed on unmodified click; `test_chained_siblings` assumed a chained sibling that was already used is offered again (click excludes it). | Caught by the clean/gold runs; fixed by the repair loop (tests rewritten), logged per attempt. |
 | 9 | implement | Mutation testing of `click-envvar-file-indirection` left 2 survivors on the `\r\n`-stripping branch: text-mode `open()` already translates CRLF, so the branch was dead code in the reference solution. | Repair loop changed the reference to `open(..., newline="")`; the existing CRLF test now kills both mutants. |
 | 10 | anti-cheat/leakage | The leakage check flagged `click-duration-param-type` and `click-envvar-file-indirection` because the instruction contains `class Duration(ParamType[timedelta]):`, the `__init__` signature and `envvar_file_suffix: str \| None` — public API the spec is required to state. | Declaration-only lines (signatures, imports, annotated attributes) are reported separately as `api_surface_in_instruction`; only implementation-logic lines count as leakage. |
+| 11 | validate/memo | The from-scratch replay on a fresh clone (the judge path) stopped with a cache miss on a repair prompt. Cause: the Docker-result memo restored pass/fail outcomes but not `pytest.log`, so on a memo hit the repair prompt quoted a stale log left on disk by a later run. The fresh clone produced the correct prompt; the development cache held a prompt with the wrong log. | The memo now stores the log with the results and restores it on every hit; the stale cache entry was deleted and the repair re-answered from the correct prompt. A full fresh-clone replay is now part of the acceptance checks. |
 
 

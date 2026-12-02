@@ -7,6 +7,18 @@
 Numbers quoted here come from [`validation/results.json`](../validation/results.json);
 the human-readable version is [`validation/VALIDATION_REPORT.md`](../validation/VALIDATION_REPORT.md).
 
+## Why this matters for Innodata
+
+High-quality evaluation data for coding agents is scarce because each task needs an
+engineer to write a realistic issue, a correct patch, discriminating tests and a working
+environment, and then to prove all four agree. Crucible automates that proof: every
+shipped task is shown valid by real Harbor runs, its tests are attacked by automatically
+broken solutions and a red-team cheater, an independent reviewer checks the spec against
+the tests, and the whole run is reproducible from committed artifacts without an API key.
+That turns task creation into a production line with measurable quality (kill rate,
+cheater reward, alignment verdict, solve rate) at well under a dollar of model time per
+validated task, and it adapts to a new repository through one config file.
+
 ## 1. What the pipeline does
 
 `python -m crucible all` runs ten stages. Every stage is a small module under
@@ -163,9 +175,15 @@ API.
 
 ## 7. Costs and speed
 
-See the *Cost and speed* section of the validation report and the per-task scorecards in
-`validation/scorecards/` (tokens, USD, minutes). Docker work dominates wall time; LLM
-cost per validated task is reported as `usd_per_validated_task`.
+For this submission: 35 generation-time LLM calls (ideation, 5 specs, 5 implementations,
+5 test modules, 4 repairs, 5 cheaters, 5 alignment reviews, 1 diversity judge) totalling
+≈ 417 k input / 37 k output tokens, **≈ $2.41 at Opus 5.5 list price, i.e. ≈ $0.48 per
+validated task** (token counts estimated, see §5). Wall time is dominated by Docker: the
+baseline (3 full suites) plus validation of five candidates — gold, clean, local nop/oracle,
+12 mutants, cheater — took **23 minutes** in a from-scratch replay on a fresh clone (22-core
+laptop, base image already pulled; building it adds ~2–3 minutes); the official Harbor runs
+add ~10 minutes (3 trials in parallel, ~75 s each). Per-task tokens, USD and minutes are
+in `validation/scorecards/`.
 
 ## 8. Limitations and future work
 

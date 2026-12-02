@@ -21,10 +21,10 @@
   "suggested_improvement": "Clarify chained-group siblings from several ancestor groups (treated per list today)."
  },
  "cost": {
-  "input_tokens": 91100,
+  "input_tokens": 91370,
   "output_tokens": 7493,
-  "usd": 0.5143,
-  "minutes": 0.2,
+  "usd": 0.5153,
+  "minutes": 4.7,
   "usage_estimated": true
  },
  "difficulty": "easy (always solved)"

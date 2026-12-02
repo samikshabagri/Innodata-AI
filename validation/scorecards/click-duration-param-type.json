@@ -24,7 +24,7 @@
   "input_tokens": 33905,
   "output_tokens": 4951,
   "usd": 0.2346,
-  "minutes": 0.2,
+  "minutes": 2.5,
   "usage_estimated": true
  },
  "difficulty": "easy (always solved)"

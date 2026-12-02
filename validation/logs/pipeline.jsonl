@@ -810,3 +810,5 @@
 {"ts": 1796254209.431, "level": "info", "stage": "package", "msg": "task packaged", "task": "click-envvar-file-indirection", "f2p": 19, "lines": 62}
 {"ts": 1796254209.447, "level": "info", "stage": "package", "msg": "task packaged", "task": "click-completion-skip-deprecated", "f2p": 14, "lines": 44}
 {"ts": 1796254209.453, "level": "info", "stage": "generate", "msg": "5 tasks written to tasks/", "tasks": "click-duration-param-type,click-option-help-groups,click-option-conflicts-and-dependencies,click-envvar-file-indirection,click-completion-skip-deprecated"}
+{"ts": 1796255645.302, "level": "info", "stage": "cli", "msg": "command=report", "mode": "replay", "model": "claude-opus-5-5"}
+{"ts": 1796255645.7, "level": "info", "stage": "report", "msg": "report written", "tasks": 5}

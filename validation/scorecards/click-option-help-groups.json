@@ -3,12 +3,12 @@
  "scores": {
   "spec_clarity": 9,
   "realism": 8,
-  "test_strength": 9.2,
+  "test_strength": 10.0,
   "diversity_distance": 8.0,
   "difficulty": 5.0,
   "cost": 9.1
  },
- "overall": 8.0,
+ "overall": 8.2,
  "judge": {
   "spec_clarity": {
    "score": 9,
@@ -24,7 +24,7 @@
   "input_tokens": 83400,
   "output_tokens": 4624,
   "usd": 0.4261,
-  "minutes": 0.1,
+  "minutes": 3.1,
   "usage_estimated": true
  },
  "difficulty": "easy (always solved)"
