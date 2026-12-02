@@ -96,3 +96,31 @@ def main(cfg: Config, tasks: list[str] | None) -> dict[str, Any]:
 def workspace(cfg: Config, task: str, agent: str, attempt: int) -> Path:
     """Path of a blind workspace for an external agent attempt."""
     return cfg.paths.work / "agent_ws" / task / agent / f"attempt-{attempt}"
+
+
+AGENT_META = {
+    "sonnet": {"model": "Claude Sonnet (Claude Code subagent, model alias 'sonnet')"},
+    "haiku": {"model": "Claude Haiku (Claude Code subagent, model alias 'haiku')"},
+}
+
+
+def collect_attempts(cfg: Config, ws_root: Path) -> int:
+    """Turn blind agent workspaces (<ws>/<task>/<agent>/attempt-N/click) into patches."""
+    from ..sandbox import diff
+
+    n = 0
+    for click_dir in sorted(ws_root.glob("*/*/attempt-*/click")):
+        attempt_dir = click_dir.parent
+        agent, task = attempt_dir.parent.name, attempt_dir.parent.parent.name
+        patch = diff(click_dir, cfg.base_commit, cfg.repo["graded_paths"])
+        dest = cfg.paths.validation / "agent_runs" / task / agent
+        dest.mkdir(parents=True, exist_ok=True)
+        (dest / f"{attempt_dir.name}.patch").write_text(patch, encoding="utf-8", newline="\n")
+        meta = {**AGENT_META.get(agent, {"model": agent}),
+                "provenance": "blind attempt: the agent saw only ISSUE.md (= instruction.md) and a clean "
+                              "checkout at base_commit; no tests, no reference solution",
+                "graded_with": "harbor run -a crucible.harbor_agents:PatchReplayAgent"}
+        (dest / "meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8", newline="\n")
+        n += 1
+    log.event(STAGE, f"collected {n} agent attempts from {ws_root}")
+    return n

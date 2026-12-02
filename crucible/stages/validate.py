@@ -23,7 +23,9 @@ from .. import log, mutate
 from ..config import Config
 from ..llm import LLMClient, PendingResponse, extract_json
 from ..log import StageError
-from ..sandbox import TEMPLATES, diff, git, run_grader, run_pytest_report
+from ..sandbox import TEMPLATES, diff, git
+from ..sandbox import run_grader as _run_grader
+from ..sandbox import run_pytest_report as _run_pytest_report
 from . import author
 from .package import assemble_tests_dir
 
@@ -82,6 +84,48 @@ replacement lines
 # Current source of the relevant files
 {sources}
 """
+
+
+def _memo_dir() -> Path:
+    from ..config import Paths
+
+    return Paths().build / "memo"
+
+
+def _memo(kind: str, parts: list[Any], fn: Any) -> Any:
+    """Content-addressed cache of Docker results (same inputs -> same outputs)."""
+    import hashlib
+
+    key = hashlib.sha256(json.dumps([kind, *parts], sort_keys=True, default=str).encode()).hexdigest()[:32]
+    path = _memo_dir() / f"{kind}-{key}.json"
+    if path.exists():
+        return json.loads(path.read_text(encoding="utf-8"))
+    out = fn()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out), encoding="utf-8", newline="\n")
+    return out
+
+
+def _dir_digest(d: Path) -> str:
+    import hashlib
+
+    h = hashlib.sha256()
+    for f in sorted(d.rglob("*")):
+        if f.is_file():
+            h.update(f.relative_to(d).as_posix().encode() + b"\0" + f.read_bytes())
+    return h.hexdigest()
+
+
+def run_grader(image: str, tests_dir: Path, patch: str | None, out_dir: Path) -> dict[str, Any]:
+    return _memo("grader", [image, _dir_digest(tests_dir), patch or ""],
+                 lambda: _run_grader(image, tests_dir, patch, out_dir))
+
+
+def run_pytest_report(image: str, plugin_dir: Path, out_dir: Path, args: list[str], extra: Path | None,
+                      dest: str | None, patch: str | None) -> dict[str, str]:
+    body = extra.read_text(encoding="utf-8") if extra else ""
+    return _memo("pytest", [image, args, body, dest, patch or ""],
+                 lambda: _run_pytest_report(image, plugin_dir, out_dir, args, extra, dest, patch))
 
 
 def _tail(path: Path, n: int = 4000) -> str:

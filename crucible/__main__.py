@@ -61,7 +61,7 @@ def cmd_generate(cfg, llm, force: bool) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="crucible", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["all", "generate", "prepare", "harbor", "calibrate", "report",
-                                        "answer", "pending"])
+                                        "answer", "pending", "collect-attempts"])
     ap.add_argument("--config", default=None)
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--replay", dest="mode", action="store_const", const="replay", help="use cached LLM responses only (default)")
@@ -74,6 +74,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--repeats", type=int, default=3, help="oracle repetitions for the flakiness check")
     ap.add_argument("--pending-file", help="answer: path of the pending prompt file")
     ap.add_argument("--response-file", help="answer: file holding the model response")
+    ap.add_argument("--ws", help="collect-attempts: root of blind agent workspaces")
     ap.add_argument("--provenance", default="claude-opus-5-5 via Claude Code session (no API key)")
     args = ap.parse_args(argv)
 
@@ -99,6 +100,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "report":
             from .stages import report
             report.main(cfg, llm)
+        elif args.command == "collect-attempts":
+            from .stages import calibrate
+            calibrate.collect_attempts(cfg, Path(args.ws))
         elif args.command == "pending":
             for p in sorted(cfg.paths.pending.glob("*.md")) if cfg.paths.pending.exists() else []:
                 print(p)

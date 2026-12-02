@@ -115,8 +115,18 @@ def _candidates(src: str, lines: set[int]) -> list[tuple[str, ast.AST, str, str]
                   if isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.Module, ast.AsyncFunctionDef))
                   and n.body and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant)}
     docstrings |= {id(v) for n in ast.walk(tree) if isinstance(n, ast.JoinedStr) for v in n.values}
+    # Type annotations are never evaluated under `from __future__ import annotations`,
+    # so mutating them only produces equivalent mutants: skip every node inside one.
+    annotations = [a for n in ast.walk(tree) for a in (
+        [n.returns] if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) else
+        [n.annotation] if isinstance(n, (ast.arg, ast.AnnAssign)) else []) if a is not None]
+    docstrings |= {id(x) for a in annotations for x in ast.walk(a)}
+    # Class-body annotations without a value (TypedDict fields) are declarations only.
+    docstrings |= {id(n) for n in ast.walk(tree) if isinstance(n, ast.AnnAssign) and n.value is None}
     out: list[tuple[str, ast.AST, str, str]] = []
     for node in ast.walk(tree):
+        if id(node) in docstrings:
+            continue
         ln = getattr(node, "lineno", None)
         if ln is None or ln not in lines:
             continue

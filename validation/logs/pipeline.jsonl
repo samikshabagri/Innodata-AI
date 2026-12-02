@@ -172,3 +172,41 @@
 {"ts": 1796235085.774, "level": "info", "stage": "ideate", "msg": "completion_testing-05 choice-completion-help: accepted"}
 {"ts": 1796235085.937, "level": "info", "stage": "ideate", "msg": "completion_testing-06 result-output-lines: accepted"}
 {"ts": 1796235085.94, "level": "info", "stage": "ideate", "msg": "ideation done", "ideas": 30, "accepted": 18}
+{"ts": 1796235368.471, "level": "info", "stage": "validate", "msg": "param_type-01 attempt 1", "ok": false, "n_problems": 1}
+{"ts": 1796235851.38, "level": "info", "stage": "cli", "msg": "command=all", "mode": "session", "model": "claude-opus-5-5"}
+{"ts": 1796235877.716, "level": "info", "stage": "prepare", "msg": "base commit verified", "tag": "8.5.1", "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"}
+{"ts": 1796235881.739, "level": "info", "stage": "prepare", "msg": "baseline cached", "passing": 2434}
+{"ts": 1796235926.57, "level": "info", "stage": "analyse", "msg": "repo map written", "modules": 17, "exports": 65}
+{"ts": 1796235932.584, "level": "info", "stage": "ideate", "msg": "param_type-01 duration-param-type: accepted"}
+{"ts": 1796235935.29, "level": "info", "stage": "ideate", "msg": "param_type-02 byte-size-param-type: accepted"}
+{"ts": 1796235937.623, "level": "info", "stage": "ideate", "msg": "param_type-03 intrange-clamp: novelty: already exists upstream (clamp)"}
+{"ts": 1796235937.625, "level": "info", "stage": "ideate", "msg": "param_type-04 url-param-type: network: feature or tests would need network access"}
+{"ts": 1796235938.618, "level": "info", "stage": "ideate", "msg": "param_type-05 path-allowed-suffixes: novelty: already exists upstream (suffixes)"}
+{"ts": 1796235940.164, "level": "info", "stage": "ideate", "msg": "param_type-06 regex-pattern-type: accepted"}
+{"ts": 1796235941.046, "level": "info", "stage": "ideate", "msg": "help_formatting-01 option-help-groups: accepted"}
+{"ts": 1796235943.118, "level": "info", "stage": "ideate", "msg": "help_formatting-02 commands-definition-order: accepted"}
+{"ts": 1796235943.782, "level": "info", "stage": "ideate", "msg": "help_formatting-03 sort-options-alphabetically: accepted"}
+{"ts": 1796235944.566, "level": "info", "stage": "ideate", "msg": "help_formatting-04 context-show-default: novelty: already exists upstream (show_default)"}
+{"ts": 1796235945.083, "level": "info", "stage": "ideate", "msg": "help_formatting-05 help-content-width-setting: novelty: already exists upstream (max_content_width)"}
+{"ts": 1796235945.942, "level": "info", "stage": "ideate", "msg": "help_formatting-06 examples-help-section: novelty: already exists upstream (examples)"}
+{"ts": 1796235947.054, "level": "info", "stage": "ideate", "msg": "option_interactions-01 option-conflicts-and-dependencies: accepted"}
+{"ts": 1796235947.822, "level": "info", "stage": "ideate", "msg": "option_interactions-02 mutually-exclusive-decorator: accepted"}
+{"ts": 1796235949.016, "level": "info", "stage": "ideate", "msg": "option_interactions-03 multiple-occurrence-limits: accepted"}
+{"ts": 1796235950.198, "level": "info", "stage": "ideate", "msg": "option_interactions-04 required-if-option: accepted"}
+{"ts": 1796235951.52, "level": "info", "stage": "ideate", "msg": "option_interactions-05 deprecated-option-replacement: novelty: already exists upstream (deprecated)"}
+{"ts": 1796235952.673, "level": "info", "stage": "ideate", "msg": "option_interactions-06 count-option-maximum: accepted"}
+{"ts": 1796235953.344, "level": "info", "stage": "ideate", "msg": "env_defaults-01 envvar-file-indirection: accepted"}
+{"ts": 1796235954.04, "level": "info", "stage": "ideate", "msg": "env_defaults-02 default-map-dashed-keys: accepted"}
+{"ts": 1796235954.968, "level": "info", "stage": "ideate", "msg": "env_defaults-03 argument-auto-envvar: novelty: already exists upstream (allow_from_autoenv)"}
+{"ts": 1796235955.656, "level": "info", "stage": "ideate", "msg": "env_defaults-04 flag-envvar-yes-no: novelty: already exists upstream (str_to_bool)"}
+{"ts": 1796235956.564, "level": "info", "stage": "ideate", "msg": "env_defaults-05 default-factory-with-context: accepted"}
+{"ts": 1796235957.373, "level": "info", "stage": "ideate", "msg": "env_defaults-06 report-parameter-source: novelty: already exists upstream (get_parameter_source)"}
+{"ts": 1796235957.374, "level": "info", "stage": "ideate", "msg": "completion_testing-01 isolated-filesystem-seed-files: deprecated: builds on deprecated API ['isolated_filesystem']"}
+{"ts": 1796235958.3, "level": "info", "stage": "ideate", "msg": "completion_testing-02 completion-skip-deprecated: accepted"}
+{"ts": 1796235958.964, "level": "info", "stage": "ideate", "msg": "completion_testing-03 result-assert-exit-code: accepted"}
+{"ts": 1796235959.735, "level": "info", "stage": "ideate", "msg": "completion_testing-04 clirunner-terminal-width: novelty: already exists upstream (terminal_width)"}
+{"ts": 1796235960.754, "level": "info", "stage": "ideate", "msg": "completion_testing-05 choice-completion-help: accepted"}
+{"ts": 1796235961.8, "level": "info", "stage": "ideate", "msg": "completion_testing-06 result-output-lines: accepted"}
+{"ts": 1796235961.808, "level": "info", "stage": "ideate", "msg": "ideation done", "ideas": 30, "accepted": 18}
+{"ts": 1796236192.211, "level": "info", "stage": "validate", "msg": "help_formatting-01 attempt 1", "ok": false, "n_problems": 1}
+{"ts": 1796236526.837, "level": "info", "stage": "validate", "msg": "param_type-01 attempt 1", "ok": true, "n_problems": 0}
