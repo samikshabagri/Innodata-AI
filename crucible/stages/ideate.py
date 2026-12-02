@@ -62,7 +62,11 @@ Answer with a JSON object of the form:
 }}]}}
 """
 
-BUGFIX_RE = re.compile(r"\b(fix|fixes|bug|crash|regression|incorrect)\b", re.I)
+# "fix" alone is too broad ("let CliRunner fix the width"); look for bug-fix phrasing.
+BUGFIX_RE = re.compile(
+    r"\b(bug|bugfix|crash(es)?|regression|broken)\b|\bfix(es|ed)?\s+(a|an|the)?\s*(bug|crash|error|issue|problem)",
+    re.I,
+)
 NETWORK_RE = re.compile(r"\b(http|https|url|download|network|socket|remote server|pypi)\b", re.I)
 
 
