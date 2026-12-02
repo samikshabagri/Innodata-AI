@@ -21,7 +21,23 @@ accepted.
 | [`click-envvar-file-indirection`](tasks/click-envvar-file-indirection/instruction.md) | env-var / default resolution | `envvar_file_suffix="_FILE"` reads values from files (Docker-secrets convention) |
 | [`click-completion-skip-deprecated`](tasks/click-completion-skip-deprecated/instruction.md) | shell completion | deprecated options/commands become a completion *fallback* |
 
-Results: see **[validation/VALIDATION_REPORT.md](validation/VALIDATION_REPORT.md)**, the
+### Results at a glance
+
+| Task | F2P tests | Harbor nop | Harbor oracle ×3 | Mutants killed | Cheater reward | Agent solve rate (Sonnet/Haiku, k=3) |
+|---|---|---|---|---|---|---|
+| click-duration-param-type | 47 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92 %) | 0.57 | 6/6 |
+| click-option-help-groups | 13 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92 %) | 0.31 | 6/6 |
+| click-option-conflicts-and-dependencies | 18 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100 %) | 0.61 | 6/6 |
+| click-envvar-file-indirection | 19 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100 %) | 0.63 | 6/6 |
+| click-completion-skip-deprecated | 14 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100 %) | 0.07 | 6/6 |
+
+Every task keeps all **2,434** existing click tests as pass-to-pass. 30 ideas → 18 passed the
+automatic gates → 5 validated tasks (4 automatic repairs on 2 tasks), all pairwise diverse.
+Honest caveat: both Claude agents solved every task in every attempt, so the tasks are
+*valid and well specified* but **easy for current frontier agents** — see
+[docs/TECHNICAL.md §8](docs/TECHNICAL.md#8-limitations-and-future-work).
+
+Full details: **[validation/VALIDATION_REPORT.md](validation/VALIDATION_REPORT.md)**, the
 machine-readable [validation/results.json](validation/results.json) and the
 self-contained [validation/dashboard.html](validation/dashboard.html).
 

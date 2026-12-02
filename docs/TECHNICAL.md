@@ -169,8 +169,18 @@ cost per validated task is reported as `usd_per_validated_task`.
 
 ## 8. Limitations and future work
 
+- **Difficulty target not met.** Calibration graded 30 blind attempts (Claude Sonnet and
+  Claude Haiku, 3 each per task) through real Harbor: every attempt scored 1.0. The tasks are
+  valid and fully specified, but easy for current frontier coding agents that can run the
+  repo's tests while working. The brief asks to regenerate such tasks as harder; we have not
+  done that yet. The calibrate stage already labels them `easy (always solved)`; the
+  natural next step is a "harden" loop that feeds this signal back into ideation (prefer
+  larger 150–200-line ideas, multi-module features, or interactions between two existing
+  subsystems), keeping every other gate unchanged.
 - The cache was authored in session mode (see §5); a live API rerun would produce
-  different (but equally validated) tasks.
+  different (but equally validated) tasks. The cache also contains a few superseded
+  responses from development (e.g. repair prompts keyed before failure text was normalised);
+  they are never read in replay mode.
 - Equivalent mutants are reported as survivors, not filtered; a future version could use
   trivial-compiler-equivalence checks.
 - Blindness of the calibration agents is enforced by instructions and workspace

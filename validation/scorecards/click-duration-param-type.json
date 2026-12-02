@@ -1,0 +1,31 @@
+{
+ "task": "click-duration-param-type",
+ "scores": {
+  "spec_clarity": 9,
+  "realism": 8,
+  "test_strength": 9.2,
+  "diversity_distance": 9.5,
+  "difficulty": 5.0,
+  "cost": 9.5
+ },
+ "overall": 8.4,
+ "judge": {
+  "spec_clarity": {
+   "score": 9,
+   "why": "The grammar is spelled out rule by rule with valid/invalid examples, conversion of non-string values, inclusive bounds and verbatim messages."
+  },
+  "realism": {
+   "score": 8,
+   "why": "A Duration type mirrors the existing DateTime type and replaces common hand-rolled callbacks; scope and naming fit click."
+  },
+  "suggested_improvement": "Specify behaviour for very large values (timedelta overflow)."
+ },
+ "cost": {
+  "input_tokens": 33905,
+  "output_tokens": 4951,
+  "usd": 0.2346,
+  "minutes": 0.2,
+  "usage_estimated": true
+ },
+ "difficulty": "easy (always solved)"
+}

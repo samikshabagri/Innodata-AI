@@ -135,7 +135,7 @@ def _fmt(x: Any) -> str:
     if x is None:
         return "–"
     if isinstance(x, float):
-        return f"{x:g}"
+        return str(round(x, 4))
     return str(x)
 
 
@@ -198,7 +198,7 @@ def markdown(res: dict[str, Any], dev_failures: str) -> str:
         for a in t["attempts"]:
             if a.get("problems"):
                 L.append(f"  - attempt {a['attempt']}: {len(a['problems'])} problem(s) — {a['problems'][0][:220].splitlines()[0]}"
-                         + (f"; repaired {a.get('repaired')}: {a.get('repair_diagnosis', '')[:200]}" if a.get('repaired') else ""))
+                         + (f"; repaired {a.get('repaired')}: {' '.join(a.get('repair_diagnosis', '').split())[:220]}" if a.get('repaired') else ""))
             else:
                 L.append(f"  - attempt {a['attempt']}: passed (kill rate {a.get('kill_rate')})")
         ag = t["agents"].get("agents", {})

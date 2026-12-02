@@ -28,6 +28,8 @@ tr:hover td{background:rgba(127,127,127,.07)}
 .meter{height:8px;background:var(--rule);border-radius:4px;min-width:80px}
 .meter>span{display:block;height:8px;border-radius:4px;background:var(--series)}
 code{font:12px ui-monospace,Consolas,monospace}
+.tw{overflow-x:auto;border-radius:10px}.tw>table{min-width:960px}
+td code{white-space:nowrap}
 """
 
 
@@ -120,16 +122,16 @@ def render(res: dict[str, Any]) -> str:
 Harbor {_e(res.get('harbor_version'))} · generator model {_e(res['model'])}</p>
 <div class="tiles">{''.join(f'<div class="tile"><div class="k">{_e(k)}</div><div class="v">{_e(v)}</div></div>' for k, v in tiles)}</div>
 <h2>Tasks</h2>
-<table><thead><tr><th>Task</th><th>Category</th><th>F2P</th><th>nop</th><th>oracle ×3</th><th>Harbor</th>
+<div class="tw"><table><thead><tr><th>Task</th><th>Category</th><th>F2P</th><th>nop</th><th>oracle ×3</th><th>Harbor</th>
 <th>Mutation kill</th><th>Cheater</th><th>Alignment</th><th>Difficulty</th><th>Score /10</th><th>Cost</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table>
+<tbody>{''.join(rows)}</tbody></table></div>
 <h2>Factory funnel</h2>{_funnel(res['funnel'].get('stages', []))}
-<h2>Rejected candidates</h2><table><thead><tr><th>Idea</th><th>Category</th><th>Stage</th><th>Reason</th></tr></thead>
-<tbody>{''.join(rej)}</tbody></table>
-<h2>Agent difficulty calibration</h2><table><thead><tr><th>Task</th><th>Agent</th><th>Rewards</th><th>Solve rate</th></tr></thead>
-<tbody>{''.join(agent_rows) or '<tr><td colspan=4>Not run.</td></tr>'}</tbody></table>
-<h2>Diversity (pairwise)</h2><table><thead><tr><th>A</th><th>B</th><th>TF-IDF cos</th><th>Symbol Jaccard</th><th>LLM sim</th><th>Verdict</th></tr></thead>
-<tbody>{''.join(div_rows)}</tbody></table>
+<h2>Rejected candidates</h2><div class="tw"><table><thead><tr><th>Idea</th><th>Category</th><th>Stage</th><th>Reason</th></tr></thead>
+<tbody>{''.join(rej)}</tbody></table></div>
+<h2>Agent difficulty calibration</h2><div class="tw"><table><thead><tr><th>Task</th><th>Agent</th><th>Rewards</th><th>Solve rate</th></tr></thead>
+<tbody>{''.join(agent_rows) or '<tr><td colspan=4>Not run.</td></tr>'}</tbody></table></div>
+<h2>Diversity (pairwise)</h2><div class="tw"><table><thead><tr><th>A</th><th>B</th><th>TF-IDF cos</th><th>Symbol Jaccard</th><th>LLM sim</th><th>Verdict</th></tr></thead>
+<tbody>{''.join(div_rows)}</tbody></table></div>
 <h2>Cost</h2><p>{c['llm_calls']} LLM calls · {c['input_tokens']:,} input / {c['output_tokens']:,} output tokens ·
 estimated ${c['usd']:.2f} total · ${c['usd_per_validated_task']:.2f} per validated task. <small>{_e(c['note'])}</small></p>
 </main></body></html>

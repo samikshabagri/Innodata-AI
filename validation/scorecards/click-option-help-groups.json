@@ -1,0 +1,31 @@
+{
+ "task": "click-option-help-groups",
+ "scores": {
+  "spec_clarity": 9,
+  "realism": 8,
+  "test_strength": 9.2,
+  "diversity_distance": 8.0,
+  "difficulty": 5.0,
+  "cost": 9.1
+ },
+ "overall": 8.0,
+ "judge": {
+  "spec_clarity": {
+   "score": 9,
+   "why": "Section order, heading format, hidden options, empty sections and the Commands section are all specified, with a byte-exact example."
+  },
+  "realism": {
+   "score": 8,
+   "why": "Grouped help is a common request and the change is small and backwards compatible; maintainers may ask for group ordering control later."
+  },
+  "suggested_improvement": "Say whether an empty-string group name is allowed."
+ },
+ "cost": {
+  "input_tokens": 83400,
+  "output_tokens": 4624,
+  "usd": 0.4261,
+  "minutes": 0.1,
+  "usage_estimated": true
+ },
+ "difficulty": "easy (always solved)"
+}

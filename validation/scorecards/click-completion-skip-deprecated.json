@@ -1,0 +1,31 @@
+{
+ "task": "click-completion-skip-deprecated",
+ "scores": {
+  "spec_clarity": 9,
+  "realism": 8,
+  "test_strength": 10.0,
+  "diversity_distance": 9.0,
+  "difficulty": 5.0,
+  "cost": 9.0
+ },
+ "overall": 8.3,
+ "judge": {
+  "spec_clarity": {
+   "score": 9,
+   "why": "The fallback rule is stated per candidate list with a before/after table; hidden-item and value-completion behaviour are explicitly unchanged."
+  },
+  "realism": {
+   "score": 8,
+   "why": "Small, behaviour-only change that improves UX of the existing deprecated feature with no new API; very plausible as a PR."
+  },
+  "suggested_improvement": "Clarify chained-group siblings from several ancestor groups (treated per list today)."
+ },
+ "cost": {
+  "input_tokens": 91100,
+  "output_tokens": 7493,
+  "usd": 0.5143,
+  "minutes": 0.2,
+  "usage_estimated": true
+ },
+ "difficulty": "easy (always solved)"
+}

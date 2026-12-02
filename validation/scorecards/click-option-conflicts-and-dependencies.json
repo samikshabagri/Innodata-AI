@@ -1,0 +1,31 @@
+{
+ "task": "click-option-conflicts-and-dependencies",
+ "scores": {
+  "spec_clarity": 9,
+  "realism": 7,
+  "test_strength": 10.0,
+  "diversity_distance": 8.0,
+  "difficulty": 5.0,
+  "cost": 9.1
+ },
+ "overall": 8.0,
+ "judge": {
+  "spec_clarity": {
+   "score": 9,
+   "why": "Provided/not-provided is defined precisely via ParameterSource, check order and first-violation rule are explicit, and message formats reuse get_error_hint with examples."
+  },
+  "realism": {
+   "score": 7,
+   "why": "Option constraints are a long-standing request; maintainers have historically pointed users to callbacks or third-party packages, so acceptance would need discussion, but the design is minimal and declarative."
+  },
+  "suggested_improvement": "Note interaction with feature-switch options that share a name."
+ },
+ "cost": {
+  "input_tokens": 85637,
+  "output_tokens": 6141,
+  "usd": 0.4654,
+  "minutes": 0.2,
+  "usage_estimated": true
+ },
+ "difficulty": "easy (always solved)"
+}
