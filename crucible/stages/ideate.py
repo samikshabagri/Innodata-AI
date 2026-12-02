@@ -165,6 +165,6 @@ def main(cfg: Config, llm: LLMClient, repo_map: dict[str, Any]) -> dict[str, Any
         ok.sort(key=lambda i: (-int(i.get("plausibility", 0)), abs(int(i["est_lines"]) - 100), i["id"]))
         ranked[cat["id"]] = [i["id"] for i in ok]
     out = {"ideas": ideas, "ranked": ranked, "deprecated_names": sorted(deprecated)}
-    (cfg.paths.build / "ideas.json").write_text(json.dumps(out, indent=1))
+    (cfg.paths.build / "ideas.json").write_text(json.dumps(out, indent=1), encoding="utf-8", newline="\n")
     log.event(STAGE, "ideation done", ideas=len(ideas), accepted=sum(i["status"] == "accepted" for i in ideas))
     return out

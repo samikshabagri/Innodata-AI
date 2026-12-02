@@ -73,10 +73,12 @@ def extract_json(text: str) -> Any:
 
 def extract_block(text: str, lang: str) -> str:
     """Return the first fenced code block of the given language."""
-    m = re.search(rf"```{lang}\s*\n(.*?)\n```", text, re.S)
+    # The closing fence must use the same number of backticks as the opening one,
+    # so a ````markdown block may contain ``` code fences.
+    m = re.search(rf"^(`{{3,}}){lang}[ \t]*\n(.*?)\n\1[ \t]*$", text, re.S | re.M)
     if not m:
         raise ValueError(f"no ```{lang} block in response")
-    return m.group(1) + "\n"
+    return m.group(2).rstrip("\n") + "\n"
 
 
 class LLMClient:
@@ -135,6 +137,7 @@ class LLMClient:
                 f"<!-- stage={stage} key={key} model={self.model} -->\n"
                 f"# SYSTEM\n\n{system}\n\n# PROMPT\n\n{prompt}\n",
                 encoding="utf-8",
+                newline="\n",
             )
             raise PendingResponse(stage, f"prompt written to cache/pending/{stage}__{key}.md")
         entry = self._call_live(stage, system, prompt, max_tokens)
@@ -177,7 +180,7 @@ class LLMClient:
             "prompt": prompt,
             **entry,
         }
-        path.write_text(json.dumps(full, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(full, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         return path
 
     def _result(self, entry: dict[str, Any], key: str, cached: bool) -> LLMResult:

@@ -95,6 +95,6 @@ def main(cfg: Config) -> dict[str, Any]:
     repo_map = build_map(cfg)
     out = cfg.paths.build / "repo_map.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(repo_map, indent=1))
+    out.write_text(json.dumps(repo_map, indent=1), encoding="utf-8", newline="\n")
     log.event(STAGE, "repo map written", modules=len(repo_map["modules"]), exports=len(repo_map["public_exports"]))
     return repo_map

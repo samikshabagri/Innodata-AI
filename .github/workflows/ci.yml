@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv && .venv/bin/pip install -r requirements.txt
+      - name: lint
+        run: .venv/bin/ruff check crucible tests_pipeline
+      - name: pipeline unit tests
+        run: .venv/bin/pytest -q tests_pipeline
+      - name: harbor lint of committed tasks
+        run: .venv/bin/harbor lint tasks/*
+      - name: replay mode regenerates the committed tasks (no API key)
+        run: .venv/bin/python -m crucible generate --replay
+      - name: tasks are byte-identical
+        run: git diff --exit-code --stat -- tasks/

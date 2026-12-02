@@ -45,7 +45,9 @@ IMPLEMENT = """Implement the feature request below in click as a reviewed, merge
 Constraints:
 - Only edit files under src/click/. Do not touch tests.
 - Follow click's style: type hints, docstrings with `.. versionadded:: 8.6` notes,
-  keep `to_info_dict` in sync, export new public names from `click/__init__.py`.
+  export new public names from `click/__init__.py`.
+- Do not change what existing classes return from `to_info_dict` (existing tests
+  compare it exactly); a NEW class may define its own `to_info_dict`.
 - Behaviour must match the request exactly (messages verbatim).
 
 Output format: one or more edit blocks, each exactly:

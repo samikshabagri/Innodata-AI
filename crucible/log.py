@@ -25,7 +25,7 @@ def event(stage: str, msg: str, level: str = "info", **fields: Any) -> None:
     line = f"[{level.upper():5}] {stage:10} {msg}" + (f"  ({extra})" if extra else "")
     print(line, file=sys.stderr if level in ("error", "warn") else sys.stdout, flush=True)
     if _LOG_FILE is not None:
-        with _LOG_FILE.open("a", encoding="utf-8") as fh:
+        with _LOG_FILE.open("a", encoding="utf-8", newline="\n") as fh:
             fh.write(json.dumps(rec, default=str) + "\n")
 
 

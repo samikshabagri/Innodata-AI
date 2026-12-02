@@ -319,7 +319,7 @@ class Candidate:
             self._post_checks(cand, tests_dir)
         cand["timing_sec"] = self.timing
         cand["llm_usage"] = [u for u in llm.usage if u.get("candidate") == idea["id"]]
-        (self.dir / "candidate.json").write_text(json.dumps(cand, indent=1))
+        (self.dir / "candidate.json").write_text(json.dumps(cand, indent=1), encoding="utf-8", newline="\n")
         return cand
 
     def _post_checks(self, cand: dict[str, Any], tests_dir: Path) -> None:

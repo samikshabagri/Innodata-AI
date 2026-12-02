@@ -99,10 +99,10 @@ def baseline(cfg: Config, image: str, force: bool = False) -> dict[str, Any]:
         "flaky_excluded": flaky,
         "skipped_or_xfail": len(not_passing),
     }
-    out.write_text(json.dumps(data, indent=1))
+    out.write_text(json.dumps(data, indent=1), encoding="utf-8", newline="\n")
     summary = {k: v for k, v in data.items() if k != "pass_to_pass"} | {"n_pass_to_pass": len(stable)}
     cfg.paths.validation.mkdir(parents=True, exist_ok=True)
-    (cfg.paths.validation / "baseline.json").write_text(json.dumps(summary, indent=1) + "\n")
+    (cfg.paths.validation / "baseline.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n")
     log.event(STAGE, "baseline recorded", pass_to_pass=len(stable), flaky=len(flaky))
     return data
 

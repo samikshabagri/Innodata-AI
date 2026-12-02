@@ -122,7 +122,7 @@ def run_grader(image: str, tests_dir: Path, patch: str | None, out_dir: Path, ti
             timeout=timeout,
         )
         wall = round(time.time() - t0, 2)
-    (out_dir / "container.log").write_text(proc.stdout + proc.stderr, encoding="utf-8")
+    (out_dir / "container.log").write_text(proc.stdout + proc.stderr, encoding="utf-8", newline="\n")
     reward_txt = out_dir / "reward.txt"
     grading_path = out_dir / "grading.json"
     grading: dict[str, Any] = json.loads(grading_path.read_text()) if grading_path.exists() else {}

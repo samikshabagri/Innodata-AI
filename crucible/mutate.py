@@ -83,12 +83,13 @@ def partial_patches(patch: str) -> list[tuple[str, str]]:
             break
         for hi in range(len(fh)):
             pieces = []
-            for fj, (hdr, hs) in enumerate(zip(headers, hunks)):
+            for fj, (hdr, hs) in enumerate(zip(headers, hunks, strict=True)):
                 keep = [h for k, h in enumerate(hs) if not (fj == fi and k == hi)]
                 if keep:
                     pieces.append(hdr + "".join(keep))
-            desc = f"hunk {hi + 1} of {re.search(r'b/(\\S+)', headers[fi]).group(1)} omitted"  # type: ignore[union-attr]
-            out.append((desc, "".join(pieces)))
+            m = re.search(r" b/(\S+)", headers[fi])
+            fname = m.group(1) if m else f"file {fi + 1}"
+            out.append((f"hunk {hi + 1} of {fname} omitted", "".join(pieces)))
     return out
 
 

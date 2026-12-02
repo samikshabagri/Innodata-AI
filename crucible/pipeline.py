@@ -114,4 +114,4 @@ def funnel(cfg: Config, ideas: dict[str, Any], sel: dict[str, Any]) -> dict[str,
 def save(cfg: Config, name: str, data: Any) -> None:
     p = cfg.paths.validation / name
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(data, indent=1, default=str) + "\n", encoding="utf-8")
+    p.write_text(json.dumps(data, indent=1, default=str) + "\n", encoding="utf-8", newline="\n")
