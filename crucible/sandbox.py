@@ -1,0 +1,154 @@
+"""Process, git and Docker helpers (all subprocess-based, no extra deps)."""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import tempfile
+import time
+from pathlib import Path
+from typing import Any
+
+from .log import StageError
+
+TEMPLATES = Path(__file__).resolve().parent / "templates"
+
+
+def run(
+    cmd: list[str],
+    cwd: Path | None = None,
+    check: bool = True,
+    timeout: int | None = None,
+    input: str | None = None,
+) -> subprocess.CompletedProcess[str]:
+    proc = subprocess.run(
+        cmd,
+        cwd=str(cwd) if cwd else None,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=timeout,
+        input=input,
+    )
+    if check and proc.returncode != 0:
+        raise StageError(
+            "exec",
+            f"command failed ({proc.returncode}): {' '.join(cmd)}\n{proc.stdout[-2000:]}\n{proc.stderr[-2000:]}",
+        )
+    return proc
+
+
+def render(template: str, **values: Any) -> str:
+    """Replace ``{name}`` placeholders for the given names only (safe for code)."""
+    out = template
+    for k, v in values.items():
+        out = out.replace("{" + k + "}", str(v))
+    return out
+
+
+def template(name: str, **values: Any) -> str:
+    return render((TEMPLATES / name).read_text(encoding="utf-8"), **values)
+
+
+# ---------------------------------------------------------------------- git
+def git(repo: Path, *args: str, check: bool = True) -> str:
+    return run(["git", "-c", "core.autocrlf=false", *args], cwd=repo, check=check).stdout
+
+
+def fresh_checkout(src_repo: Path, dest: Path, commit: str) -> Path:
+    """Clean working copy of ``commit`` at ``dest`` (shared object store)."""
+    if dest.exists():
+        shutil.rmtree(dest, onerror=_force_remove)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    run(["git", "-c", "core.autocrlf=false", "clone", "-q", "--shared", "--no-checkout", str(src_repo), str(dest)])
+    git(dest, "config", "core.autocrlf", "false")
+    git(dest, "checkout", "-q", commit)
+    return dest
+
+
+def diff(repo: Path, base: str, paths: list[str]) -> str:
+    git(repo, "add", "-A")
+    return git(repo, "diff", "--cached", "--binary", base, "--", *paths)
+
+
+def _force_remove(func: Any, path: str, _exc: Any) -> None:
+    Path(path).chmod(0o700)
+    func(path)
+
+
+# ------------------------------------------------------------------- docker
+def docker_available() -> bool:
+    try:
+        return run(["docker", "info", "--format", "{{.ServerVersion}}"], check=False, timeout=60).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def require_docker(stage: str) -> None:
+    if not docker_available():
+        raise StageError(stage, "Docker daemon is not reachable", hint="start Docker Desktop / dockerd and retry")
+
+
+def docker_build(context: Path, tag: str, timeout: int = 1800) -> None:
+    run(["docker", "build", "-q", "-t", tag, str(context)], timeout=timeout)
+
+
+def image_exists(tag: str) -> bool:
+    return run(["docker", "image", "inspect", tag], check=False).returncode == 0
+
+
+def run_grader(image: str, tests_dir: Path, patch: str | None, out_dir: Path, timeout: int = 1200) -> dict[str, Any]:
+    """Run tests/test.sh exactly as Harbor's verifier would (offline container).
+
+    ``patch`` is the agent-side diff (None/empty = unmodified repo).
+    Returns grading.json plus wall time.
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="crucible-patch-") as tmp:
+        pdir = Path(tmp)
+        (pdir / "agent.patch").write_text(patch or "", encoding="utf-8", newline="\n")
+        t0 = time.time()
+        proc = run(
+            [
+                "docker", "run", "--rm", "--network", "none",
+                "-v", f"{tests_dir.resolve()}:/tests:ro",
+                "-v", f"{pdir.resolve()}:/tmp/agent_patch:ro",
+                "-v", f"{out_dir.resolve()}:/logs/verifier",
+                image, "bash", "/tests/test.sh",
+            ],
+            check=False,
+            timeout=timeout,
+        )
+        wall = round(time.time() - t0, 2)
+    (out_dir / "container.log").write_text(proc.stdout + proc.stderr, encoding="utf-8")
+    reward_txt = out_dir / "reward.txt"
+    grading_path = out_dir / "grading.json"
+    grading: dict[str, Any] = json.loads(grading_path.read_text()) if grading_path.exists() else {}
+    grading["reward"] = float(reward_txt.read_text().strip()) if reward_txt.exists() else None
+    grading["wall_sec"] = wall
+    return grading
+
+
+def run_pytest_report(image: str, plugin_dir: Path, out_dir: Path, pytest_args: list[str], extra_file: Path | None = None, dest: str | None = None, patch: str | None = None) -> dict[str, str]:
+    """Run pytest in the base image with the crucible_report plugin; return node outcomes."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="crucible-run-") as tmp:
+        t = Path(tmp)
+        shutil.copy(plugin_dir / "crucible_report.py", t / "crucible_report.py")
+        (t / "agent.patch").write_text(patch or "", encoding="utf-8", newline="\n")
+        script = "set -e; cd /app; if [ -s /x/agent.patch ]; then git apply /x/agent.patch; fi; "
+        if extra_file is not None and dest:
+            shutil.copy(extra_file, t / extra_file.name)
+            script += f"cp /x/{extra_file.name} {dest}; "
+        script += "PYTHONPATH=/x CRUCIBLE_REPORT=/out/test_results.json PYTHONDONTWRITEBYTECODE=1 python -m pytest -p crucible_report " + " ".join(pytest_args) + " > /out/pytest.log 2>&1 || true"
+        run(
+            ["docker", "run", "--rm", "--network", "none", "-v", f"{t.resolve()}:/x:ro",
+             "-v", f"{out_dir.resolve()}:/out", image, "bash", "-c", script],
+            timeout=1800,
+        )
+    path = out_dir / "test_results.json"
+    if not path.exists():
+        raise StageError("pytest", f"no test report produced; see {out_dir / 'pytest.log'}")
+    return json.loads(path.read_text())

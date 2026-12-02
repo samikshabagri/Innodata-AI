@@ -1,0 +1,53 @@
+{"ts": 1796233415.412, "level": "info", "stage": "cli", "msg": "command=prepare", "mode": "replay", "model": "claude-opus-5-5"}
+{"ts": 1796233417.934, "level": "info", "stage": "prepare", "msg": "base commit verified", "tag": "8.5.1", "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"}
+{"ts": 1796233418.171, "level": "info", "stage": "prepare", "msg": "building docker image", "tag": "crucible/click-base:8.5.1"}
+{"ts": 1796233496.87, "level": "info", "stage": "prepare", "msg": "baseline run", "run": 0, "tests": 2459, "passed": 2434}
+{"ts": 1796233513.594, "level": "info", "stage": "prepare", "msg": "baseline run", "run": 1, "tests": 2459, "passed": 2434}
+{"ts": 1796233528.45, "level": "info", "stage": "prepare", "msg": "baseline run", "run": 2, "tests": 2459, "passed": 2434}
+{"ts": 1796233528.519, "level": "info", "stage": "prepare", "msg": "baseline recorded", "pass_to_pass": 2434, "flaky": 0}
+{"ts": 1796233535.496, "level": "info", "stage": "cli", "msg": "command=all", "mode": "session", "model": "claude-opus-5-5"}
+{"ts": 1796233538.762, "level": "info", "stage": "prepare", "msg": "base commit verified", "tag": "8.5.1", "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"}
+{"ts": 1796233539.145, "level": "info", "stage": "prepare", "msg": "baseline cached", "passing": 2434}
+{"ts": 1796233546.745, "level": "info", "stage": "analyse", "msg": "repo map written", "modules": 17, "exports": 65}
+{"ts": 1796233546.866, "level": "warn", "stage": "cli", "msg": "waiting for LLM responses", "detail": "[ideate] 5 prompts pending:\n[ideate] prompt written to cache/pending/ideate__f8a7729b2b2c53755b31280f.md\n[ideate] prompt written to cache/pending/ideate__434d071c627f8ea7f1cb2750.md\n[ideate] prompt written to cache/pending/ideate__416cd2bf413c7b8a4fe92b7d.md\n[ideate] prompt written to cache/pending/ideate__8c388017eb17a0f9e1f3885b.md\n[ideate] prompt written to cache/pending/ideate__f9c61b6dfca2725276f03147.md"}
+{"ts": 1796233725.898, "level": "info", "stage": "cli", "msg": "command=answer", "mode": "session", "model": "claude-opus-5-5"}
+{"ts": 1796233727.173, "level": "info", "stage": "cli", "msg": "command=answer", "mode": "session", "model": "claude-opus-5-5"}
+{"ts": 1796233728.459, "level": "info", "stage": "cli", "msg": "command=answer", "mode": "session", "model": "claude-opus-5-5"}
+{"ts": 1796233729.71, "level": "info", "stage": "cli", "msg": "command=answer", "mode": "session", "model": "claude-opus-5-5"}
+{"ts": 1796233731.005, "level": "info", "stage": "cli", "msg": "command=answer", "mode": "session", "model": "claude-opus-5-5"}
+{"ts": 1796233732.237, "level": "info", "stage": "cli", "msg": "command=all", "mode": "session", "model": "claude-opus-5-5"}
+{"ts": 1796233735.542, "level": "info", "stage": "prepare", "msg": "base commit verified", "tag": "8.5.1", "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"}
+{"ts": 1796233736.014, "level": "info", "stage": "prepare", "msg": "baseline cached", "passing": 2434}
+{"ts": 1796233743.726, "level": "info", "stage": "analyse", "msg": "repo map written", "modules": 17, "exports": 65}
+{"ts": 1796233744.623, "level": "info", "stage": "ideate", "msg": "param_type-01 duration-param-type: accepted"}
+{"ts": 1796233745.019, "level": "info", "stage": "ideate", "msg": "param_type-02 byte-size-param-type: accepted"}
+{"ts": 1796233745.385, "level": "info", "stage": "ideate", "msg": "param_type-03 intrange-clamp: novelty: already exists upstream (clamp)"}
+{"ts": 1796233745.387, "level": "info", "stage": "ideate", "msg": "param_type-04 url-param-type: network: feature or tests would need network access"}
+{"ts": 1796233745.774, "level": "info", "stage": "ideate", "msg": "param_type-05 path-allowed-suffixes: novelty: already exists upstream (suffixes)"}
+{"ts": 1796233746.141, "level": "info", "stage": "ideate", "msg": "param_type-06 regex-pattern-type: accepted"}
+{"ts": 1796233746.522, "level": "info", "stage": "ideate", "msg": "help_formatting-01 option-help-groups: accepted"}
+{"ts": 1796233746.893, "level": "info", "stage": "ideate", "msg": "help_formatting-02 commands-definition-order: accepted"}
+{"ts": 1796233747.246, "level": "info", "stage": "ideate", "msg": "help_formatting-03 sort-options-alphabetically: accepted"}
+{"ts": 1796233747.747, "level": "info", "stage": "ideate", "msg": "help_formatting-04 context-show-default: novelty: already exists upstream (show_default)"}
+{"ts": 1796233748.115, "level": "info", "stage": "ideate", "msg": "help_formatting-05 help-content-width-setting: novelty: already exists upstream (max_content_width)"}
+{"ts": 1796233748.497, "level": "info", "stage": "ideate", "msg": "help_formatting-06 examples-help-section: novelty: already exists upstream (examples)"}
+{"ts": 1796233749.17, "level": "info", "stage": "ideate", "msg": "option_interactions-01 option-conflicts-and-dependencies: accepted"}
+{"ts": 1796233749.581, "level": "info", "stage": "ideate", "msg": "option_interactions-02 mutually-exclusive-decorator: accepted"}
+{"ts": 1796233750.245, "level": "info", "stage": "ideate", "msg": "option_interactions-03 multiple-occurrence-limits: accepted"}
+{"ts": 1796233750.625, "level": "info", "stage": "ideate", "msg": "option_interactions-04 required-if-option: accepted"}
+{"ts": 1796233751.015, "level": "info", "stage": "ideate", "msg": "option_interactions-05 deprecated-option-replacement: novelty: already exists upstream (deprecated)"}
+{"ts": 1796233751.393, "level": "info", "stage": "ideate", "msg": "option_interactions-06 count-option-maximum: accepted"}
+{"ts": 1796233751.774, "level": "info", "stage": "ideate", "msg": "env_defaults-01 envvar-file-indirection: accepted"}
+{"ts": 1796233752.125, "level": "info", "stage": "ideate", "msg": "env_defaults-02 default-map-dashed-keys: accepted"}
+{"ts": 1796233752.499, "level": "info", "stage": "ideate", "msg": "env_defaults-03 argument-auto-envvar: novelty: already exists upstream (allow_from_autoenv)"}
+{"ts": 1796233752.868, "level": "info", "stage": "ideate", "msg": "env_defaults-04 flag-envvar-yes-no: novelty: already exists upstream (str_to_bool)"}
+{"ts": 1796233753.302, "level": "info", "stage": "ideate", "msg": "env_defaults-05 default-factory-with-context: accepted"}
+{"ts": 1796233753.695, "level": "info", "stage": "ideate", "msg": "env_defaults-06 report-parameter-source: novelty: already exists upstream (get_parameter_source)"}
+{"ts": 1796233753.697, "level": "info", "stage": "ideate", "msg": "completion_testing-01 isolated-filesystem-seed-files: deprecated: builds on deprecated API ['isolated_filesystem']"}
+{"ts": 1796233754.077, "level": "info", "stage": "ideate", "msg": "completion_testing-02 completion-skip-deprecated: accepted"}
+{"ts": 1796233754.441, "level": "info", "stage": "ideate", "msg": "completion_testing-03 result-assert-exit-code: accepted"}
+{"ts": 1796233754.442, "level": "info", "stage": "ideate", "msg": "completion_testing-04 clirunner-terminal-width: bugfix: bug fixes are out of scope"}
+{"ts": 1796233754.815, "level": "info", "stage": "ideate", "msg": "completion_testing-05 choice-completion-help: accepted"}
+{"ts": 1796233755.194, "level": "info", "stage": "ideate", "msg": "completion_testing-06 result-output-lines: accepted"}
+{"ts": 1796233755.201, "level": "info", "stage": "ideate", "msg": "ideation done", "ideas": 30, "accepted": 18}
+{"ts": 1796233755.225, "level": "warn", "stage": "cli", "msg": "waiting for LLM responses", "detail": "[select] 5 prompts pending:\n[specify] prompt written to cache/pending/specify__676b7f0c410f805946d34491.md\n[specify] prompt written to cache/pending/specify__d3321105876981113dd5b63d.md\n[specify] prompt written to cache/pending/specify__d49ab17aebd9fce40fb3525e.md\n[specify] prompt written to cache/pending/specify__c6443e3464c0317317fbfbec.md\n[specify] prompt written to cache/pending/specify__3a7ead8c65fd7e98bde8791e.md"}
