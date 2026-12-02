@@ -34,7 +34,7 @@ Numbers come from `validation/results.json`; the dashboard screenshot is
    (e.g. 0.55) prove the fractional reward rule; equivalent mutants reported, not hidden.
 
 9. **Cheat resistance** — red-team "laziest solution" scores 0.07–0.63, never 1.0;
-   held-out inputs in 79–95 % of tests; leakage and integrity checks; agents can only
+   held-out inputs in 76–95 % of tests; leakage and integrity checks; agents can only
    change `src/` (separate, network-less verifier).
 
 10. **Diversity and difficulty** — five categories by construction; pairwise TF-IDF ≤ 0.06,

@@ -1,0 +1,319 @@
+{
+ "tasks": {
+  "click-completion-skip-deprecated": {
+   "agents": {
+    "haiku": {
+     "model": "Claude Haiku (Claude Code subagent, model alias 'haiku')",
+     "provenance": "blind attempt: the agent saw only ISSUE.md (= instruction.md) and a clean checkout at base_commit; no tests, no reference solution",
+     "graded_with": "harbor run -a crucible.harbor_agents:PatchReplayAgent",
+     "attempts": [
+      {
+       "attempt": "attempt-1",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 41
+      },
+      {
+       "attempt": "attempt-2",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 47
+      },
+      {
+       "attempt": "attempt-3",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 7679
+      }
+     ],
+     "k": 3,
+     "solve_rate": 1.0,
+     "mean_reward": 1.0
+    },
+    "sonnet": {
+     "model": "Claude Sonnet (Claude Code subagent, model alias 'sonnet')",
+     "provenance": "blind attempt: the agent saw only ISSUE.md (= instruction.md) and a clean checkout at base_commit; no tests, no reference solution",
+     "graded_with": "harbor run -a crucible.harbor_agents:PatchReplayAgent",
+     "attempts": [
+      {
+       "attempt": "attempt-1",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 38
+      },
+      {
+       "attempt": "attempt-2",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 36
+      },
+      {
+       "attempt": "attempt-3",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 7675
+      }
+     ],
+     "k": 3,
+     "solve_rate": 1.0,
+     "mean_reward": 1.0
+    }
+   },
+   "overall_solve_rate": 1.0,
+   "best_agent_solve_rate": 1.0,
+   "difficulty": "easy (always solved)"
+  },
+  "click-duration-param-type": {
+   "agents": {
+    "haiku": {
+     "model": "Claude Haiku (Claude Code subagent, model alias 'haiku')",
+     "provenance": "blind attempt: the agent saw only ISSUE.md (= instruction.md) and a clean checkout at base_commit; no tests, no reference solution",
+     "graded_with": "harbor run -a crucible.harbor_agents:PatchReplayAgent",
+     "attempts": [
+      {
+       "attempt": "attempt-1",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 120
+      },
+      {
+       "attempt": "attempt-2",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 147
+      },
+      {
+       "attempt": "attempt-3",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 120
+      }
+     ],
+     "k": 3,
+     "solve_rate": 1.0,
+     "mean_reward": 1.0
+    },
+    "sonnet": {
+     "model": "Claude Sonnet (Claude Code subagent, model alias 'sonnet')",
+     "provenance": "blind attempt: the agent saw only ISSUE.md (= instruction.md) and a clean checkout at base_commit; no tests, no reference solution",
+     "graded_with": "harbor run -a crucible.harbor_agents:PatchReplayAgent",
+     "attempts": [
+      {
+       "attempt": "attempt-1",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 118
+      },
+      {
+       "attempt": "attempt-2",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 3284
+      },
+      {
+       "attempt": "attempt-3",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 3013
+      }
+     ],
+     "k": 3,
+     "solve_rate": 1.0,
+     "mean_reward": 1.0
+    }
+   },
+   "overall_solve_rate": 1.0,
+   "best_agent_solve_rate": 1.0,
+   "difficulty": "easy (always solved)"
+  },
+  "click-envvar-file-indirection": {
+   "agents": {
+    "haiku": {
+     "model": "Claude Haiku (Claude Code subagent, model alias 'haiku')",
+     "provenance": "blind attempt: the agent saw only ISSUE.md (= instruction.md) and a clean checkout at base_commit; no tests, no reference solution",
+     "graded_with": "harbor run -a crucible.harbor_agents:PatchReplayAgent",
+     "attempts": [
+      {
+       "attempt": "attempt-1",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 67
+      },
+      {
+       "attempt": "attempt-2",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 57
+      },
+      {
+       "attempt": "attempt-3",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 59
+      }
+     ],
+     "k": 3,
+     "solve_rate": 1.0,
+     "mean_reward": 1.0
+    },
+    "sonnet": {
+     "model": "Claude Sonnet (Claude Code subagent, model alias 'sonnet')",
+     "provenance": "blind attempt: the agent saw only ISSUE.md (= instruction.md) and a clean checkout at base_commit; no tests, no reference solution",
+     "graded_with": "harbor run -a crucible.harbor_agents:PatchReplayAgent",
+     "attempts": [
+      {
+       "attempt": "attempt-1",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 53
+      },
+      {
+       "attempt": "attempt-2",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 44
+      },
+      {
+       "attempt": "attempt-3",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 50
+      }
+     ],
+     "k": 3,
+     "solve_rate": 1.0,
+     "mean_reward": 1.0
+    }
+   },
+   "overall_solve_rate": 1.0,
+   "best_agent_solve_rate": 1.0,
+   "difficulty": "easy (always solved)"
+  },
+  "click-option-conflicts-and-dependencies": {
+   "agents": {
+    "haiku": {
+     "model": "Claude Haiku (Claude Code subagent, model alias 'haiku')",
+     "provenance": "blind attempt: the agent saw only ISSUE.md (= instruction.md) and a clean checkout at base_commit; no tests, no reference solution",
+     "graded_with": "harbor run -a crucible.harbor_agents:PatchReplayAgent",
+     "attempts": [
+      {
+       "attempt": "attempt-1",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 66
+      },
+      {
+       "attempt": "attempt-2",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 69
+      },
+      {
+       "attempt": "attempt-3",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 66
+      }
+     ],
+     "k": 3,
+     "solve_rate": 1.0,
+     "mean_reward": 1.0
+    },
+    "sonnet": {
+     "model": "Claude Sonnet (Claude Code subagent, model alias 'sonnet')",
+     "provenance": "blind attempt: the agent saw only ISSUE.md (= instruction.md) and a clean checkout at base_commit; no tests, no reference solution",
+     "graded_with": "harbor run -a crucible.harbor_agents:PatchReplayAgent",
+     "attempts": [
+      {
+       "attempt": "attempt-1",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 7715
+      },
+      {
+       "attempt": "attempt-2",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 7716
+      },
+      {
+       "attempt": "attempt-3",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 7707
+      }
+     ],
+     "k": 3,
+     "solve_rate": 1.0,
+     "mean_reward": 1.0
+    }
+   },
+   "overall_solve_rate": 1.0,
+   "best_agent_solve_rate": 1.0,
+   "difficulty": "easy (always solved)"
+  },
+  "click-option-help-groups": {
+   "agents": {
+    "haiku": {
+     "model": "Claude Haiku (Claude Code subagent, model alias 'haiku')",
+     "provenance": "blind attempt: the agent saw only ISSUE.md (= instruction.md) and a clean checkout at base_commit; no tests, no reference solution",
+     "graded_with": "harbor run -a crucible.harbor_agents:PatchReplayAgent",
+     "attempts": [
+      {
+       "attempt": "attempt-1",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 26
+      },
+      {
+       "attempt": "attempt-2",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 31
+      },
+      {
+       "attempt": "attempt-3",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 25
+      }
+     ],
+     "k": 3,
+     "solve_rate": 1.0,
+     "mean_reward": 1.0
+    },
+    "sonnet": {
+     "model": "Claude Sonnet (Claude Code subagent, model alias 'sonnet')",
+     "provenance": "blind attempt: the agent saw only ISSUE.md (= instruction.md) and a clean checkout at base_commit; no tests, no reference solution",
+     "graded_with": "harbor run -a crucible.harbor_agents:PatchReplayAgent",
+     "attempts": [
+      {
+       "attempt": "attempt-1",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 7664
+      },
+      {
+       "attempt": "attempt-2",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 16
+      },
+      {
+       "attempt": "attempt-3",
+       "reward": 1.0,
+       "exception": null,
+       "patch_lines": 16
+      }
+     ],
+     "k": 3,
+     "solve_rate": 1.0,
+     "mean_reward": 1.0
+    }
+   },
+   "overall_solve_rate": 1.0,
+   "best_agent_solve_rate": 1.0,
+   "difficulty": "easy (always solved)"
+  }
+ }
+}

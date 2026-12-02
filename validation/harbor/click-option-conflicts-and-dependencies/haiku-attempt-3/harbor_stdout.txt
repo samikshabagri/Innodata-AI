@@ -1,0 +1,27 @@
+  1/1 Mean: 1.000 ---------------------------------------- 0:00:47 0:00:00
+
+adhoc • crucible-patch-replay
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 47s
+Results written to 
+C:\Users\lenovo\Desktop\innodata\jobs\calibration\click-option-conflicts-and-de
+pendencies\haiku-attempt-3\result.json
+Inspect results by running `harbor view 
+C:\Users\lenovo\Desktop\innodata\jobs\calibration\click-option-conflicts-and-de
+pendencies`
+Share results by running `harbor upload 
+C:\Users\lenovo\Desktop\innodata\jobs\calibration\click-option-conflicts-and-de
+pendencies\haiku-attempt-3`
+

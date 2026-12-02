@@ -1,0 +1,27 @@
+  1/1 Mean: 1.000 ---------------------------------------- 0:00:46 0:00:00
+
+adhoc • crucible-patch-replay
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 46s
+Results written to 
+C:\Users\lenovo\Desktop\innodata\jobs\calibration\click-envvar-file-indirection
+\haiku-attempt-1\result.json
+Inspect results by running `harbor view 
+C:\Users\lenovo\Desktop\innodata\jobs\calibration\click-envvar-file-indirection
+`
+Share results by running `harbor upload 
+C:\Users\lenovo\Desktop\innodata\jobs\calibration\click-envvar-file-indirection
+\haiku-attempt-1`
+

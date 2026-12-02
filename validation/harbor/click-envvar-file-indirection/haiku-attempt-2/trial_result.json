@@ -1,0 +1,122 @@
+{
+    "id": "f89e0b49-0e91-4c8e-bdd9-e8d07ae86c81",
+    "task_name": "crucible/click-envvar-file-indirection",
+    "trial_name": "click-envvar-file-indirection__pMF4bjC",
+    "trial_uri": "file:///C:/Users/lenovo/Desktop/innodata/jobs/calibration/click-envvar-file-indirection/haiku-attempt-2/click-envvar-file-indirection__pMF4bjC",
+    "task_id": {
+        "path": "C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-envvar-file-indirection"
+    },
+    "source": null,
+    "task_checksum": "1b06bc628cd2067c0d553fc5cdc2c7bf5586044a5b3d2dfa3f3fb29a17224b0c",
+    "config": {
+        "task": {
+            "path": "C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-envvar-file-indirection",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "click-envvar-file-indirection__pMF4bjC",
+        "trials_dir": "C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\calibration\\click-envvar-file-indirection\\haiku-attempt-2",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "crucible.harbor_agents:PatchReplayAgent",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "patch": "C:\\Users\\lenovo\\Desktop\\innodata\\validation\\agent_runs\\click-envvar-file-indirection\\haiku\\attempt-2.patch"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "1aa8d336-7b35-4f53-b852-2e974fba4fa6",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "crucible-patch-replay",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-02T22:47:26.476570Z",
+    "finished_at": "2026-12-02T22:48:12.300613Z",
+    "environment_setup": {
+        "started_at": "2026-12-02T22:47:26.929811Z",
+        "finished_at": "2026-12-02T22:47:35.066403Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-02T22:47:35.066403Z",
+        "finished_at": "2026-12-02T22:47:35.066403Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-02T22:47:35.066403Z",
+        "finished_at": "2026-12-02T22:47:35.971794Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-02T22:47:43.278458Z",
+        "finished_at": "2026-12-02T22:48:12.300613Z"
+    },
+    "step_results": null
+}
