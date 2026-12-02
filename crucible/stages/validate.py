@@ -124,8 +124,19 @@ def run_grader(image: str, tests_dir: Path, patch: str | None, out_dir: Path) ->
 def run_pytest_report(image: str, plugin_dir: Path, out_dir: Path, args: list[str], extra: Path | None,
                       dest: str | None, patch: str | None) -> dict[str, str]:
     body = extra.read_text(encoding="utf-8") if extra else ""
-    return _memo("pytest", [image, args, body, dest, patch or ""],
-                 lambda: _run_pytest_report(image, plugin_dir, out_dir, args, extra, dest, patch))
+    log_path = out_dir / "pytest.log"
+
+    def fresh() -> dict[str, Any]:
+        results = _run_pytest_report(image, plugin_dir, out_dir, args, extra, dest, patch)
+        log = log_path.read_text(encoding="utf-8", errors="replace") if log_path.exists() else ""
+        return {"results": results, "log": log}
+
+    # The log is part of the memoised value: prompts quote it, so a cache hit must
+    # restore the log of *this* run, not whatever an earlier run left on disk.
+    entry = _memo("pytest2", [image, args, body, dest, patch or ""], fresh)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    log_path.write_text(entry["log"], encoding="utf-8", newline="\n")
+    return entry["results"]
 
 
 def _tail(path: Path, n: int = 4000) -> str:
