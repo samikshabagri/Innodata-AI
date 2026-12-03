@@ -93,7 +93,7 @@ the same preflight check first and stop with a concrete fix if something is miss
 |---|---|---|
 | Linux / macOS | `./run.sh` | `SKIP_HARBOR=1 ./run.sh` |
 | Windows (PowerShell, no make/bash) | `powershell -ExecutionPolicy Bypass -File .\run.ps1` | `... .\run.ps1 -SkipHarbor` |
-| Any host with only Docker (no local Python) | `docker/run.sh` | `docker/run.sh all` |
+| Any host with only Docker (no local Python) | `docker/run.sh` (Windows PowerShell: `.\dockerun.ps1`) | `docker/run.sh all` |
 | With make | `make verify` | `make all` |
 
 ```bash
@@ -136,6 +136,12 @@ harbor lint tasks/*
 - `EnvironmentStartTimeoutError` from `harbor run` means Docker did not start the container in
   time (seen once after the host had been idle for hours). It is a host problem, not a task
   problem: restart Docker Desktop and re-run the same command.
+- `command timed out after 900s` during `generate`: a test container hung (usually an
+  overloaded Docker host — e.g. other heavy containers running). The container is removed and
+  retried once automatically; if it still fails, give Docker Desktop more CPU/RAM, stop other
+  containers and re-run — finished stages are reused.
+- Windows PowerShell refuses to run the scripts: use
+  `powershell -ExecutionPolicy Bypass -File .\run.ps1`.
 
 ## Live mode (regenerate with a model)
 
