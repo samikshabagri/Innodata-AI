@@ -284,6 +284,11 @@ Categories distinct: True; passed: **True** (thresholds {'tfidf_cosine': 0.5, 's
 
 ## Novelty evidence
 
+- `click-duration-type-with-iso-and-formatting` term `allow_negative`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
+- `click-help-sections-for-options-and-commands` term `help_sections_order`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
+- `click-option-constraints-with-required-when` term `required_when`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
+- `click-envvar-files-with-context-default` term `auto_envvar_file_suffix`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
+- `click-deprecated-choices-and-completion` term `deprecated_choices`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
 
 ## Cost and speed
 

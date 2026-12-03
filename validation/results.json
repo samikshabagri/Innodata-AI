@@ -2726,7 +2726,73 @@
    "rationale": "The same fallback rule must be applied in four places across two modules, warnings depend on the parameter source, multiple/nargs values must be flattened and de-duplicated, and every user-facing listing of choices must change consistently."
   }
  ],
- "novelty": {},
+ "novelty": {
+  "click-duration-type-with-iso-and-formatting": {
+   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "upstream_ref": "origin/main",
+   "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+   "terms": {
+    "allow_negative": {
+     "base_source": [],
+     "upstream_source": [],
+     "upstream_changelog": []
+    }
+   },
+   "novel": true
+  },
+  "click-help-sections-for-options-and-commands": {
+   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "upstream_ref": "origin/main",
+   "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+   "terms": {
+    "help_sections_order": {
+     "base_source": [],
+     "upstream_source": [],
+     "upstream_changelog": []
+    }
+   },
+   "novel": true
+  },
+  "click-option-constraints-with-required-when": {
+   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "upstream_ref": "origin/main",
+   "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+   "terms": {
+    "required_when": {
+     "base_source": [],
+     "upstream_source": [],
+     "upstream_changelog": []
+    }
+   },
+   "novel": true
+  },
+  "click-envvar-files-with-context-default": {
+   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "upstream_ref": "origin/main",
+   "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+   "terms": {
+    "auto_envvar_file_suffix": {
+     "base_source": [],
+     "upstream_source": [],
+     "upstream_changelog": []
+    }
+   },
+   "novel": true
+  },
+  "click-deprecated-choices-and-completion": {
+   "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+   "upstream_ref": "origin/main",
+   "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+   "terms": {
+    "deprecated_choices": {
+     "base_source": [],
+     "upstream_source": [],
+     "upstream_changelog": []
+    }
+   },
+   "novel": true
+  }
+ },
  "harbor_all_passed": true,
  "harbor_version": "0.25.0",
  "cost_totals": {

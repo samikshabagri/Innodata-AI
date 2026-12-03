@@ -1576,3 +1576,5 @@
 {"ts": 1796295112.721, "level": "info", "stage": "report", "msg": "report written", "tasks": 5}
 {"ts": 1796295320.885, "level": "info", "stage": "cli", "msg": "command=report", "mode": "replay", "model": "claude-opus-5-5"}
 {"ts": 1796295321.151, "level": "info", "stage": "report", "msg": "report written", "tasks": 5}
+{"ts": 1796295383.632, "level": "info", "stage": "cli", "msg": "command=report", "mode": "replay", "model": "claude-opus-5-5"}
+{"ts": 1796295383.816, "level": "info", "stage": "report", "msg": "report written", "tasks": 5}
