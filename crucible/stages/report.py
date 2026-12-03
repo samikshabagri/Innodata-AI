@@ -121,6 +121,7 @@ def collect(cfg: Config, llm: LLMClient) -> dict[str, Any]:
         "model": cfg.model, "baseline": _read(v / "baseline.json", {}),
         "tasks": tasks,
         "funnel": _read(v / "funnel.json", {}), "diversity": diversity,
+        "hardening": _hardening(_read(v / "hardening.json", {"tasks": {}}), agents),
         "novelty": _read(v / "novelty.json", {}),
         "harbor_all_passed": harbor.get("all_passed"), "harbor_version": harbor.get("harbor_version"),
         "cost_totals": {"input_tokens": it, "output_tokens": ot, "usd": usd,
@@ -129,6 +130,21 @@ def collect(cfg: Config, llm: LLMClient) -> dict[str, Any]:
                         "validated_tasks_harbor": n_valid,
                         "note": "Token counts for session-authored responses are estimated (chars/4) and priced at claude-opus-5-5 list price."},
     }
+
+
+def _hardening(record: dict[str, Any], agents: dict[str, Any]) -> list[dict[str, Any]]:
+    rows = []
+    for cat, rec in record.get("tasks", {}).items():
+        new_id = (rec.get("result") or "").removeprefix("replaced by ") or None
+        orig = agents["tasks"].get(rec["original"], {})
+        new = agents["tasks"].get(new_id, {}) if new_id else {}
+        rows.append({"category": cat, "original": rec["original"],
+                     "original_solve_rate": orig.get("overall_solve_rate"),
+                     "replacement": new_id, "result": rec.get("result"),
+                     "replacement_solve_rate": new.get("overall_solve_rate"),
+                     "replacement_difficulty": new.get("difficulty"),
+                     "rationale": (rec.get("variant") or {}).get("hardening_rationale")})
+    return rows
 
 
 def _fmt(x: Any) -> str:
@@ -212,6 +228,17 @@ def markdown(res: dict[str, Any], dev_failures: str) -> str:
         if sc["judge"]:
             L += [f"> Judge (clarity): {sc['judge'].get('spec_clarity', {}).get('why', '')}",
                   f"> Judge (realism): {sc['judge'].get('realism', {}).get('why', '')}", ""]
+    if res.get("hardening"):
+        L += ["## Hardening (difficulty feedback loop)", "",
+              "Tasks that every calibration agent solved in every attempt were sent back to the model for a "
+              "harder variant of the same feature; each variant passed the full set of gates again and "
+              "replaced the original.", "",
+              "| Category | Original task | Original solve rate | Replacement | Replacement solve rate | Difficulty |",
+              "|---|---|---|---|---|---|"]
+        for h in res["hardening"]:
+            L.append(f"| {h['category']} | `{h['original']}` | {_fmt(h['original_solve_rate'])} | "
+                     f"`{h['replacement'] or '-'}` | {_fmt(h['replacement_solve_rate'])} | {h['replacement_difficulty'] or h['result']} |")
+        L.append("")
     d = res["diversity"]
     L += ["## Diversity check", "", f"Categories distinct: {d.get('categories_distinct')}; passed: **{d.get('passed')}** "
           f"(thresholds {d.get('thresholds')})", "", "| A | B | TF-IDF cosine | Symbol Jaccard | LLM similarity | Too similar |", "|---|---|---|---|---|---|"]

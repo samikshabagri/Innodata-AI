@@ -1,0 +1,39 @@
+{
+    "id": "1b0f521d-d1ff-4c5d-9148-55d07ab5a17c",
+    "started_at": "2026-12-03T14:59:12.037913",
+    "updated_at": "2026-12-03T15:00:22.246771",
+    "finished_at": "2026-12-03T15:00:22.246771",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "crucible-patch-replay__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "click-duration-type-with-iso-and__b9FtnLZ"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

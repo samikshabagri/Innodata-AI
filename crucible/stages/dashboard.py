@@ -128,6 +128,8 @@ Harbor {_e(res.get('harbor_version'))} · generator model {_e(res['model'])}</p>
 <h2>Factory funnel</h2>{_funnel(res['funnel'].get('stages', []))}
 <h2>Rejected candidates</h2><div class="tw"><table><thead><tr><th>Idea</th><th>Category</th><th>Stage</th><th>Reason</th></tr></thead>
 <tbody>{''.join(rej)}</tbody></table></div>
+<h2>Hardening (always-solved tasks replaced by harder variants)</h2><div class="tw"><table><thead><tr><th>Category</th><th>Original</th><th>Original solve rate</th><th>Replacement</th><th>Replacement solve rate</th></tr></thead>
+<tbody>{''.join(f"<tr><td>{_e(h['category'])}</td><td><code>{_e(h['original'])}</code></td><td>{_meter(h['original_solve_rate'])}</td><td><code>{_e(h['replacement'])}</code></td><td>{_meter(h['replacement_solve_rate'])}</td></tr>" for h in res.get('hardening', [])) or '<tr><td colspan=5>No hardening needed.</td></tr>'}</tbody></table></div>
 <h2>Agent difficulty calibration</h2><div class="tw"><table><thead><tr><th>Task</th><th>Agent</th><th>Rewards</th><th>Solve rate</th></tr></thead>
 <tbody>{''.join(agent_rows) or '<tr><td colspan=4>Not run.</td></tr>'}</tbody></table></div>
 <h2>Diversity (pairwise)</h2><div class="tw"><table><thead><tr><th>A</th><th>B</th><th>TF-IDF cos</th><th>Symbol Jaccard</th><th>LLM sim</th><th>Verdict</th></tr></thead>

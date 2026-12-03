@@ -1,0 +1,122 @@
+{
+    "id": "15a6a4c2-19e3-44c5-9d44-e9506e6d9b45",
+    "task_name": "crucible/click-option-constraints-with-required-when",
+    "trial_name": "click-option-constraints-with-re__6JHpFyg",
+    "trial_uri": "file:///C:/Users/lenovo/Desktop/innodata/jobs/calibration/click-option-constraints-with-required-when/sonnet-attempt-1/click-option-constraints-with-re__6JHpFyg",
+    "task_id": {
+        "path": "C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-option-constraints-with-required-when"
+    },
+    "source": null,
+    "task_checksum": "a855c6eb6fa745f0c68e12f60b64792c84c12288f4f6c9c0ae10e0bec2cdcbf1",
+    "config": {
+        "task": {
+            "path": "C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-option-constraints-with-required-when",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "click-option-constraints-with-re__6JHpFyg",
+        "trials_dir": "C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\calibration\\click-option-constraints-with-required-when\\sonnet-attempt-1",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "crucible.harbor_agents:PatchReplayAgent",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "patch": "C:\\Users\\lenovo\\Desktop\\innodata\\validation\\agent_runs\\click-option-constraints-with-required-when\\sonnet\\attempt-1.patch"
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "58ab8085-9b53-42f1-8503-2f647fd29dce",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "crucible-patch-replay",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-03T10:01:44.867216Z",
+    "finished_at": "2026-12-03T10:02:56.366127Z",
+    "environment_setup": {
+        "started_at": "2026-12-03T10:01:45.824933Z",
+        "finished_at": "2026-12-03T10:01:58.971032Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-03T10:01:58.971032Z",
+        "finished_at": "2026-12-03T10:01:58.971032Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-03T10:01:58.972046Z",
+        "finished_at": "2026-12-03T10:02:00.425059Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-03T10:02:10.464769Z",
+        "finished_at": "2026-12-03T10:02:56.366127Z"
+    },
+    "step_results": null
+}

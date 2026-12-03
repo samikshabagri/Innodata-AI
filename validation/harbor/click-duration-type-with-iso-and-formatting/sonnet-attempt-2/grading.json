@@ -1,0 +1,17 @@
+{
+ "reward": 0.9712,
+ "fail_to_pass": {
+  "total": 104,
+  "passed": 101,
+  "failing": [
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_any_leading_minus_is_negative_error_when_not_allowed[- 1h]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_any_leading_minus_is_negative_error_when_not_allowed[--1h]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_any_leading_minus_is_negative_error_when_not_allowed[-abc]"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "passed": 2434,
+  "failing": []
+ }
+}
