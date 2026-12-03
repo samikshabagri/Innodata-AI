@@ -1,0 +1,206 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..9227f05 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -276,6 +276,9 @@ class Context:
+                   codes are used in texts that Click prints which is by
+                   default not the case.  This for instance would affect
+                   help output.
++    :param auto_envvar_file_suffix: Default ``envvar_file_suffix`` for every
++        option of this command and its subcommands. Inherited from the parent
++        context when not set.
+     :param show_default: Show the default value for commands. If this
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+@@ -360,6 +363,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        auto_envvar_file_suffix: str | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +511,13 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if auto_envvar_file_suffix is None and parent is not None:
++            auto_envvar_file_suffix = parent.auto_envvar_file_suffix
++
++        #: Default :attr:`Option.envvar_file_suffix` for options of this
++        #: context and its sub-contexts.
++        self.auto_envvar_file_suffix: str | None = auto_envvar_file_suffix or None
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -2932,8 +2943,14 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param envvar_file_suffix: If set, for every environment variable this
++        option reads, a variable with this suffix appended (for example
++        ``_FILE``) names a file to read the value from.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6
++        Added the ``envvar_file_suffix`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2979,6 +2996,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    envvar_file_suffix: str | t.Literal[False] | None
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3017,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        envvar_file_suffix: str | t.Literal[False] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3072,9 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.envvar_file_suffix = (
++            None if envvar_file_suffix == "" else envvar_file_suffix
++        )
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3439,6 +3461,15 @@ class Option(Parameter):
+                 else:
+                     extra["envvars"] = tuple(str(d) for d in envvar)
+ 
++                suffix = self._effective_file_suffix(ctx)
++
++                if suffix is not None:
++                    extra["envvars"] = tuple(
++                        name
++                        for var in extra["envvars"]
++                        for name in (var, f"{var}{suffix}")
++                    )
++
+         # Temporarily enable resilient parsing to avoid type casting
+         # failing for the default. Might be possible to extend this to
+         # help formatting in general.
+@@ -3560,8 +3591,18 @@ class Option(Parameter):
+         to build dynamiccaly the environment variable name using the
+         :python:`{ctx.auto_envvar_prefix}_{self.name.upper()}` template.
+ 
++        If :attr:`envvar_file_suffix` is set, each variable name is followed by
++        its file variant: when ``NAME`` is unset or empty but ``NAME`` +
++        suffix names a file, the file's content (minus one trailing newline)
++        is used.
++
+         :meta private:
+         """
++        suffix = self._effective_file_suffix(ctx)
++
++        if suffix is not None:
++            return self._resolve_envvar_with_files(ctx, suffix)[0]
++
+         rv = super().resolve_envvar_value(ctx)
+ 
+         if rv is not None:
+@@ -3576,6 +3617,66 @@ class Option(Parameter):
+ 
+         return None
+ 
++    def _effective_file_suffix(self, ctx: Context) -> str | None:
++        if self.envvar_file_suffix is False:
++            return None
++
++        if self.envvar_file_suffix is not None:
++            return self.envvar_file_suffix
++
++        return ctx.auto_envvar_file_suffix
++
++    def _envvar_names(self, ctx: Context) -> list[str]:
++        names: list[str] = []
++
++        if isinstance(self.envvar, str):
++            names.append(self.envvar)
++        elif self.envvar:
++            names.extend(self.envvar)
++
++        if self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name:
++            names.append(f"{ctx.auto_envvar_prefix}_{self.name.upper()}")
++
++        return names
++
++    def _resolve_envvar_with_files(
++        self, ctx: Context, suffix: str
++    ) -> tuple[str | None, bool]:
++        """Return the value and whether it was read from a file."""
++        for name in self._envvar_names(ctx):
++            rv = os.environ.get(name)
++
++            if rv:
++                return rv, False
++
++            file_var = f"{name}{suffix}"
++            path = os.environ.get(file_var)
++
++            if not path:
++                continue
++
++            try:
++                with open(path, encoding="utf-8", newline="") as f:
++                    content = f.read()
++            except OSError:
++                raise BadParameter(
++                    _(
++                        "Could not read '{path}' given by environment variable {name}."
++                    ).format(path=path, name=file_var),
++                    ctx=ctx,
++                    param=self,
++                ) from None
++
++            if content.endswith("\r\n"):
++                content = content[:-2]
++            elif content.endswith("\n"):
++                content = content[:-1]
++
++            if content:
++                return content, True
++
++        return None, False
++
+     def value_from_envvar(self, ctx: Context) -> t.Any:
+         """For :class:`Option`, this method processes the raw environment variable
+         string the same way as :func:`Parameter.value_from_envvar` does.
+@@ -3589,7 +3690,12 @@ class Option(Parameter):
+ 
+         :meta private:
+         """
+-        rv = self.resolve_envvar_value(ctx)
++        suffix = self._effective_file_suffix(ctx)
++
++        if suffix is not None:
++            rv, from_file = self._resolve_envvar_with_files(ctx, suffix)
++        else:
++            rv, from_file = self.resolve_envvar_value(ctx), False
+ 
+         # Absent environment variable or an empty string is interpreted as unset.
+         if rv is None:
+@@ -3616,7 +3722,11 @@ class Option(Parameter):
+         # Split the envvar value if it is allowed to be repeated.
+         value_depth = (self.nargs != 1) + bool(self.multiple)
+         if value_depth > 0:
+-            multi_rv = self.type.split_envvar_value(rv)
++            if from_file:
++                # A file holds one value per line; blank lines are ignored.
++                multi_rv = [line for line in rv.splitlines() if line.strip()]
++            else:
++                multi_rv = self.type.split_envvar_value(rv)
+             if self.multiple and self.nargs != 1:
+                 multi_rv = batch(multi_rv, self.nargs)  # type: ignore[assignment]
+ 

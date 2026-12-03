@@ -43,6 +43,16 @@ def cmd_generate(cfg, llm, force: bool) -> None:
     t0 = time.time()
     sel = pipeline.select(cfg, llm, ideas, base)
     t["select"] = round(time.time() - t0, 1)
+    t0 = time.time()
+    from .stages import diversity, harden
+
+    hardening = harden.main(cfg, llm, ideas, sel, base)
+    if hardening["tasks"]:
+        sel["diversity"] = diversity.check(llm, list(sel["chosen"].values()))
+        if not sel["diversity"]["passed"]:
+            raise StageError("harden", "hardened task set failed the diversity check; see validation/diversity.json")
+    t["harden"] = round(time.time() - t0, 1)
+    pipeline.save(cfg, "hardening.json", hardening)
     ids = pipeline.emit_tasks(cfg, sel["chosen"])
     pipeline.save(cfg, "diversity.json", sel["diversity"])
     pipeline.save(cfg, "funnel.json", pipeline.funnel(cfg, ideas, sel))

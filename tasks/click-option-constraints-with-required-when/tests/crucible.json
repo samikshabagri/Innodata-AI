@@ -1,0 +1,11 @@
+{
+ "feature_test_file": "test_feature_option_constraints_with_required_when.py",
+ "feature_test_dest": "tests/test_feature_option_constraints_with_required_when.py",
+ "pytest_args": [
+  "-p",
+  "no:cacheprovider",
+  "-q",
+  "tests"
+ ],
+ "timeout_sec": 900
+}

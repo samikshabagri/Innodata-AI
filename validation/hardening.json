@@ -1,0 +1,65 @@
+{
+ "rounds": 1,
+ "tasks": {
+  "param_type": {
+   "original": "click-duration-param-type",
+   "original_calibration": "haiku: 3 attempts, rewards [1.0, 1.0, 1.0]; sonnet: 3 attempts, rewards [1.0, 1.0, 1.0]; overall solve rate 1.0",
+   "variant": {
+    "id": "param_type-hard",
+    "slug": "duration-type-with-iso-and-formatting",
+    "title": "Duration parameter type with ISO 8601 input, negative values and canonical formatting",
+    "est_lines": 190,
+    "hardening_rationale": "Two grammars with different rules, sign handling that must apply to both, an exact canonical formatter with unit carrying and sub-millisecond rendering, and integration with Option.get_help_extra's show_default path."
+   },
+   "result": "replaced by click-duration-type-with-iso-and-formatting"
+  },
+  "help_formatting": {
+   "original": "click-option-help-groups",
+   "original_calibration": "haiku: 3 attempts, rewards [1.0, 1.0, 1.0]; sonnet: 3 attempts, rewards [1.0, 1.0, 1.0]; overall solve rate 1.0",
+   "variant": {
+    "id": "help_formatting-hard",
+    "slug": "help-sections-for-options-and-commands",
+    "title": "Custom help sections for options and subcommands with explicit section order",
+    "est_lines": 80,
+    "hardening_rationale": "Two independent kinds of sections (options vs commands) share one ordering rule, Group.format_commands must be restructured including per-section short-help truncation, and hidden commands and same-named option/command sections are easy to get wrong."
+   },
+   "result": "replaced by click-help-sections-for-options-and-commands"
+  },
+  "option_interactions": {
+   "original": "click-option-conflicts-and-dependencies",
+   "original_calibration": "haiku: 3 attempts, rewards [1.0, 1.0, 1.0]; sonnet: 3 attempts, rewards [1.0, 1.0, 1.0]; overall solve rate 1.0",
+   "variant": {
+    "id": "option_interactions-hard",
+    "slug": "option-constraints-with-required-when",
+    "title": "Option constraints: conflicts, dependencies and value-conditional requirements",
+    "est_lines": 90,
+    "hardening_rationale": "Two different notions of 'present' (provided-ness for conflicts/dependencies vs final value for required_when), comparison after type conversion, and a precise check order across options."
+   },
+   "result": "replaced by click-option-constraints-with-required-when"
+  },
+  "env_defaults": {
+   "original": "click-envvar-file-indirection",
+   "original_calibration": "haiku: 3 attempts, rewards [1.0, 1.0, 1.0]; sonnet: 3 attempts, rewards [1.0, 1.0, 1.0]; overall solve rate 1.0",
+   "variant": {
+    "id": "env_defaults-hard",
+    "slug": "envvar-files-with-context-default",
+    "title": "*_FILE environment variables with a context-wide default, line-based multi-values and help listing",
+    "est_lines": 90,
+    "hardening_rationale": "Inheritance through parent contexts, a three-state option setting that overrides the context, different splitting rules depending on where a value came from, and changes to help extras without touching error hints."
+   },
+   "result": "replaced by click-envvar-files-with-context-default"
+  },
+  "completion_testing": {
+   "original": "click-completion-skip-deprecated",
+   "original_calibration": "haiku: 3 attempts, rewards [1.0, 1.0, 1.0]; sonnet: 3 attempts, rewards [1.0, 1.0, 1.0]; overall solve rate 1.0",
+   "variant": {
+    "id": "completion_testing-hard",
+    "slug": "deprecated-choices-and-completion",
+    "title": "Deprecated Choice values and deprecated items as a completion fallback",
+    "est_lines": 120,
+    "hardening_rationale": "The same fallback rule must be applied in four places across two modules, warnings depend on the parameter source, multiple/nargs values must be flattened and de-duplicated, and every user-facing listing of choices must change consistently."
+   },
+   "result": "replaced by click-deprecated-choices-and-completion"
+  }
+ }
+}

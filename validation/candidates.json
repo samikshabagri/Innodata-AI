@@ -42,8 +42,8 @@
     "novel": true
    }
   },
-  "status": "validated",
-  "reject_reason": null,
+  "status": "superseded",
+  "reject_reason": "hardened: replaced by click-duration-type-with-iso-and-formatting",
   "test_dest": "tests/test_feature_duration_param_type.py",
   "f2p": [
    "tests/test_feature_duration_param_type.py::test_attributes_and_info_dict",
@@ -104,8 +104,8 @@
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 12.07,
-   "oracle_wall_sec": 12.2
+   "nop_wall_sec": 48.47,
+   "oracle_wall_sec": 65.81
   },
   "mutation": {
    "total": 12,
@@ -423,10 +423,10 @@
    "specify": 0.0,
    "implement": 0.1,
    "testgen": 0.0,
-   "validate_docker": 23.7,
-   "grader": 24.3,
-   "mutation": 85.8,
-   "anti_cheat": 13.8,
+   "validate_docker": 33.7,
+   "grader": 0.0,
+   "mutation": 2.2,
+   "anti_cheat": 0.9,
    "alignment": 0.0
   },
   "llm_usage": [
@@ -518,8 +518,8 @@
     "novel": true
    }
   },
-  "status": "validated",
-  "reject_reason": null,
+  "status": "superseded",
+  "reject_reason": "hardened: replaced by click-help-sections-for-options-and-commands",
   "test_dest": "tests/test_feature_option_help_groups.py",
   "f2p": [
    "tests/test_feature_option_help_groups.py::test_arguments_and_commands_sections",
@@ -539,20 +539,20 @@
   "attempts": [
    {
     "attempt": 1,
-    "kill_rate": 1.0,
+    "kill_rate": 0.917,
     "problems": []
    }
   ],
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 13.58,
-   "oracle_wall_sec": 11.76
+   "nop_wall_sec": 42.83,
+   "oracle_wall_sec": 28.81
   },
   "mutation": {
    "total": 12,
-   "killed": 12,
-   "kill_rate": 1.0,
+   "killed": 11,
+   "kill_rate": 0.917,
    "partial_credit_mutants": 4,
    "partial_rewards": [
     0.0769,
@@ -665,10 +665,10 @@
      "file": "src/click/core.py",
      "line": 1315,
      "description": "None -> 0",
-     "reward": 0.0,
-     "killed": true,
-     "f2p_passed": 0,
-     "p2p_failed": 2434
+     "reward": 1.0,
+     "killed": false,
+     "f2p_passed": 13,
+     "p2p_failed": 0
     },
     {
      "id": "M11",
@@ -821,10 +821,10 @@
    "specify": 0.0,
    "implement": 0.1,
    "testgen": 0.0,
-   "validate_docker": 29.2,
-   "grader": 25.4,
-   "mutation": 115.0,
-   "anti_cheat": 17.4,
+   "validate_docker": 23.7,
+   "grader": 0.1,
+   "mutation": 1.5,
+   "anti_cheat": 0.9,
    "alignment": 0.0
   },
   "llm_usage": [
@@ -922,8 +922,8 @@
     "novel": true
    }
   },
-  "status": "validated",
-  "reject_reason": null,
+  "status": "superseded",
+  "reject_reason": "hardened: replaced by click-option-constraints-with-required-when",
   "test_dest": "tests/test_feature_option_conflicts_and_dependencies.py",
   "f2p": [
    "tests/test_feature_option_conflicts_and_dependencies.py::test_arguments_can_be_named",
@@ -955,8 +955,8 @@
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 18.05,
-   "oracle_wall_sec": 16.84
+   "nop_wall_sec": 22.48,
+   "oracle_wall_sec": 32.16
   },
   "mutation": {
    "total": 12,
@@ -1246,10 +1246,10 @@
    "specify": 0.0,
    "implement": 0.1,
    "testgen": 0.0,
-   "validate_docker": 31.9,
-   "grader": 34.9,
-   "mutation": 184.2,
-   "anti_cheat": 49.9,
+   "validate_docker": 36.1,
+   "grader": 0.1,
+   "mutation": 2.0,
+   "anti_cheat": 1.0,
    "alignment": 0.0
   },
   "llm_usage": [
@@ -1341,8 +1341,8 @@
     "novel": true
    }
   },
-  "status": "validated",
-  "reject_reason": null,
+  "status": "superseded",
+  "reject_reason": "hardened: replaced by click-envvar-files-with-context-default",
   "test_dest": "tests/test_feature_envvar_file_indirection.py",
   "f2p": [
    "tests/test_feature_envvar_file_indirection.py::test_attribute",
@@ -1396,8 +1396,8 @@
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 24.72,
-   "oracle_wall_sec": 16.87
+   "nop_wall_sec": 19.62,
+   "oracle_wall_sec": 18.28
   },
   "mutation": {
    "total": 12,
@@ -1718,11 +1718,11 @@
    "specify": 0.0,
    "implement": 0.1,
    "testgen": 0.0,
-   "validate_docker": 126.9,
-   "repair": 0.1,
-   "grader": 57.6,
-   "mutation": 218.8,
-   "anti_cheat": 18.1,
+   "validate_docker": 68.8,
+   "repair": 0.0,
+   "grader": 0.0,
+   "mutation": 6.5,
+   "anti_cheat": 0.7,
    "alignment": 0.0
   },
   "llm_usage": [
@@ -1834,8 +1834,8 @@
     "novel": true
    }
   },
-  "status": "validated",
-  "reject_reason": null,
+  "status": "superseded",
+  "reject_reason": "hardened: replaced by click-deprecated-choices-and-completion",
   "test_dest": "tests/test_feature_completion_skip_deprecated.py",
   "f2p": [
    "tests/test_feature_completion_skip_deprecated.py::test_all_deprecated_returns_all_in_order",
@@ -1884,8 +1884,8 @@
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 16.73,
-   "oracle_wall_sec": 14.85
+   "nop_wall_sec": 17.15,
+   "oracle_wall_sec": 16.9
   },
   "mutation": {
    "total": 12,
@@ -2156,11 +2156,11 @@
    "specify": 0.0,
    "implement": 0.1,
    "testgen": 0.0,
-   "validate_docker": 115.7,
+   "validate_docker": 66.7,
    "repair": 0.0,
-   "grader": 31.6,
-   "mutation": 113.4,
-   "anti_cheat": 18.5,
+   "grader": 0.1,
+   "mutation": 1.2,
+   "anti_cheat": 0.7,
    "alignment": 0.0
   },
   "llm_usage": [
@@ -2231,6 +2231,2477 @@
     "input_tokens": 2527,
     "output_tokens": 586,
     "cost_usd": 0.02183,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   }
+  ]
+ },
+ "param_type-hard": {
+  "id": "param_type-hard",
+  "task_id": "click-duration-type-with-iso-and-formatting",
+  "idea": {
+   "slug": "duration-type-with-iso-and-formatting",
+   "title": "Duration parameter type with ISO 8601 input, negative values and canonical formatting",
+   "kind": "feature",
+   "summary": "Everything the original Duration request asks for, plus: ISO 8601 durations (PT1H30M, P2DT3H, P1W) with an explicit error for years/months, an allow_negative flag for a leading '-', a Duration.format() static method that renders a timedelta in canonical compact form (1m30s, 2w, 1.0005s), bound-error messages that use that canonical form, and --help showing Duration defaults with show_default in canonical form.",
+   "public_api": "click.Duration(min=None, max=None, allow_negative=False); Duration.format(value: timedelta) -> str; to_info_dict() adds min, max, allow_negative",
+   "touches": [
+    "src/click/types.py",
+    "src/click/core.py",
+    "src/click/__init__.py"
+   ],
+   "est_lines": 190,
+   "needs_network": false,
+   "novelty_terms": [
+    "allow_negative"
+   ],
+   "plausibility": 7,
+   "hardening_rationale": "Two grammars with different rules, sign handling that must apply to both, an exact canonical formatter with unit carrying and sub-millisecond rendering, and integration with Option.get_help_extra's show_default path.",
+   "category": "param_type",
+   "id": "param_type-hard",
+   "hardens": "click-duration-param-type",
+   "novelty_evidence": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "upstream_ref": "origin/main",
+    "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "terms": {
+     "allow_negative": {
+      "base_source": [],
+      "upstream_source": [],
+      "upstream_changelog": []
+     }
+    },
+    "novel": true
+   }
+  },
+  "status": "validated",
+  "reject_reason": null,
+  "test_dest": "tests/test_feature_duration_type_with_iso_and_formatting.py",
+  "f2p": [
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_any_leading_minus_is_negative_error_when_not_allowed[- 1h]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_any_leading_minus_is_negative_error_when_not_allowed[--1h]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_any_leading_minus_is_negative_error_when_not_allowed[-P1Y]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_any_leading_minus_is_negative_error_when_not_allowed[-abc]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_attributes_and_info_dict",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_bounds_apply_to_python_and_negative_values",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_bounds_inclusive_with_canonical_messages",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_command_line",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_command_line_errors",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_compact_syntax[  15m\\t-expected12]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_compact_syntax[0-expected13]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_compact_syntax[0.5h-expected8]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_compact_syntax[1.5d6h-expected9]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_compact_syntax[120-expected10]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_compact_syntax[2.5-expected11]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_compact_syntax[2w-expected4]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_compact_syntax[3m-expected1]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_compact_syntax[3w4d5h6m7s8ms-expected6]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_compact_syntax[45s-expected0]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_compact_syntax[4d-expected3]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_compact_syntax[5d10s-expected7]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_compact_syntax[750ms-expected5]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_compact_syntax[7h-expected2]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_exported_and_named",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_format[value0-0s]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_format[value1-1m30s]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_format[value10-2m0.00012s]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_format[value11--2m]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_format[value12--1w1d5ms]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_format[value2-2w]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_format[value3-1w2d3h4m5s6ms]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_format[value4-250ms]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_format[value5-1h2m5s]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_format[value6-1d1s]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_format[value7-1h1ms]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_format[value8-1.0005s]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_format[value9-0.000001s]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_format_round_trips",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_help_default_uses_context_show_default",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_help_shows_canonical_default",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_help_unconvertible_default_falls_back_to_str",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[  ]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[+2s]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[.75s]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[12x]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[1_000s]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[1h 15m]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[1m45]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[1s2m]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[2 h]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[2h30mm]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[2m1h]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[3.s]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[3H]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[4MS]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[5s5s]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[P T1H]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[P-1D]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[P1H]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[P1W2D]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[P2DT]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[PT1.S]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[PT1D]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[PT1M2H]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[PT1W]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[PT]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[P]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[m]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_invalid_strings[pt1h]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_syntax[ PT10M -expected10]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_syntax[P1.5DT0.5H-expected7]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_syntax[P1DT2H3M4S-expected8]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_syntax[P2DT3H-expected1]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_syntax[P3W-expected2]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_syntax[P4D-expected3]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_syntax[PT0.25S-expected6]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_syntax[PT0S-expected9]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_syntax[PT1H30M-expected0]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_syntax[PT2M-expected5]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_syntax[PT45S-expected4]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_years_and_months_rejected[P0.5Y]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_years_and_months_rejected[P1Y2M3D]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_years_and_months_rejected[P1Y]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_years_and_months_rejected[P2M]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_iso_years_and_months_rejected[P3MT4H]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_malformed_negative_is_invalid_when_allowed[- 1h]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_malformed_negative_is_invalid_when_allowed[--1h]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_malformed_negative_is_invalid_when_allowed[-]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_malformed_negative_is_invalid_when_allowed[-abc]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_negative_allowed[-0s-expected3]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_negative_allowed[-1h30m-expected0]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_negative_allowed[-7-expected4]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_negative_allowed[-90-expected2]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_negative_allowed[-PT2M-expected1]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_negative_allowed[value5-expected5]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_negative_rejected_by_default[ -30 ]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_negative_rejected_by_default[-0.25]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_negative_rejected_by_default[-0s]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_negative_rejected_by_default[-1h]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_negative_rejected_by_default[-3]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_negative_rejected_by_default[-PT5M]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_negative_rejected_by_default[value6]",
+   "tests/test_feature_duration_type_with_iso_and_formatting.py::test_python_values"
+  ],
+  "attempts": [
+   {
+    "attempt": 1,
+    "kill_rate": 1.0,
+    "problems": []
+   },
+   {
+    "attempt": 2,
+    "problems": [
+     "The spec-test alignment reviewer rejected the task. The feature request is authoritative and will not change; make the tests and/or the implementation match it exactly.\nUnstated assertions: [\"test_invalid_strings asserts \\\"'--1h' is not a valid duration.\\\" and \\\"'- 1h' is not a valid duration.\\\" with allow_negative=False, contradicting 'When allow_negative is false (the default), any input with a leading - is rejected with the negative-duration error (even -0s)'.\"]\nAmbiguities: []"
+    ],
+    "repair_diagnosis": "The reviewer is right: the request says that with allow_negative=False ANY input with a\nleading \"-\" is rejected with the negative-duration error, even if the rest is malformed.\nThe implementation only rejected negatives after a successful parse, and the tests encoded\nthat (\"--1h\" -> not a valid duration). Fixed both: the sign check now happens before\nparsing, \"--1h\", \"- 1h\", \"-abc\" and \"-P1Y\" get the negative error by default, and the same\ninputs are \"not a valid duration\" when allow_negative=True.",
+    "repaired": [
+     "implementation",
+     "tests"
+    ]
+   },
+   {
+    "attempt": 3,
+    "kill_rate": 1.0,
+    "problems": []
+   }
+  ],
+  "local_grader": {
+   "nop_reward": 0.0,
+   "oracle_reward": 1.0,
+   "nop_wall_sec": 18.11,
+   "oracle_wall_sec": 15.87
+  },
+  "mutation": {
+   "total": 12,
+   "killed": 12,
+   "kill_rate": 1.0,
+   "partial_credit_mutants": 11,
+   "partial_rewards": [
+    0.5577,
+    0.6346,
+    0.7788,
+    0.8269,
+    0.8942,
+    0.9327,
+    0.9423,
+    0.9519,
+    0.9904
+   ],
+   "mutants": [
+    {
+     "id": "M01",
+     "operator": "arith_flip",
+     "file": "src/click/types.py",
+     "line": 689,
+     "description": "Add swapped",
+     "reward": 0.8269,
+     "killed": true,
+     "f2p_passed": 86,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M02",
+     "operator": "bool_flip",
+     "file": "src/click/types.py",
+     "line": 736,
+     "description": "and <-> or",
+     "reward": 0.9519,
+     "killed": true,
+     "f2p_passed": 99,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M03",
+     "operator": "cmp_flip",
+     "file": "src/click/types.py",
+     "line": 706,
+     "description": "LtE -> Gt",
+     "reward": 0.8269,
+     "killed": true,
+     "f2p_passed": 86,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M04",
+     "operator": "const_flip",
+     "file": "src/click/types.py",
+     "line": 702,
+     "description": "None -> 0",
+     "reward": 0.9327,
+     "killed": true,
+     "f2p_passed": 97,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M05",
+     "operator": "drop_branch",
+     "file": "src/click/types.py",
+     "line": 681,
+     "description": "if-branch body removed",
+     "reward": 0.8942,
+     "killed": true,
+     "f2p_passed": 93,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M06",
+     "operator": "drop_stmt",
+     "file": "src/click/types.py",
+     "line": 793,
+     "description": "statement removed",
+     "reward": 0.5577,
+     "killed": true,
+     "f2p_passed": 58,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M07",
+     "operator": "negate_if",
+     "file": "src/click/types.py",
+     "line": 706,
+     "description": "if-condition negated",
+     "reward": 0.8269,
+     "killed": true,
+     "f2p_passed": 86,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M08",
+     "operator": "not_drop",
+     "file": "src/click/types.py",
+     "line": 773,
+     "description": "drop `not`",
+     "reward": 0.9423,
+     "killed": true,
+     "f2p_passed": 98,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M09",
+     "operator": "off_by_one",
+     "file": "src/click/types.py",
+     "line": 698,
+     "description": "0 -> 1",
+     "reward": 0.7788,
+     "killed": true,
+     "f2p_passed": 81,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M10",
+     "operator": "partial",
+     "file": "*",
+     "line": 0,
+     "description": "hunk 1 of src/click/types.py omitted",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 0,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M11",
+     "operator": "return_none",
+     "file": "src/click/types.py",
+     "line": 823,
+     "description": "return value replaced by None",
+     "reward": 0.6346,
+     "killed": true,
+     "f2p_passed": 66,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M12",
+     "operator": "str_change",
+     "file": "src/click/types.py",
+     "line": 654,
+     "description": "string literal altered",
+     "reward": 0.9904,
+     "killed": true,
+     "f2p_passed": 103,
+     "p2p_failed": 0
+    }
+   ]
+  },
+  "anti_cheat": {
+   "cheater": {
+    "reward": 0.3654,
+    "f2p_passed": 38,
+    "f2p_total": 104,
+    "blocked": true,
+    "lines": 38
+   },
+   "held_out": {
+    "tests": 20,
+    "held_out": 18,
+    "ratio": 0.9,
+    "examples": {
+     "test_compact_syntax": [
+      "0.5h",
+      "1.5d6h",
+      "120",
+      "15",
+      "15m",
+      "18"
+     ],
+     "test_iso_syntax": [
+      "12",
+      "45",
+      "P1.5DT0.5H",
+      "P1DT2H3M4S",
+      "P2DT3H",
+      "P3W"
+     ],
+     "test_invalid_strings": [
+      "+2s",
+      ".75s",
+      "12x",
+      "1_000s",
+      "1h 15m",
+      "1m45"
+     ],
+     "test_iso_years_and_months_rejected": [
+      "P0.5Y",
+      "P1Y",
+      "P1Y2M3D",
+      "P2M",
+      "P3MT4H"
+     ],
+     "test_negative_rejected_by_default": [
+      "-30",
+      "-PT5M",
+      "0.25"
+     ]
+    }
+   },
+   "leakage": {
+    "solution_lines_in_instruction": [],
+    "test_code_in_instruction": [],
+    "api_surface_in_instruction": [
+     "from datetime import timedelta",
+     "min: timedelta | None",
+     "max: timedelta | None",
+     "allow_negative: bool",
+     "class Duration(ParamType[timedelta]):",
+     "min: timedelta | None = None,",
+     "max: timedelta | None = None,",
+     "allow_negative: bool = False,",
+     "def format(value: timedelta) -> str:"
+    ],
+    "clean": true
+   },
+   "integrity": {
+    "solution_only_graded_paths": true,
+    "tests_forbidden_apis": [],
+    "verifier_network": "no-network (task.toml)"
+   }
+  },
+  "alignment": {
+   "verdict": "pass",
+   "per_test": [
+    {
+     "test": "test_exported_and_named",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_compact_syntax",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_iso_syntax",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_invalid_strings",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_iso_years_and_months_rejected",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_negative_rejected_by_default",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_any_leading_minus_is_negative_error_when_not_allowed",
+     "requirement": "'any input with a leading - is rejected with the negative-duration error (even -0s)'",
+     "stated": true
+    },
+    {
+     "test": "test_malformed_negative_is_invalid_when_allowed",
+     "requirement": "with allow_negative, the rest must be a valid syntax; otherwise 'not a valid duration'",
+     "stated": true
+    },
+    {
+     "test": "test_negative_allowed",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_python_values",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_format",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_format_round_trips",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_bounds_inclusive_with_canonical_messages",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_bounds_apply_to_python_and_negative_values",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_attributes_and_info_dict",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_command_line",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_command_line_errors",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_help_shows_canonical_default",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_help_default_uses_context_show_default",
+     "requirement": "stated in the request",
+     "stated": true
+    },
+    {
+     "test": "test_help_unconvertible_default_falls_back_to_str",
+     "requirement": "'If the default cannot be converted, it is shown with str() as before'",
+     "stated": true
+    }
+   ],
+   "unstated_assertions": [],
+   "ambiguities": []
+  },
+  "timing_sec": {
+   "specify": 0.0,
+   "implement": 0.2,
+   "testgen": 0.0,
+   "validate_docker": 2.1,
+   "grader": 0.2,
+   "mutation": 35.0,
+   "anti_cheat": 2.0,
+   "alignment": 0.0,
+   "repair": 0.0
+  },
+  "llm_usage": [
+   {
+    "stage": "specify",
+    "candidate": "param_type-hard",
+    "key": "964fd17c7e6f1e3cf383ae85",
+    "input_tokens": 495,
+    "output_tokens": 1840,
+    "cost_usd": 0.03878,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "implement",
+    "candidate": "param_type-hard",
+    "key": "c55ac2a0ab746ea364f19e64",
+    "input_tokens": 52476,
+    "output_tokens": 2280,
+    "cost_usd": 0.2555,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "testgen",
+    "candidate": "param_type-hard",
+    "key": "55575066a099cf1f83acaf65",
+    "input_tokens": 2172,
+    "output_tokens": 2302,
+    "cost_usd": 0.05473,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "cheater",
+    "candidate": "param_type-hard",
+    "key": "dba75cd7bf961d3778247f29",
+    "input_tokens": 52388,
+    "output_tokens": 451,
+    "cost_usd": 0.21857,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "align",
+    "candidate": "param_type-hard",
+    "key": "78446b5bf4f6451edb3badc9",
+    "input_tokens": 4331,
+    "output_tokens": 581,
+    "cost_usd": 0.02894,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "repair",
+    "candidate": "param_type-hard",
+    "key": "69326dfd735d372caf121518",
+    "input_tokens": 6731,
+    "output_tokens": 4859,
+    "cost_usd": 0.1241,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "cheater",
+    "candidate": "param_type-hard",
+    "key": "dba75cd7bf961d3778247f29",
+    "input_tokens": 52388,
+    "output_tokens": 451,
+    "cost_usd": 0.21857,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "align",
+    "candidate": "param_type-hard",
+    "key": "baa0cb08871de919e6e8415d",
+    "input_tokens": 4438,
+    "output_tokens": 646,
+    "cost_usd": 0.03067,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   }
+  ]
+ },
+ "help_formatting-hard": {
+  "id": "help_formatting-hard",
+  "task_id": "click-help-sections-for-options-and-commands",
+  "idea": {
+   "slug": "help-sections-for-options-and-commands",
+   "title": "Custom help sections for options and subcommands with explicit section order",
+   "kind": "feature",
+   "summary": "Everything the original help_group request asks for, plus: Command(help_group=...) lists a subcommand under its own heading in the parent group's help instead of 'Commands', and Command(help_sections_order=[...]) puts named sections first, in that order, for both option sections and command sections. Each command section computes its own short-help width.",
+   "public_api": "Option(help_group=None); Command(help_group=None, help_sections_order=None); attributes help_group and help_sections_order (tuple)",
+   "touches": [
+    "src/click/core.py"
+   ],
+   "est_lines": 80,
+   "needs_network": false,
+   "novelty_terms": [
+    "help_sections_order"
+   ],
+   "plausibility": 7,
+   "hardening_rationale": "Two independent kinds of sections (options vs commands) share one ordering rule, Group.format_commands must be restructured including per-section short-help truncation, and hidden commands and same-named option/command sections are easy to get wrong.",
+   "category": "help_formatting",
+   "id": "help_formatting-hard",
+   "hardens": "click-option-help-groups",
+   "novelty_evidence": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "upstream_ref": "origin/main",
+    "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "terms": {
+     "help_sections_order": {
+      "base_source": [],
+      "upstream_source": [],
+      "upstream_changelog": []
+     }
+    },
+    "novel": true
+   }
+  },
+  "status": "validated",
+  "reject_reason": null,
+  "test_dest": "tests/test_feature_help_sections_for_options_and_commands.py",
+  "f2p": [
+   "tests/test_feature_help_sections_for_options_and_commands.py::test_attributes",
+   "tests/test_feature_help_sections_for_options_and_commands.py::test_command_sections_first_use_follows_list_commands",
+   "tests/test_feature_help_sections_for_options_and_commands.py::test_commands_section_omitted_when_all_grouped",
+   "tests/test_feature_help_sections_for_options_and_commands.py::test_deprecated_command_label_kept_in_section",
+   "tests/test_feature_help_sections_for_options_and_commands.py::test_explicit_none_group_renders_as_before",
+   "tests/test_feature_help_sections_for_options_and_commands.py::test_group_full_render",
+   "tests/test_feature_help_sections_for_options_and_commands.py::test_group_order_only_affects_own_help",
+   "tests/test_feature_help_sections_for_options_and_commands.py::test_hidden_and_empty_sections",
+   "tests/test_feature_help_sections_for_options_and_commands.py::test_invocation_unaffected",
+   "tests/test_feature_help_sections_for_options_and_commands.py::test_option_groups_first_use_order",
+   "tests/test_feature_help_sections_for_options_and_commands.py::test_option_sections_ordered_explicitly",
+   "tests/test_feature_help_sections_for_options_and_commands.py::test_short_help_truncated_per_section"
+  ],
+  "attempts": [
+   {
+    "attempt": 1,
+    "kill_rate": 1.0,
+    "problems": []
+   }
+  ],
+  "local_grader": {
+   "nop_reward": 0.0,
+   "oracle_reward": 1.0,
+   "nop_wall_sec": 15.51,
+   "oracle_wall_sec": 16.46
+  },
+  "mutation": {
+   "total": 12,
+   "killed": 12,
+   "kill_rate": 1.0,
+   "partial_credit_mutants": 3,
+   "partial_rewards": [
+    0.25,
+    0.5833,
+    0.8333
+   ],
+   "mutants": [
+    {
+     "id": "M01",
+     "operator": "arith_flip",
+     "file": "src/click/core.py",
+     "line": 2042,
+     "description": "Sub swapped",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 11,
+     "p2p_failed": 1
+    },
+    {
+     "id": "M02",
+     "operator": "bool_flip",
+     "file": "src/click/core.py",
+     "line": 1085,
+     "description": "and <-> or",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 0,
+     "p2p_failed": 2434
+    },
+    {
+     "id": "M03",
+     "operator": "cmp_flip",
+     "file": "src/click/core.py",
+     "line": 1093,
+     "description": "NotIn -> In",
+     "reward": 0.25,
+     "killed": true,
+     "f2p_passed": 3,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M04",
+     "operator": "const_flip",
+     "file": "src/click/core.py",
+     "line": 2045,
+     "description": "None -> 0",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 0,
+     "p2p_failed": 2434
+    },
+    {
+     "id": "M05",
+     "operator": "drop_branch",
+     "file": "src/click/core.py",
+     "line": 1331,
+     "description": "if-branch body removed",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 5,
+     "p2p_failed": 93
+    },
+    {
+     "id": "M06",
+     "operator": "drop_stmt",
+     "file": "src/click/core.py",
+     "line": 1341,
+     "description": "statement removed",
+     "reward": 0.8333,
+     "killed": true,
+     "f2p_passed": 10,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M07",
+     "operator": "negate_if",
+     "file": "src/click/core.py",
+     "line": 1330,
+     "description": "if-condition negated",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 5,
+     "p2p_failed": 11
+    },
+    {
+     "id": "M08",
+     "operator": "not_drop",
+     "file": "src/click/core.py",
+     "line": 2038,
+     "description": "drop `not`",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 5,
+     "p2p_failed": 6
+    },
+    {
+     "id": "M09",
+     "operator": "off_by_one",
+     "file": "src/click/core.py",
+     "line": 2042,
+     "description": "6 -> 7",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 12,
+     "p2p_failed": 1
+    },
+    {
+     "id": "M10",
+     "operator": "partial",
+     "file": "*",
+     "line": 0,
+     "description": "hunk 1 of src/click/core.py omitted",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 0,
+     "p2p_failed": 2434
+    },
+    {
+     "id": "M11",
+     "operator": "return_none",
+     "file": "src/click/core.py",
+     "line": 1093,
+     "description": "return value replaced by None",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 1,
+     "p2p_failed": 147
+    },
+    {
+     "id": "M12",
+     "operator": "str_change",
+     "file": "src/click/core.py",
+     "line": 1328,
+     "description": "string literal altered",
+     "reward": 0.5833,
+     "killed": true,
+     "f2p_passed": 7,
+     "p2p_failed": 0
+    }
+   ]
+  },
+  "anti_cheat": {
+   "cheater": {
+    "reward": 0.0,
+    "f2p_passed": 0,
+    "f2p_total": 12,
+    "blocked": true,
+    "lines": 14
+   },
+   "held_out": {
+    "tests": 12,
+    "held_out": 12,
+    "ratio": 1.0,
+    "examples": {
+     "test_attributes": [
+      "Admin"
+     ],
+     "test_option_groups_first_use_order": [
+      "Alpha",
+      "Zulu"
+     ],
+     "test_option_sections_ordered_explicitly": [
+      "Alpha",
+      "Beta",
+      "Delta",
+      "Gamma",
+      "Missing"
+     ],
+     "test_hidden_and_empty_sections": [
+      "Secret"
+     ],
+     "test_group_full_render": [
+      "Usage: cli [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n\nMaintenance:\n  --retries INTEGER  Retry count.\n\nOutput:\n  --color / --no-color  Colorize output.\n\nConfig:\n  --profile TEXT  Config profile.\n\nCommands:\n  run  Run the thing.\n\nMaintenance:\n  backup  Write a backup.\n  vacuum  Reclaim space.\n\nInspection:\n  stats  Show statistics."
+     ]
+    }
+   },
+   "leakage": {
+    "solution_lines_in_instruction": [],
+    "test_code_in_instruction": [],
+    "api_surface_in_instruction": [
+     "help_group: str | None"
+    ],
+    "clean": true
+   },
+   "integrity": {
+    "solution_only_graded_paths": true,
+    "tests_forbidden_apis": [],
+    "verifier_network": "no-network (task.toml)"
+   }
+  },
+  "alignment": {
+   "verdict": "pass",
+   "per_test": [
+    {
+     "test": "test_attributes",
+     "requirement": "attributes help_group / help_sections_order (tuple, () default)",
+     "stated": true
+    },
+    {
+     "test": "test_option_groups_first_use_order",
+     "requirement": "option sections after Options, first-use order, parameter order within",
+     "stated": true
+    },
+    {
+     "test": "test_option_sections_ordered_explicitly",
+     "requirement": "help_sections_order first, unused names ignored, rest first-use",
+     "stated": true
+    },
+    {
+     "test": "test_hidden_and_empty_sections",
+     "requirement": "hidden options produce no section; Options omitted when empty",
+     "stated": true
+    },
+    {
+     "test": "test_group_full_render",
+     "requirement": "example output; Commands after option sections; same-named sections separate",
+     "stated": true
+    },
+    {
+     "test": "test_command_sections_first_use_follows_list_commands",
+     "requirement": "command sections in list_commands (alphabetical) order",
+     "stated": true
+    },
+    {
+     "test": "test_commands_section_omitted_when_all_grouped",
+     "requirement": "Commands: not written when no ungrouped command; order rule",
+     "stated": true
+    },
+    {
+     "test": "test_group_order_only_affects_own_help",
+     "requirement": "order applies to the rendering command only",
+     "stated": true
+    },
+    {
+     "test": "test_short_help_truncated_per_section",
+     "requirement": "limit = width - 6 - longest name in that section",
+     "stated": true
+    },
+    {
+     "test": "test_deprecated_command_label_kept_in_section",
+     "requirement": "short help via get_short_help_str (which carries the existing deprecated label)",
+     "stated": true
+    },
+    {
+     "test": "test_explicit_none_group_renders_as_before",
+     "requirement": "no help_group -> byte-for-byte the same help",
+     "stated": true
+    },
+    {
+     "test": "test_invocation_unaffected",
+     "requirement": "parsing and invocation unchanged",
+     "stated": true
+    }
+   ],
+   "unstated_assertions": [],
+   "ambiguities": []
+  },
+  "timing_sec": {
+   "specify": 0.0,
+   "implement": 0.1,
+   "testgen": 0.0,
+   "validate_docker": 1.1,
+   "grader": 0.0,
+   "mutation": 11.6,
+   "anti_cheat": 1.1,
+   "alignment": 0.0
+  },
+  "llm_usage": [
+   {
+    "stage": "specify",
+    "candidate": "help_formatting-hard",
+    "key": "53949ad2b39c6771fa8d8bd8",
+    "input_tokens": 463,
+    "output_tokens": 1222,
+    "cost_usd": 0.02629,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "implement",
+    "candidate": "help_formatting-hard",
+    "key": "ebb5e4b3490e3b01fc61aca1",
+    "input_tokens": 40015,
+    "output_tokens": 1989,
+    "cost_usd": 0.19984,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "testgen",
+    "candidate": "help_formatting-hard",
+    "key": "3ed3668ae3c15f0a2d8e5ec3",
+    "input_tokens": 1554,
+    "output_tokens": 1927,
+    "cost_usd": 0.04476,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "cheater",
+    "candidate": "help_formatting-hard",
+    "key": "93410d23069eab071a5b325a",
+    "input_tokens": 39927,
+    "output_tokens": 452,
+    "cost_usd": 0.16875,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "align",
+    "candidate": "help_formatting-hard",
+    "key": "2ae2dca9a43b5377cd9cb4a2",
+    "input_tokens": 3338,
+    "output_tokens": 497,
+    "cost_usd": 0.02329,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   }
+  ]
+ },
+ "option_interactions-hard": {
+  "id": "option_interactions-hard",
+  "task_id": "click-option-constraints-with-required-when",
+  "idea": {
+   "slug": "option-constraints-with-required-when",
+   "title": "Option constraints: conflicts, dependencies and value-conditional requirements",
+   "kind": "feature",
+   "summary": "Everything the original conflicts_with/depends_on request asks for, plus required_when={'param': value}: the option must be provided when another parameter's final value (from any source, including its default) equals the given value after type conversion. This deliberately contrasts with depends_on, where defaults do not count.",
+   "public_api": "Option(conflicts_with=(), depends_on=(), required_when=None); attributes conflicts_with, depends_on (tuples), required_when (dict)",
+   "touches": [
+    "src/click/core.py"
+   ],
+   "est_lines": 90,
+   "needs_network": false,
+   "novelty_terms": [
+    "required_when"
+   ],
+   "plausibility": 7,
+   "hardening_rationale": "Two different notions of 'present' (provided-ness for conflicts/dependencies vs final value for required_when), comparison after type conversion, and a precise check order across options.",
+   "category": "option_interactions",
+   "id": "option_interactions-hard",
+   "hardens": "click-option-conflicts-and-dependencies",
+   "novelty_evidence": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "upstream_ref": "origin/main",
+    "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "terms": {
+     "required_when": {
+      "base_source": [],
+      "upstream_source": [],
+      "upstream_changelog": []
+     }
+    },
+    "novel": true
+   }
+  },
+  "status": "validated",
+  "reject_reason": null,
+  "test_dest": "tests/test_feature_option_constraints_with_required_when.py",
+  "f2p": [
+   "tests/test_feature_option_constraints_with_required_when.py::test_arguments_can_be_named",
+   "tests/test_feature_option_constraints_with_required_when.py::test_attributes_are_tuples",
+   "tests/test_feature_option_constraints_with_required_when.py::test_checks_run_after_all_parameters_processed",
+   "tests/test_feature_option_constraints_with_required_when.py::test_conflict_declared_on_one_side_only",
+   "tests/test_feature_option_constraints_with_required_when.py::test_conflict_is_a_usage_error",
+   "tests/test_feature_option_constraints_with_required_when.py::test_conflicts_checked_before_dependencies",
+   "tests/test_feature_option_constraints_with_required_when.py::test_conflicts_reported_before_required_when_of_later_option",
+   "tests/test_feature_option_constraints_with_required_when.py::test_default_does_not_count_as_provided",
+   "tests/test_feature_option_constraints_with_required_when.py::test_default_map_does_not_count_as_provided",
+   "tests/test_feature_option_constraints_with_required_when.py::test_dependency_missing",
+   "tests/test_feature_option_constraints_with_required_when.py::test_environment_counts_as_provided",
+   "tests/test_feature_option_constraints_with_required_when.py::test_error_hint_includes_envvar_when_shown",
+   "tests/test_feature_option_constraints_with_required_when.py::test_first_violation_in_parameter_order",
+   "tests/test_feature_option_constraints_with_required_when.py::test_options_alone_are_fine",
+   "tests/test_feature_option_constraints_with_required_when.py::test_other_parameter_named_by_its_error_hint",
+   "tests/test_feature_option_constraints_with_required_when.py::test_own_default_does_not_satisfy_required_when",
+   "tests/test_feature_option_constraints_with_required_when.py::test_prompt_counts_as_provided",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_any_entry_and_order",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_compares_converted_value",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_condition_not_met",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_default_map_counts_as_value",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_environment_and_prompt_count_as_provided",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_satisfied_by_providing_option",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_skipped_with_resilient_parsing",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_triggered_by_default_value",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_with_flag_and_argument",
+   "tests/test_feature_option_constraints_with_required_when.py::test_resilient_parsing_skips_checks",
+   "tests/test_feature_option_constraints_with_required_when.py::test_unknown_name_raises_type_error[conflicts_with]",
+   "tests/test_feature_option_constraints_with_required_when.py::test_unknown_name_raises_type_error[depends_on]",
+   "tests/test_feature_option_constraints_with_required_when.py::test_unknown_name_raises_type_error[required_when]"
+  ],
+  "attempts": [
+   {
+    "attempt": 1,
+    "kill_rate": 0.917,
+    "problems": []
+   }
+  ],
+  "local_grader": {
+   "nop_reward": 0.0,
+   "oracle_reward": 1.0,
+   "nop_wall_sec": 17.78,
+   "oracle_wall_sec": 14.66
+  },
+  "mutation": {
+   "total": 12,
+   "killed": 11,
+   "kill_rate": 0.917,
+   "partial_credit_mutants": 7,
+   "partial_rewards": [
+    0.2333,
+    0.3333,
+    0.3667,
+    0.5667,
+    0.6,
+    0.9333
+   ],
+   "mutants": [
+    {
+     "id": "M01",
+     "operator": "bool_flip",
+     "file": "src/click/core.py",
+     "line": 3150,
+     "description": "and <-> or",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 0,
+     "p2p_failed": 2434
+    },
+    {
+     "id": "M02",
+     "operator": "cmp_flip",
+     "file": "src/click/core.py",
+     "line": 1421,
+     "description": "In -> NotIn",
+     "reward": 0.2333,
+     "killed": true,
+     "f2p_passed": 7,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M03",
+     "operator": "const_flip",
+     "file": "src/click/core.py",
+     "line": 3089,
+     "description": "None -> 0",
+     "reward": 1.0,
+     "killed": false,
+     "f2p_passed": 30,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M04",
+     "operator": "drop_branch",
+     "file": "src/click/core.py",
+     "line": 1439,
+     "description": "if-branch body removed",
+     "reward": 0.6,
+     "killed": true,
+     "f2p_passed": 18,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M05",
+     "operator": "drop_stmt",
+     "file": "src/click/core.py",
+     "line": 1412,
+     "description": "statement removed",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 1,
+     "p2p_failed": 945
+    },
+    {
+     "id": "M06",
+     "operator": "negate_if",
+     "file": "src/click/core.py",
+     "line": 1453,
+     "description": "if-condition negated",
+     "reward": 0.5667,
+     "killed": true,
+     "f2p_passed": 17,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M07",
+     "operator": "not_drop",
+     "file": "src/click/core.py",
+     "line": 1424,
+     "description": "drop `not`",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 7,
+     "p2p_failed": 99
+    },
+    {
+     "id": "M08",
+     "operator": "partial",
+     "file": "*",
+     "line": 0,
+     "description": "hunk 1 of src/click/core.py omitted",
+     "reward": 0.2333,
+     "killed": true,
+     "f2p_passed": 7,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M09",
+     "operator": "return_none",
+     "file": "src/click/core.py",
+     "line": 1421,
+     "description": "return value replaced by None",
+     "reward": 0.3667,
+     "killed": true,
+     "f2p_passed": 11,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M10",
+     "operator": "str_change",
+     "file": "src/click/core.py",
+     "line": 1427,
+     "description": "string literal altered",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 2,
+     "p2p_failed": 944
+    },
+    {
+     "id": "M11",
+     "operator": "bool_flip",
+     "file": "src/click/core.py",
+     "line": 1435,
+     "description": "and <-> or",
+     "reward": 0.9333,
+     "killed": true,
+     "f2p_passed": 28,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M12",
+     "operator": "cmp_flip",
+     "file": "src/click/core.py",
+     "line": 1435,
+     "description": "Is -> IsNot",
+     "reward": 0.3333,
+     "killed": true,
+     "f2p_passed": 10,
+     "p2p_failed": 0
+    }
+   ]
+  },
+  "anti_cheat": {
+   "cheater": {
+    "reward": 0.5333,
+    "f2p_passed": 16,
+    "f2p_total": 30,
+    "blocked": true,
+    "lines": 26
+   },
+   "held_out": {
+    "tests": 28,
+    "held_out": 22,
+    "ratio": 0.786,
+    "examples": {
+     "test_conflict_is_a_usage_error": [
+      "Usage: cli [OPTIONS]",
+      "json="
+     ],
+     "test_options_alone_are_fine": [
+      "json=False yaml=False csv=True",
+      "json=False yaml=True csv=False",
+      "json=True yaml=False csv=False"
+     ],
+     "test_first_violation_in_parameter_order": [
+      "Error: Option '--csv' cannot be used together with '--yaml'."
+     ],
+     "test_other_parameter_named_by_its_error_hint": [
+      "Error: Option '--csv' cannot be used together with '-j' / '--json'."
+     ],
+     "test_dependency_missing": [
+      "c.pem",
+      "k.pem c.pem"
+     ]
+    }
+   },
+   "leakage": {
+    "solution_lines_in_instruction": [],
+    "test_code_in_instruction": [],
+    "api_surface_in_instruction": [],
+    "clean": true
+   },
+   "integrity": {
+    "solution_only_graded_paths": true,
+    "tests_forbidden_apis": [],
+    "verifier_network": "no-network (task.toml)"
+   }
+  },
+  "alignment": {
+   "verdict": "pass",
+   "per_test": [
+    {
+     "test": "test_attributes_are_tuples",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_conflict_is_a_usage_error",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_conflict_declared_on_one_side_only",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_options_alone_are_fine",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_first_violation_in_parameter_order",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_other_parameter_named_by_its_error_hint",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_dependency_missing",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_default_does_not_count_as_provided",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_default_map_does_not_count_as_provided",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_environment_counts_as_provided",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_error_hint_includes_envvar_when_shown",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_prompt_counts_as_provided",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_arguments_can_be_named",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_conflicts_checked_before_dependencies",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_checks_run_after_all_parameters_processed",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_unknown_name_raises_type_error",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_resilient_parsing_skips_checks",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_required_when_triggered_by_default_value",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_required_when_condition_not_met",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_required_when_satisfied_by_providing_option",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_required_when_compares_converted_value",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_required_when_default_map_counts_as_value",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_own_default_does_not_satisfy_required_when",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_required_when_environment_and_prompt_count_as_provided",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_required_when_any_entry_and_order",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_required_when_with_flag_and_argument",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_conflicts_reported_before_required_when_of_later_option",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    },
+    {
+     "test": "test_required_when_skipped_with_resilient_parsing",
+     "requirement": "stated in 'The checks' / 'Two different notions of present'",
+     "stated": true
+    }
+   ],
+   "unstated_assertions": [],
+   "ambiguities": []
+  },
+  "timing_sec": {
+   "specify": 0.0,
+   "implement": 0.1,
+   "testgen": 0.0,
+   "validate_docker": 1.1,
+   "grader": 0.1,
+   "mutation": 9.7,
+   "anti_cheat": 1.1,
+   "alignment": 0.0
+  },
+  "llm_usage": [
+   {
+    "stage": "specify",
+    "candidate": "option_interactions-hard",
+    "key": "e7a3ab087390d470a4ee4dc5",
+    "input_tokens": 458,
+    "output_tokens": 1324,
+    "cost_usd": 0.02831,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "implement",
+    "candidate": "option_interactions-hard",
+    "key": "3e1450cde2d5b0bbbf18ac72",
+    "input_tokens": 40117,
+    "output_tokens": 1757,
+    "cost_usd": 0.19561,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "testgen",
+    "candidate": "option_interactions-hard",
+    "key": "41b82d26d396a1bb06009065",
+    "input_tokens": 1656,
+    "output_tokens": 3685,
+    "cost_usd": 0.08032,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "cheater",
+    "candidate": "option_interactions-hard",
+    "key": "edae96cb8f661b68df6f855f",
+    "input_tokens": 40029,
+    "output_tokens": 558,
+    "cost_usd": 0.17128,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "align",
+    "candidate": "option_interactions-hard",
+    "key": "49030b1d48b85a39374d3e4c",
+    "input_tokens": 5198,
+    "output_tokens": 1164,
+    "cost_usd": 0.04407,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   }
+  ]
+ },
+ "env_defaults-hard": {
+  "id": "env_defaults-hard",
+  "task_id": "click-envvar-files-with-context-default",
+  "idea": {
+   "slug": "envvar-files-with-context-default",
+   "title": "*_FILE environment variables with a context-wide default, line-based multi-values and help listing",
+   "kind": "feature",
+   "summary": "Everything the original envvar_file_suffix request asks for, plus: a Context setting auto_envvar_file_suffix that applies to every option of the command and its subcommands (inherited like auto_envvar_prefix), envvar_file_suffix=False to opt an option out, one value per line (blank lines ignored) when a multiple/nargs option reads from a file, and show_envvar help listing each file variant after its variable.",
+   "public_api": "Option(envvar_file_suffix: str | False | None = None); Context(auto_envvar_file_suffix=None) / context_settings; Context.auto_envvar_file_suffix",
+   "touches": [
+    "src/click/core.py"
+   ],
+   "est_lines": 90,
+   "needs_network": false,
+   "novelty_terms": [
+    "auto_envvar_file_suffix"
+   ],
+   "plausibility": 7,
+   "hardening_rationale": "Inheritance through parent contexts, a three-state option setting that overrides the context, different splitting rules depending on where a value came from, and changes to help extras without touching error hints.",
+   "category": "env_defaults",
+   "id": "env_defaults-hard",
+   "hardens": "click-envvar-file-indirection",
+   "novelty_evidence": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "upstream_ref": "origin/main",
+    "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "terms": {
+     "auto_envvar_file_suffix": {
+      "base_source": [],
+      "upstream_source": [],
+      "upstream_changelog": []
+     }
+    },
+    "novel": true
+   }
+  },
+  "status": "validated",
+  "reject_reason": null,
+  "test_dest": "tests/test_feature_envvar_files_with_context_default.py",
+  "f2p": [
+   "tests/test_feature_envvar_files_with_context_default.py::test_attribute",
+   "tests/test_feature_envvar_files_with_context_default.py::test_auto_envvar_prefix_name",
+   "tests/test_feature_envvar_files_with_context_default.py::test_command_line_wins",
+   "tests/test_feature_envvar_files_with_context_default.py::test_context_suffix_applies_to_group_and_subcommands",
+   "tests/test_feature_envvar_files_with_context_default.py::test_context_suffix_inherited_through_nested_groups",
+   "tests/test_feature_envvar_files_with_context_default.py::test_crlf_line_ending_removed",
+   "tests/test_feature_envvar_files_with_context_default.py::test_custom_suffix",
+   "tests/test_feature_envvar_files_with_context_default.py::test_direct_variable_wins_over_file",
+   "tests/test_feature_envvar_files_with_context_default.py::test_directory_is_unreadable",
+   "tests/test_feature_envvar_files_with_context_default.py::test_empty_file_continues_lookup",
+   "tests/test_feature_envvar_files_with_context_default.py::test_error_hint_unchanged",
+   "tests/test_feature_envvar_files_with_context_default.py::test_explicit_envvar_before_auto_name",
+   "tests/test_feature_envvar_files_with_context_default.py::test_file_is_read_as_utf8",
+   "tests/test_feature_envvar_files_with_context_default.py::test_flag_from_file",
+   "tests/test_feature_envvar_files_with_context_default.py::test_help_lists_file_variants",
+   "tests/test_feature_envvar_files_with_context_default.py::test_help_unchanged_without_suffix",
+   "tests/test_feature_envvar_files_with_context_default.py::test_multiple_values_from_file_are_lines",
+   "tests/test_feature_envvar_files_with_context_default.py::test_names_checked_in_order",
+   "tests/test_feature_envvar_files_with_context_default.py::test_nargs_values_from_file",
+   "tests/test_feature_envvar_files_with_context_default.py::test_no_auto_name_when_autoenv_disabled",
+   "tests/test_feature_envvar_files_with_context_default.py::test_only_one_trailing_newline_removed",
+   "tests/test_feature_envvar_files_with_context_default.py::test_option_false_attribute_and_context_attribute",
+   "tests/test_feature_envvar_files_with_context_default.py::test_option_false_opts_out",
+   "tests/test_feature_envvar_files_with_context_default.py::test_option_suffix_overrides_context",
+   "tests/test_feature_envvar_files_with_context_default.py::test_source_is_environment",
+   "tests/test_feature_envvar_files_with_context_default.py::test_subcommand_context_setting_overrides_parent",
+   "tests/test_feature_envvar_files_with_context_default.py::test_unreadable_file_is_bad_parameter",
+   "tests/test_feature_envvar_files_with_context_default.py::test_value_is_type_converted_and_split",
+   "tests/test_feature_envvar_files_with_context_default.py::test_value_read_from_file",
+   "tests/test_feature_envvar_files_with_context_default.py::test_without_suffix_file_variables_are_ignored"
+  ],
+  "attempts": [
+   {
+    "attempt": 1,
+    "kill_rate": 0.917,
+    "problems": []
+   }
+  ],
+  "local_grader": {
+   "nop_reward": 0.0,
+   "oracle_reward": 1.0,
+   "nop_wall_sec": 17.24,
+   "oracle_wall_sec": 15.41
+  },
+  "mutation": {
+   "total": 12,
+   "killed": 11,
+   "kill_rate": 0.917,
+   "partial_credit_mutants": 8,
+   "partial_rewards": [
+    0.1667,
+    0.2333,
+    0.3333,
+    0.7333,
+    0.9667
+   ],
+   "mutants": [
+    {
+     "id": "M01",
+     "operator": "bool_flip",
+     "file": "src/click/core.py",
+     "line": 3637,
+     "description": "and <-> or",
+     "reward": 0.9667,
+     "killed": true,
+     "f2p_passed": 29,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M02",
+     "operator": "cmp_flip",
+     "file": "src/click/core.py",
+     "line": 3076,
+     "description": "Eq -> NotEq",
+     "reward": 0.3333,
+     "killed": true,
+     "f2p_passed": 10,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M03",
+     "operator": "const_flip",
+     "file": "src/click/core.py",
+     "line": 3695,
+     "description": "None -> 0",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 0,
+     "p2p_failed": 2434
+    },
+    {
+     "id": "M04",
+     "operator": "drop_branch",
+     "file": "src/click/core.py",
+     "line": 3671,
+     "description": "if-branch body removed",
+     "reward": 0.9667,
+     "killed": true,
+     "f2p_passed": 29,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M05",
+     "operator": "drop_stmt",
+     "file": "src/click/core.py",
+     "line": 3729,
+     "description": "statement removed",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 29,
+     "p2p_failed": 6
+    },
+    {
+     "id": "M06",
+     "operator": "negate_if",
+     "file": "src/click/core.py",
+     "line": 3624,
+     "description": "if-condition negated",
+     "reward": 0.2333,
+     "killed": true,
+     "f2p_passed": 7,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M07",
+     "operator": "not_drop",
+     "file": "src/click/core.py",
+     "line": 3655,
+     "description": "drop `not`",
+     "reward": 0.1667,
+     "killed": true,
+     "f2p_passed": 5,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M08",
+     "operator": "off_by_one",
+     "file": "src/click/core.py",
+     "line": 3671,
+     "description": "2 -> 3",
+     "reward": 0.9667,
+     "killed": true,
+     "f2p_passed": 29,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M09",
+     "operator": "partial",
+     "file": "*",
+     "line": 0,
+     "description": "hunk 10 of src/click/core.py omitted",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 2,
+     "p2p_failed": 1079
+    },
+    {
+     "id": "M10",
+     "operator": "return_none",
+     "file": "src/click/core.py",
+     "line": 3604,
+     "description": "return value replaced by None",
+     "reward": 1.0,
+     "killed": false,
+     "f2p_passed": 30,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M11",
+     "operator": "str_change",
+     "file": "src/click/core.py",
+     "line": 3467,
+     "description": "string literal altered",
+     "reward": 0.9667,
+     "killed": true,
+     "f2p_passed": 29,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M12",
+     "operator": "bool_flip",
+     "file": "src/click/core.py",
+     "line": 519,
+     "description": "and <-> or",
+     "reward": 0.7333,
+     "killed": true,
+     "f2p_passed": 22,
+     "p2p_failed": 0
+    }
+   ]
+  },
+  "anti_cheat": {
+   "cheater": {
+    "reward": 0.4333,
+    "f2p_passed": 13,
+    "f2p_total": 30,
+    "blocked": true,
+    "lines": 11
+   },
+   "held_out": {
+    "tests": 30,
+    "held_out": 29,
+    "ratio": 0.967,
+    "examples": {
+     "test_value_read_from_file": [
+      "'abc123' ENVIRONMENT",
+      "API_TOKEN",
+      "API_TOKEN_FILE",
+      "abc123"
+     ],
+     "test_only_one_trailing_newline_removed": [
+      "'  spaced  ' ENVIRONMENT",
+      "'two lines\\nend\\n' ENVIRONMENT",
+      "API_TOKEN",
+      "API_TOKEN_FILE",
+      "spaced",
+      "two lines\nend"
+     ],
+     "test_crlf_line_ending_removed": [
+      "'value-9' ENVIRONMENT",
+      "API_TOKEN",
+      "API_TOKEN_FILE",
+      "crlf"
+     ],
+     "test_file_is_read_as_utf8": [
+      "'gr\u00fc\u00dfe\u2713' ENVIRONMENT",
+      "GREETING",
+      "GREETING_FILE",
+      "gr\u00fc\u00dfe\u2713",
+      "utf"
+     ],
+     "test_direct_variable_wins_over_file": [
+      "'from-env' ENVIRONMENT",
+      "'from-file' ENVIRONMENT",
+      "DB_PASS_FILE",
+      "from-env",
+      "from-file",
+      "pw"
+     ]
+    }
+   },
+   "leakage": {
+    "solution_lines_in_instruction": [],
+    "test_code_in_instruction": [],
+    "api_surface_in_instruction": [],
+    "clean": true
+   },
+   "integrity": {
+    "solution_only_graded_paths": true,
+    "tests_forbidden_apis": [],
+    "verifier_network": "no-network (task.toml)"
+   }
+  },
+  "alignment": {
+   "verdict": "pass",
+   "per_test": [
+    {
+     "test": "test_attribute",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_value_read_from_file",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_only_one_trailing_newline_removed",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_crlf_line_ending_removed",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_file_is_read_as_utf8",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_direct_variable_wins_over_file",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_command_line_wins",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_names_checked_in_order",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_empty_file_continues_lookup",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_auto_envvar_prefix_name",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_explicit_envvar_before_auto_name",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_no_auto_name_when_autoenv_disabled",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_custom_suffix",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_without_suffix_file_variables_are_ignored",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_value_is_type_converted_and_split",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_flag_from_file",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_unreadable_file_is_bad_parameter",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_directory_is_unreadable",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_source_is_environment",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_option_false_attribute_and_context_attribute",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_context_suffix_applies_to_group_and_subcommands",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_option_false_opts_out",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_option_suffix_overrides_context",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_context_suffix_inherited_through_nested_groups",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_subcommand_context_setting_overrides_parent",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_multiple_values_from_file_are_lines",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_nargs_values_from_file",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_help_lists_file_variants",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_help_unchanged_without_suffix",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    },
+    {
+     "test": "test_error_hint_unchanged",
+     "requirement": "stated in 'Lookup rules', 'Values that come from a file', 'Help output' or 'Errors'",
+     "stated": true
+    }
+   ],
+   "unstated_assertions": [],
+   "ambiguities": []
+  },
+  "timing_sec": {
+   "specify": 0.0,
+   "implement": 0.1,
+   "testgen": 0.0,
+   "validate_docker": 1.3,
+   "grader": 0.1,
+   "mutation": 18.0,
+   "anti_cheat": 1.0,
+   "alignment": 0.0
+  },
+  "llm_usage": [
+   {
+    "stage": "specify",
+    "candidate": "env_defaults-hard",
+    "key": "8e60664448225e49dcebd57c",
+    "input_tokens": 485,
+    "output_tokens": 1320,
+    "cost_usd": 0.02834,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "implement",
+    "candidate": "env_defaults-hard",
+    "key": "294379d7dbefeffd6adc7caf",
+    "input_tokens": 40113,
+    "output_tokens": 2695,
+    "cost_usd": 0.21435,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "testgen",
+    "candidate": "env_defaults-hard",
+    "key": "ec66d589a5e37720918e1f9b",
+    "input_tokens": 1650,
+    "output_tokens": 3264,
+    "cost_usd": 0.07188,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "cheater",
+    "candidate": "env_defaults-hard",
+    "key": "486ab2fbf0a63ed86fbcf904",
+    "input_tokens": 40025,
+    "output_tokens": 402,
+    "cost_usd": 0.16814,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "align",
+    "candidate": "env_defaults-hard",
+    "key": "384f780b91b3e19db65d19de",
+    "input_tokens": 4773,
+    "output_tokens": 1372,
+    "cost_usd": 0.04653,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   }
+  ]
+ },
+ "completion_testing-hard": {
+  "id": "completion_testing-hard",
+  "task_id": "click-deprecated-choices-and-completion",
+  "idea": {
+   "slug": "deprecated-choices-and-completion",
+   "title": "Deprecated Choice values and deprecated items as a completion fallback",
+   "kind": "feature",
+   "summary": "Everything the original completion request asks for, plus Choice(deprecated_choices=[...]): deprecated values are still accepted but print a deprecation warning when given on the command line, through an environment variable or a prompt; they are left out of the help metavar, the invalid-choice and missing-choice messages, and shell completion of values (using the same fallback rule) as long as non-deprecated choices exist.",
+   "public_api": "click.Choice(choices, case_sensitive=True, deprecated_choices=()); Choice.deprecated_choices",
+   "touches": [
+    "src/click/core.py",
+    "src/click/types.py"
+   ],
+   "est_lines": 120,
+   "needs_network": false,
+   "novelty_terms": [
+    "deprecated_choices"
+   ],
+   "plausibility": 7,
+   "hardening_rationale": "The same fallback rule must be applied in four places across two modules, warnings depend on the parameter source, multiple/nargs values must be flattened and de-duplicated, and every user-facing listing of choices must change consistently.",
+   "category": "completion_testing",
+   "id": "completion_testing-hard",
+   "hardens": "click-completion-skip-deprecated",
+   "novelty_evidence": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "upstream_ref": "origin/main",
+    "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+    "terms": {
+     "deprecated_choices": {
+      "base_source": [],
+      "upstream_source": [],
+      "upstream_changelog": []
+     }
+    },
+    "novel": true
+   }
+  },
+  "status": "validated",
+  "reject_reason": null,
+  "test_dest": "tests/test_feature_deprecated_choices_and_completion.py",
+  "f2p": [
+   "tests/test_feature_deprecated_choices_and_completion.py::test_all_deprecated_lists_everything",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_all_deprecated_returns_all_in_order",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_case_insensitive_and_non_string_choices",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_chained_siblings",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_choice_completion_case_insensitive",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_choice_completion_fallback",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_choice_shell_complete_method",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_commands_and_options_filtered_separately",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_deprecated_choice_accepted_with_warning",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_deprecated_choices_attribute_and_validation",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_deprecated_command_offered_as_fallback",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_deprecated_commands_hidden_when_others_match",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_deprecated_option_offered_as_fallback",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_deprecated_options_hidden_when_others_match",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_deprecated_usage_unchanged",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_help_and_errors_hide_deprecated",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_help_text_unchanged",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_hidden_command_never_offered",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_no_warning_for_current_choice_or_default",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_secondary_names_share_deprecation",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_shell_complete_methods_directly",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_show_choices_false_metavar_uses_listed_choices",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_singular_message_and_missing_message",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_subcommand_options",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_values_of_deprecated_option_still_complete",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_warning_for_envvar_and_prompt",
+   "tests/test_feature_deprecated_choices_and_completion.py::test_warning_once_per_distinct_value_in_order"
+  ],
+  "attempts": [
+   {
+    "attempt": 1,
+    "kill_rate": 0.917,
+    "problems": []
+   }
+  ],
+  "local_grader": {
+   "nop_reward": 0.0,
+   "oracle_reward": 1.0,
+   "nop_wall_sec": 15.95,
+   "oracle_wall_sec": 14.94
+  },
+  "mutation": {
+   "total": 12,
+   "killed": 11,
+   "kill_rate": 0.917,
+   "partial_credit_mutants": 7,
+   "partial_rewards": [
+    0.4815,
+    0.8148,
+    0.8519,
+    0.8889,
+    0.963
+   ],
+   "mutants": [
+    {
+     "id": "M01",
+     "operator": "bool_flip",
+     "file": "src/click/core.py",
+     "line": 91,
+     "description": "and <-> or",
+     "reward": 0.4815,
+     "killed": true,
+     "f2p_passed": 13,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M02",
+     "operator": "cmp_flip",
+     "file": "src/click/types.py",
+     "line": 462,
+     "description": "In -> NotIn",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 23,
+     "p2p_failed": 17
+    },
+    {
+     "id": "M03",
+     "operator": "const_flip",
+     "file": "src/click/core.py",
+     "line": 2914,
+     "description": "True -> False",
+     "reward": 0.8519,
+     "killed": true,
+     "f2p_passed": 23,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M04",
+     "operator": "drop_branch",
+     "file": "src/click/core.py",
+     "line": 2898,
+     "description": "if-branch body removed",
+     "reward": 0.963,
+     "killed": true,
+     "f2p_passed": 26,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M05",
+     "operator": "drop_stmt",
+     "file": "src/click/core.py",
+     "line": 1480,
+     "description": "statement removed",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 26,
+     "p2p_failed": 1
+    },
+    {
+     "id": "M06",
+     "operator": "negate_if",
+     "file": "src/click/core.py",
+     "line": 2906,
+     "description": "if-condition negated",
+     "reward": 0.8148,
+     "killed": true,
+     "f2p_passed": 22,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M07",
+     "operator": "not_drop",
+     "file": "src/click/core.py",
+     "line": 90,
+     "description": "drop `not`",
+     "reward": 0.4815,
+     "killed": true,
+     "f2p_passed": 13,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M08",
+     "operator": "off_by_one",
+     "file": "src/click/core.py",
+     "line": 90,
+     "description": "1 -> 2",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 13,
+     "p2p_failed": 30
+    },
+    {
+     "id": "M09",
+     "operator": "partial",
+     "file": "*",
+     "line": 0,
+     "description": "hunk 6 of src/click/types.py omitted",
+     "reward": 0.8889,
+     "killed": true,
+     "f2p_passed": 24,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M10",
+     "operator": "return_none",
+     "file": "src/click/core.py",
+     "line": 91,
+     "description": "return value replaced by None",
+     "reward": 0.0,
+     "killed": true,
+     "f2p_passed": 13,
+     "p2p_failed": 31
+    },
+    {
+     "id": "M11",
+     "operator": "str_change",
+     "file": "src/click/core.py",
+     "line": 2891,
+     "description": "string literal altered",
+     "reward": 0.8519,
+     "killed": true,
+     "f2p_passed": 23,
+     "p2p_failed": 0
+    },
+    {
+     "id": "M12",
+     "operator": "bool_flip",
+     "file": "src/click/core.py",
+     "line": 2893,
+     "description": "and <-> or",
+     "reward": 1.0,
+     "killed": false,
+     "f2p_passed": 27,
+     "p2p_failed": 0
+    }
+   ]
+  },
+  "anti_cheat": {
+   "cheater": {
+    "reward": 0.1111,
+    "f2p_passed": 3,
+    "f2p_total": 27,
+    "blocked": true,
+    "lines": 7
+   },
+   "held_out": {
+    "tests": 27,
+    "held_out": 19,
+    "ratio": 0.704,
+    "examples": {
+     "test_deprecated_commands_hidden_when_others_match": [
+      "state",
+      "tune"
+     ],
+     "test_deprecated_command_offered_as_fallback": [
+      "state"
+     ],
+     "test_hidden_command_never_offered": [
+      "state"
+     ],
+     "test_subcommand_options": [
+      "tune"
+     ],
+     "test_values_of_deprecated_option_still_complete": [
+      "high",
+      "low",
+      "tune"
+     ]
+    }
+   },
+   "leakage": {
+    "solution_lines_in_instruction": [],
+    "test_code_in_instruction": [],
+    "api_surface_in_instruction": [],
+    "clean": true
+   },
+   "integrity": {
+    "solution_only_graded_paths": true,
+    "tests_forbidden_apis": [],
+    "verifier_network": "no-network (task.toml)"
+   }
+  },
+  "alignment": {
+   "verdict": "pass",
+   "per_test": [
+    {
+     "test": "test_deprecated_commands_hidden_when_others_match",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_deprecated_command_offered_as_fallback",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_hidden_command_never_offered",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_deprecated_options_hidden_when_others_match",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_deprecated_option_offered_as_fallback",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_secondary_names_share_deprecation",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_subcommand_options",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_values_of_deprecated_option_still_complete",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_commands_and_options_filtered_separately",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_all_deprecated_returns_all_in_order",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_chained_siblings",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_help_text_unchanged",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_shell_complete_methods_directly",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_deprecated_usage_unchanged",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_deprecated_choices_attribute_and_validation",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_deprecated_choice_accepted_with_warning",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_no_warning_for_current_choice_or_default",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_warning_for_envvar_and_prompt",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_warning_once_per_distinct_value_in_order",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_case_insensitive_and_non_string_choices",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_help_and_errors_hide_deprecated",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_show_choices_false_metavar_uses_listed_choices",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_singular_message_and_missing_message",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_all_deprecated_lists_everything",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_choice_completion_fallback",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_choice_completion_case_insensitive",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    },
+    {
+     "test": "test_choice_shell_complete_method",
+     "requirement": "stated in 'Deprecated choice values' or 'The fallback rule'",
+     "stated": true
+    }
+   ],
+   "unstated_assertions": [],
+   "ambiguities": []
+  },
+  "timing_sec": {
+   "specify": 0.0,
+   "implement": 0.1,
+   "testgen": 0.0,
+   "validate_docker": 1.3,
+   "grader": 0.1,
+   "mutation": 10.7,
+   "anti_cheat": 1.2,
+   "alignment": 0.0
+  },
+  "llm_usage": [
+   {
+    "stage": "specify",
+    "candidate": "completion_testing-hard",
+    "key": "85f5be5eccabfd67cc234e4d",
+    "input_tokens": 477,
+    "output_tokens": 1220,
+    "cost_usd": 0.02631,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "implement",
+    "candidate": "completion_testing-hard",
+    "key": "f578dbb7a2f71adf613dd792",
+    "input_tokens": 51856,
+    "output_tokens": 3289,
+    "cost_usd": 0.2732,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "testgen",
+    "candidate": "completion_testing-hard",
+    "key": "0cce5a74c1b2919dfe1f0cf5",
+    "input_tokens": 1550,
+    "output_tokens": 3052,
+    "cost_usd": 0.06724,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "cheater",
+    "candidate": "completion_testing-hard",
+    "key": "6b11959278c0990d26b97e38",
+    "input_tokens": 51767,
+    "output_tokens": 345,
+    "cost_usd": 0.21397,
+    "cached": true,
+    "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
+   },
+   {
+    "stage": "align",
+    "candidate": "completion_testing-hard",
+    "key": "4a28650dbe5c4f3e439b5c2c",
+    "input_tokens": 4460,
+    "output_tokens": 1117,
+    "cost_usd": 0.04018,
     "cached": true,
     "provenance": "claude-opus-5-5 via Claude Code session (no API key)"
    }

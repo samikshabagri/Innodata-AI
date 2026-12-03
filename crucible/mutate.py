@@ -177,6 +177,34 @@ def _candidates(src: str, lines: set[int]) -> list[tuple[str, ast.AST, str, str]
     return out
 
 
+def semantic_key(src: str) -> str:
+    """AST dump with docstrings removed: equal keys mean trivially equivalent code."""
+    tree = ast.parse(src)
+    for node in ast.walk(tree):
+        body = getattr(node, "body", None)
+        if (isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))
+                and body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant)
+                and isinstance(body[0].value.value, str)):
+            node.body = body[1:] or [ast.Pass()]
+    return ast.dump(tree, annotate_fields=False)
+
+
+def _without_hunk(files: dict[str, str], header: str, hunk: str) -> tuple[str, str] | None:
+    """Return (path, file text) with one hunk of the patch reverse-applied, if possible."""
+    m = re.search(r"^\+\+\+ b/(\S+)", header, re.M)
+    if not m or m.group(1) not in files:
+        return None
+    path = m.group(1)
+    lines = hunk.splitlines()
+    start = int(re.search(r"\+(\d+)", lines[0]).group(1))  # type: ignore[union-attr]
+    new = [ln[1:] for ln in lines[1:] if ln[:1] in (" ", "+")]
+    old = [ln[1:] for ln in lines[1:] if ln[:1] in (" ", "-")]
+    text = files[path].split("\n")
+    if text[start - 1:start - 1 + len(new)] != new:
+        return None
+    return path, "\n".join(text[:start - 1] + old + text[start - 1 + len(new):])
+
+
 def generate(files: dict[str, str], patch: str, limit: int, seed: int) -> list[Mutant]:
     """Deterministically pick up to ``limit`` diverse mutants (round-robin over operators)."""
     added = added_lines(patch)
@@ -190,12 +218,17 @@ def generate(files: dict[str, str], patch: str, limit: int, seed: int) -> list[M
                 ast.parse(mutated)
             except (SyntaxError, ValueError):
                 continue
-            if mutated == src or mutated in seen:
-                continue
+            if mutated == src or mutated in seen or semantic_key(mutated) == semantic_key(src):
+                continue  # identical or trivially equivalent (e.g. only quote style changed)
             seen.add(mutated)
             pool.setdefault(op, []).append(
                 Mutant("", op, path, node.lineno, desc, new_source=mutated))  # type: ignore[attr-defined]
-    for desc, p in partial_patches(patch):
+    headers, hunks = split_hunks(patch)
+    omitted = [(h, hk) for h, hs in zip(headers, hunks, strict=True) for hk in hs]
+    for (desc, p), (header, hunk) in zip(partial_patches(patch), omitted, strict=False):
+        rest = _without_hunk(files, header, hunk)
+        if rest is not None and semantic_key(rest[1]) == semantic_key(files[rest[0]]):
+            continue  # the omitted hunk only touches docstrings/comments: equivalent
         pool.setdefault("partial", []).append(Mutant("", "partial", "*", 0, desc, patch=p))
     rng = random.Random(seed)
     for ms in pool.values():

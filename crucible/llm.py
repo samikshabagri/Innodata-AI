@@ -151,6 +151,8 @@ class LLMClient:
         pend = self.pending_dir / f"{stage}__{key}.md"
         if not pend.exists():
             raise StageError(stage, f"no pending prompt {pend.name}")
+        if not text.strip():
+            raise StageError(stage, "refusing to store an empty response")
         raw = pend.read_text(encoding="utf-8")
         system = raw.split("# SYSTEM\n\n", 1)[1].split("\n\n# PROMPT\n\n", 1)[0]
         prompt = raw.split("\n\n# PROMPT\n\n", 1)[1][:-1]

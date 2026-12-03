@@ -1,0 +1,148 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..a1cb2bc 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1047,6 +1047,8 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
++        help_sections_order: cabc.Sequence[str] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1078,19 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: Name of the section this command is listed under in its parent
++        #: group's help, instead of "Commands".
++        self.help_group = help_group
++        #: Section names that this command's help lists first, in this order.
++        self.help_sections_order: tuple[str, ...] = tuple(help_sections_order or ())
++
++    def _order_sections(self, names: cabc.Iterable[str]) -> list[str]:
++        """Order help section names: names in :attr:`help_sections_order`
++        first, in that order, then the rest in their original order.
++        """
++        names = list(names)
++        first = [n for n in self.help_sections_order if n in names]
++        return first + [n for n in names if n not in first]
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1294,17 +1309,37 @@ class Command:
+                 formatter.write_text(text)
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes all the options into the formatter if they exist."""
++        """Writes all the options into the formatter if they exist.
++
++        Options with a :attr:`Option.help_group` are written in a section named
++        after their group, after the "Options" section. Groups are ordered by
++        the first option that uses them.
++
++        .. versionchanged:: 8.6
++            Options can be grouped into sections with ``help_group``.
++        """
+         opts = []
++        groups: dict[str, list[tuple[str, str]]] = {}
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
++            if rv is None or isinstance(param, Argument):
++                continue
++
++            group = getattr(param, "help_group", None)
++
++            if group is None:
+                 opts.append(rv)
++            else:
++                groups.setdefault(group, []).append(rv)
+ 
+         if opts:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        for name in self._order_sections(groups):
++            with formatter.section(name):
++                formatter.write_dl(groups[name])
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -1990,18 +2025,25 @@ class Group(Command):
+ 
+             commands.append((subcommand, cmd))
+ 
+-        # allow for 3 times the default spacing
+-        if len(commands):
+-            limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
++        sections: dict[str | None, list[tuple[str, Command]]] = {}
++
++        for subcommand, cmd in commands:
++            sections.setdefault(cmd.help_group, []).append((subcommand, cmd))
++
++        names = [None] + self._order_sections(n for n in sections if n is not None)
+ 
+-            rows = []
+-            for subcommand, cmd in commands:
+-                help = cmd.get_short_help_str(limit)
+-                rows.append((subcommand, help))
++        for name in names:
++            members = sections.get(name)
+ 
+-            if rows:
+-                with formatter.section(_("Commands")):
+-                    formatter.write_dl(rows)
++            if not members:
++                continue
++
++            # allow for 3 times the default spacing
++            limit = formatter.width - 6 - max(len(sub) for sub, _cmd in members)
++            rows = [(sub, cmd.get_short_help_str(limit)) for sub, cmd in members]
++
++            with formatter.section(_("Commands") if name is None else name):
++                formatter.write_dl(rows)
+ 
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+@@ -2932,8 +2974,14 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param help_group: Name of a help section to list this option under,
++        instead of the default "Options" section. Options sharing a name are
++        listed together.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6
++        Added the ``help_group`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2979,6 +3027,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    help_group: str | None
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3048,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3103,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.help_group = help_group
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)

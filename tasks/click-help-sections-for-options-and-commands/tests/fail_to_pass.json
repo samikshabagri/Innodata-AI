@@ -1,0 +1,14 @@
+[
+ "tests/test_feature_help_sections_for_options_and_commands.py::test_attributes",
+ "tests/test_feature_help_sections_for_options_and_commands.py::test_command_sections_first_use_follows_list_commands",
+ "tests/test_feature_help_sections_for_options_and_commands.py::test_commands_section_omitted_when_all_grouped",
+ "tests/test_feature_help_sections_for_options_and_commands.py::test_deprecated_command_label_kept_in_section",
+ "tests/test_feature_help_sections_for_options_and_commands.py::test_explicit_none_group_renders_as_before",
+ "tests/test_feature_help_sections_for_options_and_commands.py::test_group_full_render",
+ "tests/test_feature_help_sections_for_options_and_commands.py::test_group_order_only_affects_own_help",
+ "tests/test_feature_help_sections_for_options_and_commands.py::test_hidden_and_empty_sections",
+ "tests/test_feature_help_sections_for_options_and_commands.py::test_invocation_unaffected",
+ "tests/test_feature_help_sections_for_options_and_commands.py::test_option_groups_first_use_order",
+ "tests/test_feature_help_sections_for_options_and_commands.py::test_option_sections_ordered_explicitly",
+ "tests/test_feature_help_sections_for_options_and_commands.py::test_short_help_truncated_per_section"
+]

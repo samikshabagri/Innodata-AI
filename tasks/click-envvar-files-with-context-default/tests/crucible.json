@@ -1,0 +1,11 @@
+{
+ "feature_test_file": "test_feature_envvar_files_with_context_default.py",
+ "feature_test_dest": "tests/test_feature_envvar_files_with_context_default.py",
+ "pytest_args": [
+  "-p",
+  "no:cacheprovider",
+  "-q",
+  "tests"
+ ],
+ "timeout_sec": 900
+}

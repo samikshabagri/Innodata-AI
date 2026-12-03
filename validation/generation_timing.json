@@ -1,6 +1,7 @@
 {
- "prepare": 49.9,
- "analyse": 2.8,
- "ideate": 4.6,
- "select": 1337.3
+ "prepare": 2.3,
+ "analyse": 4.3,
+ "ideate": 6.5,
+ "select": 0.0,
+ "harden": 1.2
 }

@@ -10,10 +10,18 @@
   },
   {
    "stage": "specified + implemented + tested",
-   "count": 5
+   "count": 10
   },
   {
    "stage": "passed validation (fail/pass, mutation, anti-cheat, alignment)",
+   "count": 10
+  },
+  {
+   "stage": "hardening variants of always-solved tasks",
+   "count": 5
+  },
+  {
+   "stage": "hardened variants validated (replace originals)",
    "count": 5
   },
   {
@@ -109,6 +117,41 @@
    "category": "completion_testing",
    "stage": "ideate",
    "reason": "novelty: already exists upstream (terminal_width)"
+  },
+  {
+   "id": "param_type-01",
+   "slug": "duration-param-type",
+   "category": "param_type",
+   "stage": "harden",
+   "reason": "hardened: replaced by click-duration-type-with-iso-and-formatting"
+  },
+  {
+   "id": "help_formatting-01",
+   "slug": "option-help-groups",
+   "category": "help_formatting",
+   "stage": "harden",
+   "reason": "hardened: replaced by click-help-sections-for-options-and-commands"
+  },
+  {
+   "id": "option_interactions-01",
+   "slug": "option-conflicts-and-dependencies",
+   "category": "option_interactions",
+   "stage": "harden",
+   "reason": "hardened: replaced by click-option-constraints-with-required-when"
+  },
+  {
+   "id": "env_defaults-01",
+   "slug": "envvar-file-indirection",
+   "category": "env_defaults",
+   "stage": "harden",
+   "reason": "hardened: replaced by click-envvar-files-with-context-default"
+  },
+  {
+   "id": "completion_testing-02",
+   "slug": "completion-skip-deprecated",
+   "category": "completion_testing",
+   "stage": "harden",
+   "reason": "hardened: replaced by click-deprecated-choices-and-completion"
   }
  ],
  "accepted_not_needed": [

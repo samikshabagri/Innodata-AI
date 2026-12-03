@@ -148,3 +148,11 @@ def test_committed_tasks_are_well_formed():
         meta = tomllib.loads((d / "task.toml").read_text())["metadata"]
         assert len(meta["base_commit"]) == 40
         assert all(not f.startswith("tests/") for f in meta["solution_files"])
+
+
+def test_semantic_key_ignores_docstrings_and_quote_style():
+    a = 'def f():\n    """Doc."""\n    return ", ".join(x)\n'
+    b = "def f():\n    return ', '.join(x)\n"
+    c = "def f():\n    return '; '.join(x)\n"
+    assert mutate.semantic_key(a) == mutate.semantic_key(b)
+    assert mutate.semantic_key(a) != mutate.semantic_key(c)

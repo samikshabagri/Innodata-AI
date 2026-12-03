@@ -326,67 +326,91 @@ class Candidate:
             raise PendingResponse(STAGE, "; ".join(str(p) for p in pending))
 
         max_attempts = int(cfg.gen["max_repair_attempts"]) + 1
-        status, reason = "rejected", "validation: no attempt succeeded"
         feat: list[str] = []
         patch = ""
         mut: dict[str, Any] = {}
         tests_dir = self.dir / "tests"
         local: dict[str, Any] = {}
-        for attempt in range(1, max_attempts + 1):
-            t0 = time.time()
-            rec: dict[str, Any] = {"attempt": attempt}
-            try:
-                patch = author.build_patch(cfg, self.dir / "repo", edits)
-                feat, problems = self.check_gold_clean(patch, tests)
-            except StageError as exc:
-                problems = [str(exc)]
-            self._timed("validate_docker", t0)
-            if not problems:
-                assemble_tests_dir(cfg, tests_dir, tests, self.dest, feat, self.p2p)
+        while True:
+            status, reason = "rejected", "validation: no attempt succeeded"
+            for attempt in range(len(self.attempts) + 1, max_attempts + 1):
                 t0 = time.time()
-                nop = run_grader(self.image, tests_dir, None, self.dir / "grader_nop")
-                oracle = run_grader(self.image, tests_dir, patch, self.dir / "grader_oracle")
-                local = {"nop_reward": nop["reward"], "oracle_reward": oracle["reward"],
-                         "nop_wall_sec": nop["wall_sec"], "oracle_wall_sec": oracle["wall_sec"]}
-                if nop["reward"] != 0.0 or oracle["reward"] != 1.0:
-                    problems.append(f"local grader: nop={nop['reward']} oracle={oracle['reward']}")
-                self._timed("grader", t0)
-            if not problems:
+                rec: dict[str, Any] = {"attempt": attempt}
+                try:
+                    patch = author.build_patch(cfg, self.dir / "repo", edits)
+                    feat, problems = self.check_gold_clean(patch, tests)
+                except StageError as exc:
+                    problems = [str(exc)]
+                self._timed("validate_docker", t0)
+                if not problems:
+                    assemble_tests_dir(cfg, tests_dir, tests, self.dest, feat, self.p2p)
+                    t0 = time.time()
+                    nop = run_grader(self.image, tests_dir, None, self.dir / "grader_nop")
+                    oracle = run_grader(self.image, tests_dir, patch, self.dir / "grader_oracle")
+                    local = {"nop_reward": nop["reward"], "oracle_reward": oracle["reward"],
+                             "nop_wall_sec": nop["wall_sec"], "oracle_wall_sec": oracle["wall_sec"]}
+                    if nop["reward"] != 0.0 or oracle["reward"] != 1.0:
+                        problems.append(f"local grader: nop={nop['reward']} oracle={oracle['reward']}")
+                    self._timed("grader", t0)
+                if not problems:
+                    t0 = time.time()
+                    mut = self.mutation(patch, tests_dir)
+                    self._timed("mutation", t0)
+                    rec["kill_rate"] = mut["kill_rate"]
+                    if mut["kill_rate"] < float(cfg.gen["min_kill_rate"]):
+                        survivors = [m for m in mut["mutants"] if not m["killed"]]
+                        problems.append(
+                            f"mutation kill rate {mut['kill_rate']} < {cfg.gen['min_kill_rate']}; the tests do "
+                            "not detect these broken implementations (strengthen the tests, only with "
+                            "behaviour stated in the request):\n" + json.dumps(survivors, indent=1))
+                rec["problems"] = [p[:3000] for p in problems]
+                self.attempts.append(rec)
+                log.event(STAGE, f"{idea['id']} attempt {attempt}", ok=not problems, n_problems=len(problems))
+                if not problems:
+                    status, reason = "validated", None
+                    break
+                if attempt == max_attempts:
+                    reason = "validation: " + problems[0][:200]
+                    break
                 t0 = time.time()
-                mut = self.mutation(patch, tests_dir)
-                self._timed("mutation", t0)
-                rec["kill_rate"] = mut["kill_rate"]
-                if mut["kill_rate"] < float(cfg.gen["min_kill_rate"]):
-                    survivors = [m for m in mut["mutants"] if not m["killed"]]
-                    problems.append(
-                        f"mutation kill rate {mut['kill_rate']} < {cfg.gen['min_kill_rate']}; the tests do "
-                        "not detect these broken implementations (strengthen the tests, only with "
-                        "behaviour stated in the request):\n" + json.dumps(survivors, indent=1))
-            rec["problems"] = [p[:3000] for p in problems]
+                new_edits, new_tests, why = author.repair(llm, idea, instruction, patch, tests, "\n\n".join(problems))
+                self._timed("repair", t0)
+                rec["repair_diagnosis"] = why
+                rec["repaired"] = [x for x, v in (("implementation", new_edits), ("tests", new_tests)) if v]
+                edits = new_edits or edits
+                tests = new_tests or tests
+
+            cand: dict[str, Any] = {
+                "id": idea["id"], "task_id": f"click-{idea['slug']}", "idea": idea, "status": status,
+                "reject_reason": reason, "instruction": instruction, "patch": patch, "tests": tests,
+                "test_dest": self.dest, "f2p": feat, "p2p": self.p2p, "attempts": self.attempts,
+                "local_grader": local, "mutation": mut,
+            }
+            if status == "validated":
+                self._post_checks(cand, tests_dir)
+            # An alignment failure is fed back into the repair loop (the feature
+            # request stays authoritative) while the attempt budget lasts.
+            align_failed = cand["status"] == "rejected" and (cand["reject_reason"] or "").startswith("alignment")
+            if not align_failed or len(self.attempts) >= max_attempts:
+                break
+            review = cand["alignment"]
+            failure = (
+                "The spec-test alignment reviewer rejected the task. The feature request is "
+                "authoritative and will not change; make the tests and/or the implementation "
+                "match it exactly.\nUnstated assertions: "
+                + json.dumps(review.get("unstated_assertions") or [])
+                + "\nAmbiguities: " + json.dumps(review.get("ambiguities") or [])
+            )
+            rec = {"attempt": len(self.attempts) + 1, "problems": [failure[:3000]]}
             self.attempts.append(rec)
-            log.event(STAGE, f"{idea['id']} attempt {attempt}", ok=not problems, n_problems=len(problems))
-            if not problems:
-                status, reason = "validated", None
-                break
-            if attempt == max_attempts:
-                reason = "validation: " + problems[0][:200]
-                break
+            log.event(STAGE, f"{idea['id']} alignment failed; repairing", attempt=rec["attempt"])
             t0 = time.time()
-            new_edits, new_tests, why = author.repair(llm, idea, instruction, patch, tests, "\n\n".join(problems))
+            new_edits, new_tests, why = author.repair(llm, idea, instruction, patch, tests, failure)
             self._timed("repair", t0)
             rec["repair_diagnosis"] = why
             rec["repaired"] = [x for x, v in (("implementation", new_edits), ("tests", new_tests)) if v]
             edits = new_edits or edits
             tests = new_tests or tests
-
-        cand: dict[str, Any] = {
-            "id": idea["id"], "task_id": f"click-{idea['slug']}", "idea": idea, "status": status,
-            "reject_reason": reason, "instruction": instruction, "patch": patch, "tests": tests,
-            "test_dest": self.dest, "f2p": feat, "p2p": self.p2p, "attempts": self.attempts,
-            "local_grader": local, "mutation": mut,
-        }
-        if status == "validated":
-            self._post_checks(cand, tests_dir)
         cand["timing_sec"] = self.timing
         cand["llm_usage"] = [u for u in llm.usage if u.get("candidate") == idea["id"]]
         (self.dir / "candidate.json").write_text(json.dumps(cand, indent=1), encoding="utf-8", newline="\n")

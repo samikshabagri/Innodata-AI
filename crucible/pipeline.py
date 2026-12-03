@@ -91,21 +91,26 @@ def funnel(cfg: Config, ideas: dict[str, Any], sel: dict[str, Any]) -> dict[str,
     all_ideas = ideas["ideas"]
     novel = [i for i in all_ideas if i["status"] == "accepted"]
     attempted = sel["results"]
-    validated = [r for r in attempted.values() if r["status"] == "validated" or
+    validated = [r for r in attempted.values() if r["status"] in ("validated", "superseded") or
                  (r.get("reject_reason") or "").startswith("diversity")]
+    hardened = [r for r in attempted.values() if r["idea"].get("hardens")]
     final = [c["id"] for c in sel["chosen"].values()]
     stages = [
         {"stage": "ideas proposed", "count": len(all_ideas)},
         {"stage": "passed gates (novelty, scope, bug-fix, network, deprecated)", "count": len(novel)},
         {"stage": "specified + implemented + tested", "count": len(attempted)},
         {"stage": "passed validation (fail/pass, mutation, anti-cheat, alignment)", "count": len(validated)},
+        {"stage": "hardening variants of always-solved tasks", "count": len(hardened)},
+        {"stage": "hardened variants validated (replace originals)",
+         "count": sum(r["status"] == "validated" for r in hardened)},
         {"stage": "passed diversity", "count": len(final)},
         {"stage": "final tasks", "count": len(final)},
     ]
     rejects = [{"id": i["id"], "slug": i["slug"], "category": i["category"], "stage": "ideate",
                 "reason": i["reject_reason"]} for i in all_ideas if i["status"] == "rejected"]
     rejects += [{"id": r["id"], "slug": r["idea"]["slug"], "category": r["idea"]["category"],
-                 "stage": "validate" if not (r.get("reject_reason") or "").startswith("diversity") else "diversity",
+                 "stage": ("harden" if r["status"] == "superseded" else
+                           "diversity" if (r.get("reject_reason") or "").startswith("diversity") else "validate"),
                  "reason": r["reject_reason"]} for r in attempted.values() if r["status"] != "validated"]
     not_reached = [i["id"] for i in novel if i["id"] not in attempted]
     return {"stages": stages, "rejected": rejects, "accepted_not_needed": not_reached}
