@@ -57,7 +57,7 @@ Accepted by the gates but not needed (lower ranked backups): param_type-02, para
 - Reference solution: 133 changed lines in src/click/core.py, src/click/types.py
 - Tests: 27 fail-to-pass, 2434 pass-to-pass
 - Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 107.6s / oracle [155.9, 83.0, 80.9]s
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 80.6s / oracle [65.9, 67.9, 67.5]s
 
 | Mutant | Operator | Location | Change | Reward | Killed |
 |---|---|---|---|---|---|
@@ -97,7 +97,7 @@ Scorecard: spec_clarity 9, realism 8, test_strength 9.2, diversity_distance 8.5,
 - Reference solution: 244 changed lines in src/click/__init__.py, src/click/core.py, src/click/types.py
 - Tests: 104 fail-to-pass, 2434 pass-to-pass
 - Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 108.3s / oracle [82.3, 95.1, 93.2]s
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 80.6s / oracle [65.5, 69.4, 69.6]s
 
 | Mutant | Operator | Location | Change | Reward | Killed |
 |---|---|---|---|---|---|
@@ -139,7 +139,7 @@ Scorecard: spec_clarity 9, realism 7, test_strength 10.0, diversity_distance 9.0
 - Reference solution: 114 changed lines in src/click/core.py
 - Tests: 30 fail-to-pass, 2434 pass-to-pass
 - Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 111.3s / oracle [90.8, 84.3, 85.0]s
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 81.8s / oracle [68.2, 70.4, 71.2]s
 
 | Mutant | Operator | Location | Change | Reward | Killed |
 |---|---|---|---|---|---|
@@ -179,7 +179,7 @@ Scorecard: spec_clarity 9, realism 8, test_strength 9.2, diversity_distance 8.5,
 - Reference solution: 75 changed lines in src/click/core.py
 - Tests: 12 fail-to-pass, 2434 pass-to-pass
 - Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 155.5s / oracle [84.3, 95.9, 95.4]s
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 66.6s / oracle [69.9, 82.1, 82.8]s
 
 | Mutant | Operator | Location | Change | Reward | Killed |
 |---|---|---|---|---|---|
@@ -219,7 +219,7 @@ Scorecard: spec_clarity 9, realism 8, test_strength 10.0, diversity_distance 8.5
 - Reference solution: 95 changed lines in src/click/core.py
 - Tests: 30 fail-to-pass, 2434 pass-to-pass
 - Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 159.4s / oracle [94.6, 88.6, 89.2]s
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 70.1s / oracle [81.5, 89.6, 89.2]s
 
 | Mutant | Operator | Location | Change | Reward | Killed |
 |---|---|---|---|---|---|
@@ -320,5 +320,6 @@ pipeline code and the outputs were regenerated; no generated task was edited by 
 | 15 | operator / Windows | Running a replay regeneration while calibration was grading agent attempts through Harbor: `emit_tasks` deleted a task directory that a Harbor trial was reading (Windows file lock), giving one null reward. The replay itself completed every validation step with no cache misses. | Task restored from git; that task's calibration re-run from scratch. Rule recorded in README: never regenerate `tasks/` while `harbor`/`calibrate` is running. |
 | 16 | make / environment | Running `make all` exactly as a judge would failed: the Makefile picked `.venv/bin/python` because `$(OS)` is not set under Git-Bash/MSYS make; and the local venv had become corrupt (compiled wheels for a different Python), which `crucible doctor` caught (`anthropic` import failed). | Makefile now detects whichever venv layout exists; venv rebuilt on Python 3.12 from `requirements.txt`. `make all` then passed and `make reproducible` showed no diff. |
 | 17 | harbor (demo run) | One manual `harbor run ... -a nop` hit `EnvironmentStartTimeoutError` (Docker did not start the container within Harbor's 20-minute limit while the machine was idle for hours). A null reward caused by the host, not the task. | Re-running immediately gave reward 0.0 with no exceptions (56 s). Documented in the README troubleshooting section: on an environment-start timeout, restart Docker Desktop and re-run. |
+| 18 | report | After a warm-cache `make all`, the dashboard showed "$0.06 per validated task": candidates served from the local build cache made no LLM calls, so `llm_usage.json` and stage timings were overwritten with the short run's numbers. | Usage is now rebuilt from each candidate's own recorded usage (deduplicated by prompt key) and warm-cache runs keep the full-run stage timings; cold and warm runs report the same 68 calls / ≈ $5.39. |
 
 

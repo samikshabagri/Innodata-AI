@@ -40,11 +40,11 @@
     ],
     "oracle_identical": true,
     "passed": true,
-    "nop_wall_sec": 107.6,
+    "nop_wall_sec": 80.6,
     "oracle_wall_sec": [
-     155.9,
-     83.0,
-     80.9
+     65.9,
+     67.9,
+     67.5
     ],
     "exceptions": [],
     "commands": [
@@ -518,11 +518,11 @@
     ],
     "oracle_identical": true,
     "passed": true,
-    "nop_wall_sec": 108.3,
+    "nop_wall_sec": 80.6,
     "oracle_wall_sec": [
-     82.3,
-     95.1,
-     93.2
+     65.5,
+     69.4,
+     69.6
     ],
     "exceptions": [],
     "commands": [
@@ -1007,11 +1007,11 @@
     ],
     "oracle_identical": true,
     "passed": true,
-    "nop_wall_sec": 111.3,
+    "nop_wall_sec": 81.8,
     "oracle_wall_sec": [
-     90.8,
-     84.3,
-     85.0
+     68.2,
+     70.4,
+     71.2
     ],
     "exceptions": [],
     "commands": [
@@ -1515,11 +1515,11 @@
     ],
     "oracle_identical": true,
     "passed": true,
-    "nop_wall_sec": 155.5,
+    "nop_wall_sec": 66.6,
     "oracle_wall_sec": [
-     84.3,
-     95.9,
-     95.4
+     69.9,
+     82.1,
+     82.8
     ],
     "exceptions": [],
     "commands": [
@@ -1918,10 +1918,10 @@
     ],
     "oracle_identical": true,
     "passed": true,
-    "nop_wall_sec": 159.4,
+    "nop_wall_sec": 70.1,
     "oracle_wall_sec": [
-     94.6,
-     88.6,
+     81.5,
+     89.6,
      89.2
     ],
     "exceptions": [],

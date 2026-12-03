@@ -1,8 +1,8 @@
 {
-    "id": "eae54c6f-feb8-4e9f-8322-dcdded4aa381",
+    "id": "f6b0433a-ab28-4252-98ae-e6c453e2ecf7",
     "task_name": "crucible/click-envvar-files-with-context-default",
-    "trial_name": "click-envvar-files-with-context__FbxuDey",
-    "trial_uri": "file:///C:/Users/lenovo/Desktop/innodata/jobs/click-envvar-files-with-context-default/oracle-1/click-envvar-files-with-context__FbxuDey",
+    "trial_name": "click-envvar-files-with-context__8HHaZH7",
+    "trial_uri": "file:///C:/Users/lenovo/Desktop/innodata/jobs/click-envvar-files-with-context-default/oracle-1/click-envvar-files-with-context__8HHaZH7",
     "task_id": {
         "path": "C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-envvar-files-with-context-default"
     },
@@ -19,7 +19,7 @@
             "download_dir": null,
             "source": null
         },
-        "trial_name": "click-envvar-files-with-context__FbxuDey",
+        "trial_name": "click-envvar-files-with-context__8HHaZH7",
         "trials_dir": "C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-envvar-files-with-context-default\\oracle-1",
         "install_only": false,
         "timeout_multiplier": 1.0,
@@ -74,7 +74,7 @@
         "artifacts": [],
         "extra_instruction_paths": [],
         "extra_instructions": [],
-        "job_id": "39b420c0-69ef-4165-b960-2e782e833306",
+        "job_id": "4d3320c7-3ee2-4d92-937a-881af2cfed50",
         "source_trial": null
     },
     "agent_info": {
@@ -98,23 +98,23 @@
     },
     "verifier_environment_mode": "separate",
     "exception_info": null,
-    "started_at": "2026-12-03T09:10:12.001304Z",
-    "finished_at": "2026-12-03T09:11:21.870666Z",
+    "started_at": "2026-12-03T19:29:01.636700Z",
+    "finished_at": "2026-12-03T19:29:56.415224Z",
     "environment_setup": {
-        "started_at": "2026-12-03T09:10:12.576527Z",
-        "finished_at": "2026-12-03T09:10:21.890995Z"
+        "started_at": "2026-12-03T19:29:02.122347Z",
+        "finished_at": "2026-12-03T19:29:11.636251Z"
     },
     "agent_setup": {
-        "started_at": "2026-12-03T09:10:21.890995Z",
-        "finished_at": "2026-12-03T09:10:21.890995Z"
+        "started_at": "2026-12-03T19:29:11.636251Z",
+        "finished_at": "2026-12-03T19:29:11.636251Z"
     },
     "agent_execution": {
-        "started_at": "2026-12-03T09:10:21.891540Z",
-        "finished_at": "2026-12-03T09:10:24.912437Z"
+        "started_at": "2026-12-03T19:29:11.636251Z",
+        "finished_at": "2026-12-03T19:29:13.576252Z"
     },
     "verifier": {
-        "started_at": "2026-12-03T09:10:33.872682Z",
-        "finished_at": "2026-12-03T09:11:21.870666Z"
+        "started_at": "2026-12-03T19:29:20.726014Z",
+        "finished_at": "2026-12-03T19:29:56.415224Z"
     },
     "step_results": null
 }

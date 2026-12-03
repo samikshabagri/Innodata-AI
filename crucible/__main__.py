@@ -20,12 +20,6 @@ from .llm import PendingResponse, make_client
 from .log import StageError
 
 
-def _load(path: Path) -> dict:
-    if not path.exists():
-        raise StageError("cli", f"{path} not found", hint="run the earlier stages first (python -m crucible all)")
-    return json.loads(path.read_text(encoding="utf-8"))
-
-
 def cmd_generate(cfg, llm, force: bool) -> None:
     from . import pipeline
     from .stages import analyse, ideate, prepare

@@ -1,4 +1,4 @@
-  1/1 Mean: 1.000 ---------------------------------------- 0:01:06 0:00:00
+  1/1 Mean: 1.000 ---------------------------------------- 0:01:04 0:00:00
 
 adhoc • oracle
 ┌────────┬────────────┬───────┐
@@ -14,7 +14,7 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 1m 6s
+Total runtime: 1m 4s
 Results written to 
 C:\Users\lenovo\Desktop\innodata\jobs\click-option-constraints-with-required-wh
 en\oracle-2\result.json
@@ -25,4 +25,3 @@ Share results by running `harbor upload
 C:\Users\lenovo\Desktop\innodata\jobs\click-option-constraints-with-required-wh
 en\oracle-2`
 
-14:45:59 - LiteLLM:WARNING: get_model_cost_map.py:448 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: upstream request timed out: deadline has elapsed. Falling back to local backup.
