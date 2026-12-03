@@ -467,11 +467,11 @@
    "difficulty": "easy (always solved)",
    "best_agent_solve_rate": 1.0,
    "cost": {
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "usd": 0,
+    "input_tokens": 110110,
+    "output_tokens": 9023,
+    "usd": 0.6209,
     "minutes": 0.4,
-    "usage_estimated": false
+    "usage_estimated": true
    },
    "scorecard": {
     "scores": {
@@ -480,9 +480,9 @@
      "test_strength": 9.2,
      "diversity_distance": 8.5,
      "difficulty": 5.0,
-     "cost": 10
+     "cost": 8.8
     },
-    "overall": 8.3,
+    "overall": 8.1,
     "judge": {
      "spec_clarity": {
       "score": 9,
@@ -958,11 +958,11 @@
    "difficulty": "medium",
    "best_agent_solve_rate": 0.667,
    "cost": {
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "usd": 0,
+    "input_tokens": 123031,
+    "output_tokens": 12959,
+    "usd": 0.7513,
     "minutes": 1.4,
-    "usage_estimated": false
+    "usage_estimated": true
    },
    "scorecard": {
     "scores": {
@@ -971,9 +971,9 @@
      "test_strength": 10.0,
      "diversity_distance": 9.0,
      "difficulty": 10.0,
-     "cost": 10
+     "cost": 8.5
     },
-    "overall": 9.2,
+    "overall": 8.9,
     "judge": {
      "spec_clarity": {
       "score": 9,
@@ -1466,11 +1466,11 @@
    "difficulty": "easy (always solved)",
    "best_agent_solve_rate": 1.0,
    "cost": {
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "usd": 0,
+    "input_tokens": 87046,
+    "output_tokens": 9053,
+    "usd": 0.5292,
     "minutes": 0.7,
-    "usage_estimated": false
+    "usage_estimated": true
    },
    "scorecard": {
     "scores": {
@@ -1479,9 +1479,9 @@
      "test_strength": 9.2,
      "diversity_distance": 8.5,
      "difficulty": 5.0,
-     "cost": 10
+     "cost": 8.9
     },
-    "overall": 8.3,
+    "overall": 8.1,
     "judge": {
      "spec_clarity": {
       "score": 9,
@@ -1869,11 +1869,11 @@
    "difficulty": "easy (always solved)",
    "best_agent_solve_rate": 1.0,
    "cost": {
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "usd": 0,
+    "input_tokens": 85297,
+    "output_tokens": 6087,
+    "usd": 0.4629,
     "minutes": 0.4,
-    "usage_estimated": false
+    "usage_estimated": true
    },
    "scorecard": {
     "scores": {
@@ -1882,9 +1882,9 @@
      "test_strength": 10.0,
      "diversity_distance": 8.5,
      "difficulty": 5.0,
-     "cost": 10
+     "cost": 9.1
     },
-    "overall": 8.4,
+    "overall": 8.3,
     "judge": {
      "spec_clarity": {
       "score": 9,
@@ -2352,11 +2352,11 @@
    "difficulty": "easy (always solved)",
    "best_agent_solve_rate": 1.0,
    "cost": {
-    "input_tokens": 0,
-    "output_tokens": 0,
-    "usd": 0,
+    "input_tokens": 87458,
+    "output_tokens": 8488,
+    "usd": 0.5196,
     "minutes": 0.4,
-    "usage_estimated": false
+    "usage_estimated": true
    },
    "scorecard": {
     "scores": {
@@ -2365,9 +2365,9 @@
      "test_strength": 9.2,
      "diversity_distance": 8.5,
      "difficulty": 5.0,
-     "cost": 10
+     "cost": 9.0
     },
-    "overall": 8.1,
+    "overall": 8.0,
     "judge": {
      "spec_clarity": {
       "score": 9,
@@ -2796,18 +2796,18 @@
  "harbor_all_passed": true,
  "harbor_version": "0.25.0",
  "cost_totals": {
-  "input_tokens": 45404,
-  "output_tokens": 6761,
-  "usd": 0.3168,
-  "llm_calls": 12,
+  "input_tokens": 925790,
+  "output_tokens": 84510,
+  "usd": 5.3933,
+  "llm_calls": 68,
   "generation_wall_sec": {
-   "prepare": 3.3,
-   "analyse": 7.0,
-   "ideate": 10.2,
-   "select": 0.0,
-   "harden": 2.1
+   "prepare": 58.5,
+   "analyse": 7.3,
+   "ideate": 11.4,
+   "select": 1056.9,
+   "harden": 1145.4
   },
-  "usd_per_validated_task": 0.0634,
+  "usd_per_validated_task": 1.0787,
   "validated_tasks_harbor": 5,
   "note": "Token counts for session-authored responses are estimated (chars/4) and priced at claude-opus-5-5 list price."
  }

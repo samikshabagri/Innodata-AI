@@ -6,9 +6,9 @@
   "test_strength": 9.2,
   "diversity_distance": 8.5,
   "difficulty": 5.0,
-  "cost": 10
+  "cost": 9.0
  },
- "overall": 8.1,
+ "overall": 8.0,
  "judge": {
   "spec_clarity": {
    "score": 9,
@@ -21,11 +21,11 @@
   "suggested_improvement": "Mention interaction with feature-switch options sharing a name."
  },
  "cost": {
-  "input_tokens": 0,
-  "output_tokens": 0,
-  "usd": 0,
+  "input_tokens": 87458,
+  "output_tokens": 8488,
+  "usd": 0.5196,
   "minutes": 0.4,
-  "usage_estimated": false
+  "usage_estimated": true
  },
  "difficulty": "easy (always solved)"
 }

@@ -454,6 +454,7 @@ def validate_idea(cfg: Config, llm: LLMClient, idea: dict[str, Any], baseline: d
     if cached.exists():
         data = json.loads(cached.read_text())
         log.event(STAGE, f"{idea['id']} cached ({data['status']})")
+        data["from_cache"] = True
         return data
     llm.context = idea["id"]
     try:

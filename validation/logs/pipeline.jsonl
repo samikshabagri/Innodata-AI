@@ -1636,3 +1636,61 @@
 {"ts": 1796297011.994, "level": "info", "stage": "generate", "msg": "5 tasks written to tasks/", "tasks": "click-duration-type-with-iso-and-formatting,click-help-sections-for-options-and-commands,click-option-constraints-with-required-when,click-envvar-files-with-context-default,click-deprecated-choices-and-completion"}
 {"ts": 1796297012.703, "level": "info", "stage": "cli", "msg": "command=report", "mode": "replay", "model": "claude-opus-5-5"}
 {"ts": 1796297013.55, "level": "info", "stage": "report", "msg": "report written", "tasks": 5}
+{"ts": 1796313879.004, "level": "info", "stage": "cli", "msg": "command=generate", "mode": "replay", "model": "claude-opus-5-5"}
+{"ts": 1796313880.367, "level": "info", "stage": "prepare", "msg": "base commit verified", "tag": "8.5.1", "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"}
+{"ts": 1796313880.473, "level": "info", "stage": "prepare", "msg": "baseline cached", "passing": 2434}
+{"ts": 1796313883.041, "level": "info", "stage": "analyse", "msg": "repo map written", "modules": 17, "exports": 65}
+{"ts": 1796313883.334, "level": "info", "stage": "ideate", "msg": "param_type-01 duration-param-type: accepted"}
+{"ts": 1796313883.461, "level": "info", "stage": "ideate", "msg": "param_type-02 byte-size-param-type: accepted"}
+{"ts": 1796313883.588, "level": "info", "stage": "ideate", "msg": "param_type-03 intrange-clamp: novelty: already exists upstream (clamp)"}
+{"ts": 1796313883.588, "level": "info", "stage": "ideate", "msg": "param_type-04 url-param-type: network: feature or tests would need network access"}
+{"ts": 1796313883.712, "level": "info", "stage": "ideate", "msg": "param_type-05 path-allowed-suffixes: novelty: already exists upstream (suffixes)"}
+{"ts": 1796313883.847, "level": "info", "stage": "ideate", "msg": "param_type-06 regex-pattern-type: accepted"}
+{"ts": 1796313883.964, "level": "info", "stage": "ideate", "msg": "help_formatting-01 option-help-groups: accepted"}
+{"ts": 1796313884.089, "level": "info", "stage": "ideate", "msg": "help_formatting-02 commands-definition-order: accepted"}
+{"ts": 1796313884.209, "level": "info", "stage": "ideate", "msg": "help_formatting-03 sort-options-alphabetically: accepted"}
+{"ts": 1796313884.33, "level": "info", "stage": "ideate", "msg": "help_formatting-04 context-show-default: novelty: already exists upstream (show_default)"}
+{"ts": 1796313884.456, "level": "info", "stage": "ideate", "msg": "help_formatting-05 help-content-width-setting: novelty: already exists upstream (max_content_width)"}
+{"ts": 1796313884.583, "level": "info", "stage": "ideate", "msg": "help_formatting-06 examples-help-section: novelty: already exists upstream (examples)"}
+{"ts": 1796313884.807, "level": "info", "stage": "ideate", "msg": "option_interactions-01 option-conflicts-and-dependencies: accepted"}
+{"ts": 1796313884.934, "level": "info", "stage": "ideate", "msg": "option_interactions-02 mutually-exclusive-decorator: accepted"}
+{"ts": 1796313885.172, "level": "info", "stage": "ideate", "msg": "option_interactions-03 multiple-occurrence-limits: accepted"}
+{"ts": 1796313885.301, "level": "info", "stage": "ideate", "msg": "option_interactions-04 required-if-option: accepted"}
+{"ts": 1796313885.442, "level": "info", "stage": "ideate", "msg": "option_interactions-05 deprecated-option-replacement: novelty: already exists upstream (deprecated)"}
+{"ts": 1796313885.562, "level": "info", "stage": "ideate", "msg": "option_interactions-06 count-option-maximum: accepted"}
+{"ts": 1796313885.685, "level": "info", "stage": "ideate", "msg": "env_defaults-01 envvar-file-indirection: accepted"}
+{"ts": 1796313885.811, "level": "info", "stage": "ideate", "msg": "env_defaults-02 default-map-dashed-keys: accepted"}
+{"ts": 1796313885.944, "level": "info", "stage": "ideate", "msg": "env_defaults-03 argument-auto-envvar: novelty: already exists upstream (allow_from_autoenv)"}
+{"ts": 1796313886.082, "level": "info", "stage": "ideate", "msg": "env_defaults-04 flag-envvar-yes-no: novelty: already exists upstream (str_to_bool)"}
+{"ts": 1796313886.208, "level": "info", "stage": "ideate", "msg": "env_defaults-05 default-factory-with-context: accepted"}
+{"ts": 1796313886.333, "level": "info", "stage": "ideate", "msg": "env_defaults-06 report-parameter-source: novelty: already exists upstream (get_parameter_source)"}
+{"ts": 1796313886.334, "level": "info", "stage": "ideate", "msg": "completion_testing-01 isolated-filesystem-seed-files: deprecated: builds on deprecated API ['isolated_filesystem']"}
+{"ts": 1796313886.466, "level": "info", "stage": "ideate", "msg": "completion_testing-02 completion-skip-deprecated: accepted"}
+{"ts": 1796313886.61, "level": "info", "stage": "ideate", "msg": "completion_testing-03 result-assert-exit-code: accepted"}
+{"ts": 1796313886.747, "level": "info", "stage": "ideate", "msg": "completion_testing-04 clirunner-terminal-width: novelty: already exists upstream (terminal_width)"}
+{"ts": 1796313886.886, "level": "info", "stage": "ideate", "msg": "completion_testing-05 choice-completion-help: accepted"}
+{"ts": 1796313887.032, "level": "info", "stage": "ideate", "msg": "completion_testing-06 result-output-lines: accepted"}
+{"ts": 1796313887.035, "level": "info", "stage": "ideate", "msg": "ideation done", "ideas": 30, "accepted": 18}
+{"ts": 1796313887.042, "level": "info", "stage": "validate", "msg": "param_type-01 cached (validated)"}
+{"ts": 1796313887.044, "level": "info", "stage": "validate", "msg": "help_formatting-01 cached (validated)"}
+{"ts": 1796313887.046, "level": "info", "stage": "validate", "msg": "option_interactions-01 cached (validated)"}
+{"ts": 1796313887.049, "level": "info", "stage": "validate", "msg": "env_defaults-01 cached (validated)"}
+{"ts": 1796313887.05, "level": "info", "stage": "validate", "msg": "completion_testing-02 cached (validated)"}
+{"ts": 1796313887.231, "level": "info", "stage": "validate", "msg": "param_type-hard cached (validated)"}
+{"ts": 1796313887.231, "level": "info", "stage": "harden", "msg": "click-duration-param-type: replaced by click-duration-type-with-iso-and-formatting"}
+{"ts": 1796313887.377, "level": "info", "stage": "validate", "msg": "help_formatting-hard cached (validated)"}
+{"ts": 1796313887.378, "level": "info", "stage": "harden", "msg": "click-option-help-groups: replaced by click-help-sections-for-options-and-commands"}
+{"ts": 1796313887.554, "level": "info", "stage": "validate", "msg": "option_interactions-hard cached (validated)"}
+{"ts": 1796313887.554, "level": "info", "stage": "harden", "msg": "click-option-conflicts-and-dependencies: replaced by click-option-constraints-with-required-when"}
+{"ts": 1796313887.702, "level": "info", "stage": "validate", "msg": "env_defaults-hard cached (validated)"}
+{"ts": 1796313887.703, "level": "info", "stage": "harden", "msg": "click-envvar-file-indirection: replaced by click-envvar-files-with-context-default"}
+{"ts": 1796313887.853, "level": "info", "stage": "validate", "msg": "completion_testing-hard cached (validated)"}
+{"ts": 1796313887.853, "level": "info", "stage": "harden", "msg": "click-completion-skip-deprecated: replaced by click-deprecated-choices-and-completion"}
+{"ts": 1796313887.877, "level": "info", "stage": "package", "msg": "task packaged", "task": "click-duration-type-with-iso-and-formatting", "f2p": 104, "lines": 244}
+{"ts": 1796313887.898, "level": "info", "stage": "package", "msg": "task packaged", "task": "click-help-sections-for-options-and-commands", "f2p": 12, "lines": 75}
+{"ts": 1796313887.919, "level": "info", "stage": "package", "msg": "task packaged", "task": "click-option-constraints-with-required-when", "f2p": 30, "lines": 95}
+{"ts": 1796313887.942, "level": "info", "stage": "package", "msg": "task packaged", "task": "click-envvar-files-with-context-default", "f2p": 30, "lines": 114}
+{"ts": 1796313887.963, "level": "info", "stage": "package", "msg": "task packaged", "task": "click-deprecated-choices-and-completion", "f2p": 27, "lines": 133}
+{"ts": 1796313887.974, "level": "info", "stage": "generate", "msg": "5 tasks written to tasks/", "tasks": "click-duration-type-with-iso-and-formatting,click-help-sections-for-options-and-commands,click-option-constraints-with-required-when,click-envvar-files-with-context-default,click-deprecated-choices-and-completion"}
+{"ts": 1796313888.247, "level": "info", "stage": "cli", "msg": "command=report", "mode": "replay", "model": "claude-opus-5-5"}
+{"ts": 1796313888.418, "level": "info", "stage": "report", "msg": "report written", "tasks": 5}

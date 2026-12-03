@@ -60,10 +60,26 @@ def cmd_generate(cfg, llm, force: bool) -> None:
     # that are not in ideas["ideas"], so filtering the idea list by id would drop them.
     pipeline.save(cfg, "novelty.json", {c["task_id"]: c["idea"].get("novelty_evidence", {})
                                         for c in sel["chosen"].values()})
-    cands = {r["id"]: {k: v for k, v in r.items() if k not in ("patch", "tests", "instruction", "p2p")}
+    cands = {r["id"]: {k: v for k, v in r.items() if k not in ("patch", "tests", "instruction", "p2p", "from_cache")}
              for r in sel["results"].values()}
     pipeline.save(cfg, "candidates.json", cands)
-    pipeline.save(cfg, "llm_usage.json", llm.usage)
+    # LLM usage and wall time must not depend on whether candidates came from the local
+    # build cache: candidate-level usage/timing is taken from each candidate's own record
+    # (written when it was actually generated), stage-level usage from this run.
+    usage = [u for u in llm.usage if not u.get("candidate")]
+    seen = {(u["stage"], u["key"]) for u in usage}
+    for r in sel["results"].values():
+        for u in r.get("llm_usage", []):
+            if (u["stage"], u["key"]) not in seen:
+                seen.add((u["stage"], u["key"]))
+                usage.append(u)
+    cached = sum(1 for r in sel["results"].values() if r.get("from_cache"))
+    if cached:
+        # Stage wall times of a warm-cache run are meaningless; keep the full-run record.
+        prev = cfg.paths.validation / "generation_timing.json"
+        if prev.exists():
+            t = json.loads(prev.read_text(encoding="utf-8"))
+    pipeline.save(cfg, "llm_usage.json", usage)
     pipeline.save(cfg, "generation_timing.json", t)
     log.event("generate", f"{len(ids)} tasks written to tasks/", tasks=",".join(ids))
     if len(ids) != len(cfg.categories):

@@ -46,7 +46,7 @@ Numbers come from `validation/results.json`; the dashboard screenshot is
     (honest finding, next step: more hardening rounds).
 
 11. **Repeatability and cost** — `make all` in replay mode, no API key; byte-identical
-    `tasks/` (`make reproducible`); pinned image + deps; ≈ $1.12 of LLM cost per validated task (≈ 38 min end-to-end); CI
+    `tasks/` (`make reproducible`); pinned image + deps; ≈ $1.08 of LLM cost per validated task (≈ 38 min end-to-end); CI
     runs replay + lint on every push.
 
 12. **Why it matters for Innodata / team** — high-quality, provably valid eval data at low
