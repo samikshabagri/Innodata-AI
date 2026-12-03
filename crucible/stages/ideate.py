@@ -85,8 +85,12 @@ def deprecated_names(cfg: Config) -> set[str]:
 def novelty_evidence(cfg: Config, terms: list[str]) -> dict[str, Any]:
     repo, src = cfg.paths.repo, cfg.repo["source_dir"]
     upstream = cfg.repo["upstream_ref"]
-    ev: dict[str, Any] = {"base_commit": cfg.base_commit, "upstream_ref": upstream,
-                          "upstream_commit": git(repo, "rev-parse", upstream).strip(), "terms": {}}
+    ev: dict[str, Any] = {
+        "base_commit": cfg.base_commit,
+        "upstream_ref": upstream,
+        "upstream_commit": git(repo, "rev-parse", upstream).strip(),
+        "terms": {},
+    }
     for term in terms:
         hits = {}
         for label, ref, paths in (
@@ -133,8 +137,13 @@ def main(cfg: Config, llm: LLMClient, repo_map: dict[str, Any]) -> dict[str, Any
     pending = []
     for cat in cfg.categories:
         prompt = PROMPT.format(
-            n=cfg.gen["ideas_per_category"], min_lines=cfg.gen["min_lines"], max_lines=cfg.gen["max_lines"],
-            cat_id=cat["id"], cat_title=cat["title"], cat_focus=cat["focus"], repo_map=rmap,
+            n=cfg.gen["ideas_per_category"],
+            min_lines=cfg.gen["min_lines"],
+            max_lines=cfg.gen["max_lines"],
+            cat_id=cat["id"],
+            cat_title=cat["title"],
+            cat_focus=cat["focus"],
+            repo_map=rmap,
         )
         try:
             res = llm.complete(STAGE, SYSTEM, prompt)

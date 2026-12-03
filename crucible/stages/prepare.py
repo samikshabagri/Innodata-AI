@@ -86,8 +86,11 @@ def baseline(cfg: Config, image: str, force: bool = False) -> dict[str, Any]:
     not_passing = {t: runs[0].get(t) for t in all_ids if t not in stable and t not in flaky}
     failing = {t: s for t, s in not_passing.items() if s in ("failed", "error", "collection-error")}
     if failing:
-        raise StageError(STAGE, f"{len(failing)} existing tests fail at base commit: {list(failing)[:5]}",
-                         hint="pick a release tag where the suite is green, or add missing system packages")
+        raise StageError(
+            STAGE,
+            f"{len(failing)} existing tests fail at base commit: {list(failing)[:5]}",
+            hint="pick a release tag where the suite is green, or add missing system packages",
+        )
     data = {
         "base_commit": cfg.base_commit,
         "tag": cfg.repo["tag"],
@@ -102,7 +105,9 @@ def baseline(cfg: Config, image: str, force: bool = False) -> dict[str, Any]:
     out.write_text(json.dumps(data, indent=1), encoding="utf-8", newline="\n")
     summary = {k: v for k, v in data.items() if k != "pass_to_pass"} | {"n_pass_to_pass": len(stable)}
     cfg.paths.validation.mkdir(parents=True, exist_ok=True)
-    (cfg.paths.validation / "baseline.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n")
+    (cfg.paths.validation / "baseline.json").write_text(
+        json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n"
+    )
     log.event(STAGE, "baseline recorded", pass_to_pass=len(stable), flaky=len(flaky))
     return data
 

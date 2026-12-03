@@ -56,15 +56,32 @@ def main(cfg: Config, tasks: list[str] | None) -> dict[str, Any]:
             meta = json.loads((agent_dir / "meta.json").read_text()) if (agent_dir / "meta.json").exists() else {}
             attempts = []
             for patch in sorted(agent_dir.glob("attempt-*.patch")):
-                res = run_one(cfg, td, "crucible.harbor_agents:PatchReplayAgent", f"{agent_dir.name}-{patch.stem}",
-                              jobs_root, ["--ak", f"patch={patch.resolve()}"])
-                attempts.append({"attempt": patch.stem, "reward": res["reward"], "exception": res["exception"],
-                                 "patch_lines": sum(1 for ln in patch.read_text().splitlines()
-                                                    if ln.startswith(("+", "-")) and not ln.startswith(("+++", "---")))})
+                res = run_one(
+                    cfg,
+                    td,
+                    "crucible.harbor_agents:PatchReplayAgent",
+                    f"{agent_dir.name}-{patch.stem}",
+                    jobs_root,
+                    ["--ak", f"patch={patch.resolve()}"],
+                )
+                attempts.append(
+                    {
+                        "attempt": patch.stem,
+                        "reward": res["reward"],
+                        "exception": res["exception"],
+                        "patch_lines": sum(
+                            1
+                            for ln in patch.read_text().splitlines()
+                            if ln.startswith(("+", "-")) and not ln.startswith(("+++", "---"))
+                        ),
+                    }
+                )
             if attempts:
                 solved = [a for a in attempts if a["reward"] == 1.0]
                 tsum["agents"][agent_dir.name] = {
-                    **meta, "attempts": attempts, "k": len(attempts),
+                    **meta,
+                    "attempts": attempts,
+                    "k": len(attempts),
                     "solve_rate": round(len(solved) / len(attempts), 3),
                     "mean_reward": round(sum(a["reward"] or 0 for a in attempts) / len(attempts), 3),
                 }
@@ -78,13 +95,16 @@ def main(cfg: Config, tasks: list[str] | None) -> dict[str, Any]:
                     rewards.append(r["reward"])
                 tsum["agents"][f"{agent}:{model}"] = {
                     "provenance": f"harbor built-in agent {agent} ({model}), live",
-                    "attempts": [{"attempt": i + 1, "reward": x} for i, x in enumerate(rewards)], "k": 3,
+                    "attempts": [{"attempt": i + 1, "reward": x} for i, x in enumerate(rewards)],
+                    "k": 3,
                     "solve_rate": round(sum(x == 1.0 for x in rewards) / 3, 3),
-                    "mean_reward": round(sum(x or 0 for x in rewards) / 3, 3)}
+                    "mean_reward": round(sum(x or 0 for x in rewards) / 3, 3),
+                }
         rates = [a["solve_rate"] for a in tsum["agents"].values()]
         all_attempts = [x for a in tsum["agents"].values() for x in a["attempts"]]
-        tsum["overall_solve_rate"] = (round(sum(x["reward"] == 1.0 for x in all_attempts) / len(all_attempts), 3)
-                                      if all_attempts else None)
+        tsum["overall_solve_rate"] = (
+            round(sum(x["reward"] == 1.0 for x in all_attempts) / len(all_attempts), 3) if all_attempts else None
+        )
         tsum["best_agent_solve_rate"] = max(rates) if rates else None
         tsum["difficulty"] = difficulty(tsum["overall_solve_rate"])
         log.event(STAGE, f"{td.name}: {tsum['difficulty']}", solve_rate=tsum["overall_solve_rate"])
@@ -116,10 +136,12 @@ def collect_attempts(cfg: Config, ws_root: Path) -> int:
         dest = cfg.paths.validation / "agent_runs" / task / agent
         dest.mkdir(parents=True, exist_ok=True)
         (dest / f"{attempt_dir.name}.patch").write_text(patch, encoding="utf-8", newline="\n")
-        meta = {**AGENT_META.get(agent, {"model": agent}),
-                "provenance": "blind attempt: the agent saw only ISSUE.md (= instruction.md) and a clean "
-                              "checkout at base_commit; no tests, no reference solution",
-                "graded_with": "harbor run -a crucible.harbor_agents:PatchReplayAgent"}
+        meta = {
+            **AGENT_META.get(agent, {"model": agent}),
+            "provenance": "blind attempt: the agent saw only ISSUE.md (= instruction.md) and a clean "
+            "checkout at base_commit; no tests, no reference solution",
+            "graded_with": "harbor run -a crucible.harbor_agents:PatchReplayAgent",
+        }
         (dest / "meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8", newline="\n")
         n += 1
     log.event(STAGE, f"collected {n} agent attempts from {ws_root}")

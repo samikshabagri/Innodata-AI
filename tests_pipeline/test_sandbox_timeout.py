@@ -14,6 +14,7 @@ def test_timeout_becomes_stage_error_not_traceback():
 def test_timeout_retries_then_fails(monkeypatch):
     calls = []
     import crucible.sandbox as sb
+
     real = sb.subprocess.run
     monkeypatch.setattr(sb.subprocess, "run", lambda *a, **k: (calls.append(a[0]), real(*a, **k))[1])
     with pytest.raises(StageError):

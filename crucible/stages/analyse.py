@@ -32,12 +32,14 @@ def map_module(src: str) -> dict[str, Any]:
     for node in tree.body:
         if isinstance(node, ast.ClassDef):
             methods = [_sig(m) for m in node.body if isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef))]
-            classes.append({
-                "name": node.name,
-                "bases": [ast.unparse(b) for b in node.bases],
-                "public_methods": [m for m in methods if not m.startswith("_") or m.startswith("__init__")],
-                "doc": (ast.get_docstring(node) or "").split("\n")[0][:160],
-            })
+            classes.append(
+                {
+                    "name": node.name,
+                    "bases": [ast.unparse(b) for b in node.bases],
+                    "public_methods": [m for m in methods if not m.startswith("_") or m.startswith("__init__")],
+                    "doc": (ast.get_docstring(node) or "").split("\n")[0][:160],
+                }
+            )
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and not node.name.startswith("_"):
             funcs.append({"sig": _sig(node), "doc": (ast.get_docstring(node) or "").split("\n")[0][:160]})
     return {"classes": classes, "functions": funcs, "lines": src.count("\n")}
@@ -50,7 +52,9 @@ def build_map(cfg: Config) -> dict[str, Any]:
     test_files = [f for f in files if f.startswith(cfg.repo["tests_dir"] + "/") and f.endswith(".py")]
     modules = {f: map_module(git(repo, "show", f"{base}:{f}")) for f in src_files}
     param_types = sorted(
-        c["name"] for m in modules.values() for c in m["classes"]
+        c["name"]
+        for m in modules.values()
+        for c in m["classes"]
         if any("ParamType" in b for b in c["bases"]) or c["name"].endswith("ParamType")
     )
     exports = []
@@ -74,9 +78,12 @@ def build_map(cfg: Config) -> dict[str, Any]:
 
 def compact(repo_map: dict[str, Any], max_methods: int = 14) -> str:
     """Prompt-sized text rendering of the repo map."""
-    lines = [f"Repository {repo_map['repo']} @ {repo_map['base_commit'][:12]}",
-             "Public exports: " + ", ".join(repo_map["public_exports"]),
-             "Parameter types: " + ", ".join(repo_map["param_types"]), ""]
+    lines = [
+        f"Repository {repo_map['repo']} @ {repo_map['base_commit'][:12]}",
+        "Public exports: " + ", ".join(repo_map["public_exports"]),
+        "Parameter types: " + ", ".join(repo_map["param_types"]),
+        "",
+    ]
     for path, mod in repo_map["modules"].items():
         if mod["lines"] < 40:
             continue

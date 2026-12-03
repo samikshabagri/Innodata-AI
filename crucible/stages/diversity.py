@@ -10,11 +10,15 @@ from typing import Any
 
 from ..llm import LLMClient
 
-STOP = set("""a an the and or of to in for on with is are be by as it this that when if not
+STOP = set(
+    """a an the and or of to in for on with is are be by as it this that when if not
 no it's its from at can must should may will each any all into than then only also does do
-click option options value values""".split())
+click option options value values""".split()
+)
 
-JUDGE_SYSTEM = "You judge whether evaluation tasks for coding agents are substantively different. Answer with JSON only."
+JUDGE_SYSTEM = (
+    "You judge whether evaluation tasks for coding agents are substantively different. Answer with JSON only."
+)
 JUDGE = """Below are {n} feature requests for the same repository. Two tasks are "too similar"
 if solving one substantially solves the other, or if they exercise the same behaviour,
 rules or interactions (renaming/rewording does not count as variation).
@@ -68,8 +72,9 @@ def tfidf_cosine(docs: dict[str, str]) -> dict[tuple[str, str], float]:
     return out
 
 
-def check(llm: LLMClient, cands: list[dict[str, Any]], max_cos: float = 0.5, max_jac: float = 0.5,
-          max_llm: float = 0.6) -> dict[str, Any]:
+def check(
+    llm: LLMClient, cands: list[dict[str, Any]], max_cos: float = 0.5, max_jac: float = 0.5, max_llm: float = 0.6
+) -> dict[str, Any]:
     ids = [c["task_id"] for c in cands]
     docs = {c["task_id"]: c["instruction"] for c in cands}
     sym = {c["task_id"]: touched_symbols(c["patch"]) for c in cands}
@@ -83,10 +88,22 @@ def check(llm: LLMClient, cands: list[dict[str, Any]], max_cos: float = 0.5, max
         fb = {s for s in sym[b] if ":" in s}
         jac = round(len(fa & fb) / max(1, len(fa | fb)), 3)
         ls = llm_sim.get((a, b), 0.0)
-        pairs.append({"a": a, "b": b, "tfidf_cosine": cos[(a, b)], "symbol_jaccard": jac, "llm_similarity": ls,
-                      "shared_symbols": sorted(fa & fb),
-                      "too_similar": cos[(a, b)] > max_cos or jac > max_jac or ls > max_llm})
+        pairs.append(
+            {
+                "a": a,
+                "b": b,
+                "tfidf_cosine": cos[(a, b)],
+                "symbol_jaccard": jac,
+                "llm_similarity": ls,
+                "shared_symbols": sorted(fa & fb),
+                "too_similar": cos[(a, b)] > max_cos or jac > max_jac or ls > max_llm,
+            }
+        )
     cats = [c["idea"]["category"] for c in cands]
-    return {"pairs": pairs, "categories_distinct": len(set(cats)) == len(cats),
-            "thresholds": {"tfidf_cosine": max_cos, "symbol_jaccard": max_jac, "llm_similarity": max_llm},
-            "llm_verdict": judge.get("verdict"), "passed": not any(p["too_similar"] for p in pairs) and len(set(cats)) == len(cats)}
+    return {
+        "pairs": pairs,
+        "categories_distinct": len(set(cats)) == len(cats),
+        "thresholds": {"tfidf_cosine": max_cos, "symbol_jaccard": max_jac, "llm_similarity": max_llm},
+        "llm_verdict": judge.get("verdict"),
+        "passed": not any(p["too_similar"] for p in pairs) and len(set(cats)) == len(cats),
+    }

@@ -18,12 +18,12 @@ from crucible.stages import author, diversity, ideate
 
 ROOT = Path(__file__).resolve().parent.parent
 
-SRC = '''def f(x, limit=3):
+SRC = """def f(x, limit=3):
     if x > limit and x != 0:
         return x + 1
     y = not x
     return "big"
-'''
+"""
 PATCH = """diff --git a/m.py b/m.py
 --- a/m.py
 +++ b/m.py
@@ -104,30 +104,61 @@ def test_partial_patches_drop_one_hunk():
 
 @pytest.mark.parametrize(
     ("title", "is_bug"),
-    [("Let CliRunner fix the terminal width", False), ("Fix a crash in Choice", True),
-     ("Regression in help output", True), ("Add a Duration type", False)],
+    [
+        ("Let CliRunner fix the terminal width", False),
+        ("Fix a crash in Choice", True),
+        ("Regression in help output", True),
+        ("Add a Duration type", False),
+    ],
 )
 def test_bugfix_gate(title, is_bug):
     assert bool(ideate.BUGFIX_RE.search(title)) is is_bug
 
 
 def test_tfidf_and_symbols():
-    sims = diversity.tfidf_cosine({"a": "duration timedelta parse units", "b": "duration timedelta parse units",
-                                   "c": "completion deprecated commands"})
+    sims = diversity.tfidf_cosine(
+        {
+            "a": "duration timedelta parse units",
+            "b": "duration timedelta parse units",
+            "c": "completion deprecated commands",
+        }
+    )
     assert sims[("a", "b")] == 1.0
     assert sims[("a", "c")] == 0.0
     patch = "+++ b/src/click/core.py\n@@ -1 +1 @@ def format_options(self):\n+    def helper():\n"
-    assert diversity.touched_symbols(patch) == {"src/click/core.py", "src/click/core.py:format_options",
-                                                "src/click/core.py:helper"}
+    assert diversity.touched_symbols(patch) == {
+        "src/click/core.py",
+        "src/click/core.py:format_options",
+        "src/click/core.py:helper",
+    }
 
 
 def test_templates_render_valid_toml_and_python():
     cfg = load_config(ROOT / "config" / "click.yaml")
-    toml = template("task.toml.tmpl", task_id="t", description="d", keywords='["k"]', repo_name="r",
-                    repo_url="u", base_tag="1", base_commit="c", license="l", language="python",
-                    category="x", category_title="X", difficulty="medium", version="1", model="m",
-                    feature_test_dest="tests/t.py", n_f2p=1, n_p2p=2, solution_files='["a"]',
-                    lines_changed=3, workdir="/app", graded_paths="src")
+    toml = template(
+        "task.toml.tmpl",
+        task_id="t",
+        description="d",
+        keywords='["k"]',
+        repo_name="r",
+        repo_url="u",
+        base_tag="1",
+        base_commit="c",
+        license="l",
+        language="python",
+        category="x",
+        category_title="X",
+        difficulty="medium",
+        version="1",
+        model="m",
+        feature_test_dest="tests/t.py",
+        n_f2p=1,
+        n_p2p=2,
+        solution_files='["a"]',
+        lines_changed=3,
+        workdir="/app",
+        graded_paths="src",
+    )
     data = tomllib.loads(toml)
     assert data["verifier"]["environment_mode"] == "separate"
     assert data["verifier"]["network_mode"] == "no-network"
@@ -139,8 +170,16 @@ def test_templates_render_valid_toml_and_python():
 def test_committed_tasks_are_well_formed():
     tasks = [d for d in (ROOT / "tasks").iterdir() if (d / "task.toml").exists()]
     for d in tasks:
-        for rel in ("instruction.md", "environment/Dockerfile", "solution/solve.sh", "solution/solution.patch",
-                    "tests/test.sh", "tests/grade.py", "tests/fail_to_pass.json", "tests/pass_to_pass.json"):
+        for rel in (
+            "instruction.md",
+            "environment/Dockerfile",
+            "solution/solve.sh",
+            "solution/solution.patch",
+            "tests/test.sh",
+            "tests/grade.py",
+            "tests/fail_to_pass.json",
+            "tests/pass_to_pass.json",
+        ):
             assert (d / rel).exists(), f"{d.name}: missing {rel}"
         f2p = json.loads((d / "tests" / "fail_to_pass.json").read_text())
         p2p = json.loads((d / "tests" / "pass_to_pass.json").read_text())

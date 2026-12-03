@@ -17,8 +17,14 @@ def test_submission_blocks_fit_portal_limit():
 
 
 def test_required_docs_exist():
-    for rel in ("README.md", "docs/TECHNICAL.md", "docs/DEMO_SCRIPT.md", "docs/SUBMISSION_TEXT.md",
-                "docs/DECK_OUTLINE.md", "docs/harbor_notes.md"):
+    for rel in (
+        "README.md",
+        "docs/TECHNICAL.md",
+        "docs/DEMO_SCRIPT.md",
+        "docs/SUBMISSION_TEXT.md",
+        "docs/DECK_OUTLINE.md",
+        "docs/harbor_notes.md",
+    ):
         assert (ROOT / rel).stat().st_size > 500, rel
 
 

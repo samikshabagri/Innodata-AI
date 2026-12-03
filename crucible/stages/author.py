@@ -114,9 +114,7 @@ feature request (the request is authoritative). Answer with:
 3. if the tests must change: the complete new module in a ```python block.
 """
 
-EDIT_RE = re.compile(
-    r"<<<<<<< SEARCH ([^\n]+)\n(.*?)\n?=======\n(.*?)\n?>>>>>>> REPLACE", re.S
-)
+EDIT_RE = re.compile(r"<<<<<<< SEARCH ([^\n]+)\n(.*?)\n?=======\n(.*?)\n?>>>>>>> REPLACE", re.S)
 
 
 def parse_edits(text: str) -> list[tuple[str, str, str]]:
@@ -166,8 +164,9 @@ def feature_dest(idea: dict[str, Any]) -> str:
 
 def specify(cfg: Config, llm: LLMClient, idea: dict[str, Any]) -> str:
     public = {k: idea[k] for k in ("title", "summary", "public_api", "touches")}
-    prompt = SPECIFY.format(tag=cfg.repo["tag"], base_commit=cfg.base_commit,
-                            category=idea["category"], idea=json.dumps(public, indent=1))
+    prompt = SPECIFY.format(
+        tag=cfg.repo["tag"], base_commit=cfg.base_commit, category=idea["category"], idea=json.dumps(public, indent=1)
+    )
     return extract_block(llm.complete("specify", SYSTEM_MAINTAINER, prompt).text, "markdown")
 
 
@@ -182,10 +181,12 @@ def testgen(llm: LLMClient, idea: dict[str, Any], instruction: str) -> str:
     return extract_block(llm.complete("testgen", SYSTEM_MAINTAINER, prompt).text, "python")
 
 
-def repair(llm: LLMClient, idea: dict[str, Any], instruction: str, patch: str, tests: str,
-           failure: str) -> tuple[list[tuple[str, str, str]] | None, str | None, str]:
-    prompt = REPAIR.format(instruction=instruction, patch=patch, dest=feature_dest(idea),
-                           tests=tests, failure=failure[-6000:])
+def repair(
+    llm: LLMClient, idea: dict[str, Any], instruction: str, patch: str, tests: str, failure: str
+) -> tuple[list[tuple[str, str, str]] | None, str | None, str]:
+    prompt = REPAIR.format(
+        instruction=instruction, patch=patch, dest=feature_dest(idea), tests=tests, failure=failure[-6000:]
+    )
     text = llm.complete("repair", SYSTEM_MAINTAINER, prompt).text
     edits = parse_edits(text) or None
     try:

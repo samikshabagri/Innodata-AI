@@ -1,9 +1,9 @@
 """Crucible CLI.
 
-    python -m crucible all            # replay mode (default): no API key needed
-    python -m crucible all --live     # call the LLM, refresh cache/ for new prompts
-    python -m crucible harbor         # official Harbor nop/oracle runs (+3x oracle)
-    python -m crucible report         # results.json, VALIDATION_REPORT.md, dashboard
+python -m crucible all            # replay mode (default): no API key needed
+python -m crucible all --live     # call the LLM, refresh cache/ for new prompts
+python -m crucible harbor         # official Harbor nop/oracle runs (+3x oracle)
+python -m crucible report         # results.json, VALIDATION_REPORT.md, dashboard
 """
 
 from __future__ import annotations
@@ -52,10 +52,13 @@ def cmd_generate(cfg, llm, force: bool) -> None:
     pipeline.save(cfg, "funnel.json", pipeline.funnel(cfg, ideas, sel))
     # Read evidence from the chosen candidates themselves: hardened variants get new ids
     # that are not in ideas["ideas"], so filtering the idea list by id would drop them.
-    pipeline.save(cfg, "novelty.json", {c["task_id"]: c["idea"].get("novelty_evidence", {})
-                                        for c in sel["chosen"].values()})
-    cands = {r["id"]: {k: v for k, v in r.items() if k not in ("patch", "tests", "instruction", "p2p", "from_cache")}
-             for r in sel["results"].values()}
+    pipeline.save(
+        cfg, "novelty.json", {c["task_id"]: c["idea"].get("novelty_evidence", {}) for c in sel["chosen"].values()}
+    )
+    cands = {
+        r["id"]: {k: v for k, v in r.items() if k not in ("patch", "tests", "instruction", "p2p", "from_cache")}
+        for r in sel["results"].values()
+    }
     pipeline.save(cfg, "candidates.json", cands)
     # LLM usage and wall time must not depend on whether candidates came from the local
     # build cache: candidate-level usage/timing is taken from each candidate's own record
@@ -81,15 +84,39 @@ def cmd_generate(cfg, llm, force: bool) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="crucible", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["all", "generate", "prepare", "harbor", "calibrate", "report",
-                                        "answer", "pending", "collect-attempts", "doctor"])
+    ap = argparse.ArgumentParser(
+        prog="crucible", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    ap.add_argument(
+        "command",
+        choices=[
+            "all",
+            "generate",
+            "prepare",
+            "harbor",
+            "calibrate",
+            "report",
+            "answer",
+            "pending",
+            "collect-attempts",
+            "doctor",
+        ],
+    )
     ap.add_argument("--config", default=None)
     mode = ap.add_mutually_exclusive_group()
-    mode.add_argument("--replay", dest="mode", action="store_const", const="replay", help="use cached LLM responses only (default)")
-    mode.add_argument("--live", dest="mode", action="store_const", const="live", help="call the Anthropic API on cache misses")
-    mode.add_argument("--session", dest="mode", action="store_const", const="session",
-                      help="write cache misses to cache/pending/ for an external model to answer")
+    mode.add_argument(
+        "--replay", dest="mode", action="store_const", const="replay", help="use cached LLM responses only (default)"
+    )
+    mode.add_argument(
+        "--live", dest="mode", action="store_const", const="live", help="call the Anthropic API on cache misses"
+    )
+    mode.add_argument(
+        "--session",
+        dest="mode",
+        action="store_const",
+        const="session",
+        help="write cache misses to cache/pending/ for an external model to answer",
+    )
     ap.set_defaults(mode="replay")
     ap.add_argument("--force", action="store_true", help="rebuild image and baseline")
     ap.add_argument("--tasks", nargs="*", help="limit harbor/calibrate to these task ids")
@@ -101,6 +128,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     if args.command == "doctor":
         from . import doctor
+
         return doctor.main()
 
     cfg = load_config(args.config)
@@ -112,21 +140,27 @@ def main(argv: list[str] | None = None) -> int:
             cmd_generate(cfg, llm, args.force)
             if args.command == "all":
                 from .stages import report
+
                 report.main(cfg, llm)
         elif args.command == "prepare":
             from .stages import prepare
+
             prepare.main(cfg, force=args.force)
         elif args.command == "harbor":
             from .stages import harbor_run
+
             harbor_run.main(cfg, args.tasks, args.repeats)
         elif args.command == "calibrate":
             from .stages import calibrate
+
             calibrate.main(cfg, args.tasks)
         elif args.command == "report":
             from .stages import report
+
             report.main(cfg, llm)
         elif args.command == "collect-attempts":
             from .stages import calibrate
+
             calibrate.collect_attempts(cfg, Path(args.ws))
         elif args.command == "pending":
             for p in sorted(cfg.paths.pending.glob("*.md")) if cfg.paths.pending.exists() else []:

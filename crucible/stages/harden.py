@@ -71,8 +71,9 @@ def _calibration_line(entry: dict[str, Any]) -> str:
     return "; ".join(parts) + f"; overall solve rate {entry.get('overall_solve_rate')}"
 
 
-def main(cfg: Config, llm: LLMClient, ideas: dict[str, Any], sel: dict[str, Any],
-         baseline: dict[str, Any]) -> dict[str, Any]:
+def main(
+    cfg: Config, llm: LLMClient, ideas: dict[str, Any], sel: dict[str, Any], baseline: dict[str, Any]
+) -> dict[str, Any]:
     summary_path = cfg.paths.validation / "agent_runs" / "summary.json"
     record: dict[str, Any] = {"rounds": 1, "tasks": {}}
     if not summary_path.exists():
@@ -92,9 +93,15 @@ def main(cfg: Config, llm: LLMClient, ideas: dict[str, Any], sel: dict[str, Any]
         rec: dict[str, Any] = {"original": cand["task_id"], "original_calibration": _calibration_line(cal)}
         public = {k: cand["idea"][k] for k in ("title", "summary", "public_api", "touches")}
         try:
-            res = llm.complete(STAGE, SYSTEM, PROMPT.format(
-                calibration=_calibration_line(cal), idea=json.dumps(public, indent=1),
-                instruction=cand["instruction"]))
+            res = llm.complete(
+                STAGE,
+                SYSTEM,
+                PROMPT.format(
+                    calibration=_calibration_line(cal),
+                    idea=json.dumps(public, indent=1),
+                    instruction=cand["instruction"],
+                ),
+            )
         except PendingResponse as exc:
             pending.append(str(exc))
             continue

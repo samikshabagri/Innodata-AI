@@ -50,14 +50,15 @@ def run(
         if name:
             subprocess.run(["docker", "rm", "-f", name], capture_output=True, timeout=120, check=False)
         if retries > 0:
-            log.event("exec", f"timed out after {timeout}s; retrying ({retries} left)", level="warn",
-                      cmd=" ".join(cmd[:6]))
+            log.event(
+                "exec", f"timed out after {timeout}s; retrying ({retries} left)", level="warn", cmd=" ".join(cmd[:6])
+            )
             return run(orig, cwd, check, timeout, input, retries - 1)
         raise StageError(
             "exec",
             f"command timed out after {timeout}s: {' '.join(cmd)[:400]}",
             hint="Docker is overloaded or stuck: give Docker Desktop more CPU/RAM, stop other containers, "
-                 "run `python -m crucible doctor`, then re-run (finished stages are reused)",
+            "run `python -m crucible doctor`, then re-run (finished stages are reused)",
         ) from exc
     if check and proc.returncode != 0:
         raise StageError(
@@ -152,11 +153,21 @@ def run_grader(image: str, tests_dir: Path, patch: str | None, out_dir: Path, ti
         t0 = time.time()
         proc = run(
             [
-                "docker", "run", "--rm", "--network", "none",
-                "-v", f"{tests_dir.resolve()}:/tests:ro",
-                "-v", f"{pdir.resolve()}:/tmp/agent_patch:ro",
-                "-v", f"{out_dir.resolve()}:/logs/verifier",
-                image, "bash", "-c", "bash /tests/test.sh; rc=$?" + hand_back("/logs/verifier") + "; exit $rc",
+                "docker",
+                "run",
+                "--rm",
+                "--network",
+                "none",
+                "-v",
+                f"{tests_dir.resolve()}:/tests:ro",
+                "-v",
+                f"{pdir.resolve()}:/tmp/agent_patch:ro",
+                "-v",
+                f"{out_dir.resolve()}:/logs/verifier",
+                image,
+                "bash",
+                "-c",
+                "bash /tests/test.sh; rc=$?" + hand_back("/logs/verifier") + "; exit $rc",
             ],
             check=False,
             timeout=timeout,
@@ -172,7 +183,15 @@ def run_grader(image: str, tests_dir: Path, patch: str | None, out_dir: Path, ti
     return grading
 
 
-def run_pytest_report(image: str, plugin_dir: Path, out_dir: Path, pytest_args: list[str], extra_file: Path | None = None, dest: str | None = None, patch: str | None = None) -> dict[str, str]:
+def run_pytest_report(
+    image: str,
+    plugin_dir: Path,
+    out_dir: Path,
+    pytest_args: list[str],
+    extra_file: Path | None = None,
+    dest: str | None = None,
+    patch: str | None = None,
+) -> dict[str, str]:
     """Run pytest in the base image with the crucible_report plugin; return node outcomes."""
     out_dir.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="crucible-run-") as tmp:
@@ -183,10 +202,28 @@ def run_pytest_report(image: str, plugin_dir: Path, out_dir: Path, pytest_args: 
         if extra_file is not None and dest:
             shutil.copy(extra_file, t / extra_file.name)
             script += f"cp /x/{extra_file.name} {dest}; "
-        script += "PYTHONPATH=/x CRUCIBLE_REPORT=/out/test_results.json PYTHONDONTWRITEBYTECODE=1 python -m pytest -p crucible_report " + " ".join(pytest_args) + " > /out/pytest.log 2>&1 || true" + hand_back("/out")
+        script += (
+            "PYTHONPATH=/x CRUCIBLE_REPORT=/out/test_results.json PYTHONDONTWRITEBYTECODE=1 python -m pytest -p crucible_report "
+            + " ".join(pytest_args)
+            + " > /out/pytest.log 2>&1 || true"
+            + hand_back("/out")
+        )
         run(
-            ["docker", "run", "--rm", "--network", "none", "-v", f"{t.resolve()}:/x:ro",
-             "-v", f"{out_dir.resolve()}:/out", image, "bash", "-c", script],
+            [
+                "docker",
+                "run",
+                "--rm",
+                "--network",
+                "none",
+                "-v",
+                f"{t.resolve()}:/x:ro",
+                "-v",
+                f"{out_dir.resolve()}:/out",
+                image,
+                "bash",
+                "-c",
+                script,
+            ],
             timeout=900,
             retries=1,
         )

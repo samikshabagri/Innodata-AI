@@ -54,8 +54,10 @@ def _funnel(stages: list[dict[str, Any]]) -> str:
         y = i * row + 4
         bw = max(2, (w - label_w - 60) * s["count"] / top)
         parts.append(f'<text class="lbl" x="0" y="{y + 19}">{_e(s["stage"])}</text>')
-        parts.append(f'<rect class="bar" x="{label_w}" y="{y + 5}" width="{bw:.1f}" height="20" rx="4">'
-                     f'<title>{_e(s["stage"])}: {s["count"]}</title></rect>')
+        parts.append(
+            f'<rect class="bar" x="{label_w}" y="{y + 5}" width="{bw:.1f}" height="20" rx="4">'
+            f"<title>{_e(s['stage'])}: {s['count']}</title></rect>"
+        )
         parts.append(f'<text class="val" x="{label_w + bw + 8:.1f}" y="{y + 19}">{s["count"]}</text>')
     parts.append("</svg>")
     return "".join(parts)
@@ -64,8 +66,10 @@ def _funnel(stages: list[dict[str, Any]]) -> str:
 def _meter(frac: float | None) -> str:
     if frac is None:
         return "–"
-    return (f'<div class="meter" title="{frac * 100:.0f}%"><span style="width:{frac * 100:.0f}%"></span></div>'
-            f"{frac * 100:.0f}%")
+    return (
+        f'<div class="meter" title="{frac * 100:.0f}%"><span style="width:{frac * 100:.0f}%"></span></div>'
+        f"{frac * 100:.0f}%"
+    )
 
 
 def render(res: dict[str, Any]) -> str:
@@ -84,7 +88,7 @@ def render(res: dict[str, Any]) -> str:
     rows = []
     for tid, t in T.items():
         h = t["harbor"]
-        ch = (t["anti_cheat"].get("cheater") or {})
+        ch = t["anti_cheat"].get("cheater") or {}
         oracle = h.get("oracle_rewards") or []
         rows.append(
             "<tr>"
@@ -101,40 +105,47 @@ def render(res: dict[str, Any]) -> str:
             f"<td>{_e(t['difficulty'])}<br><small>solve rate {_e(t['agents'].get('overall_solve_rate'))}</small></td>"
             f"<td class=n>{_e(t['scorecard']['overall'])}</td>"
             f"<td class=n>${t['cost']['usd']:.2f}</td>"
-            "</tr>")
+            "</tr>"
+        )
     agent_rows = []
     for tid, t in T.items():
         for name, a in (t["agents"].get("agents") or {}).items():
-            agent_rows.append(f"<tr><td><code>{_e(tid)}</code></td><td>{_e(name)}</td>"
-                              f"<td>{_e(', '.join(str(x['reward']) for x in a['attempts']))}</td>"
-                              f"<td>{_meter(a['solve_rate'])}</td></tr>")
-    div_rows = [f"<tr><td>{_e(p['a'])}</td><td>{_e(p['b'])}</td><td class=n>{p['tfidf_cosine']}</td>"
-                f"<td class=n>{p['symbol_jaccard']}</td><td class=n>{p['llm_similarity']}</td>"
-                f"<td>{_status(not p['too_similar'], 'distinct', 'too similar')}</td></tr>"
-                for p in res["diversity"].get("pairs", [])]
-    rej = [f"<tr><td>{_e(r['slug'])}</td><td>{_e(r['category'])}</td><td>{_e(r['stage'])}</td><td>{_e(r['reason'])}</td></tr>"
-           for r in res["funnel"].get("rejected", [])]
+            agent_rows.append(
+                f"<tr><td><code>{_e(tid)}</code></td><td>{_e(name)}</td>"
+                f"<td>{_e(', '.join(str(x['reward']) for x in a['attempts']))}</td>"
+                f"<td>{_meter(a['solve_rate'])}</td></tr>"
+            )
+    div_rows = [
+        f"<tr><td>{_e(p['a'])}</td><td>{_e(p['b'])}</td><td class=n>{p['tfidf_cosine']}</td>"
+        f"<td class=n>{p['symbol_jaccard']}</td><td class=n>{p['llm_similarity']}</td>"
+        f"<td>{_status(not p['too_similar'], 'distinct', 'too similar')}</td></tr>"
+        for p in res["diversity"].get("pairs", [])
+    ]
+    rej = [
+        f"<tr><td>{_e(r['slug'])}</td><td>{_e(r['category'])}</td><td>{_e(r['stage'])}</td><td>{_e(r['reason'])}</td></tr>"
+        for r in res["funnel"].get("rejected", [])
+    ]
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Crucible results dashboard</title>
 <style>{CSS}</style></head><body><main>
 <h1>Crucible — task factory results</h1>
-<p class="sub">{_e(res['repo'])} @ {_e(res['base_tag'])} (<code>{_e(res['base_commit'][:12])}</code>) ·
-Harbor {_e(res.get('harbor_version'))} · generator model {_e(res['model'])}</p>
-<div class="tiles">{''.join(f'<div class="tile"><div class="k">{_e(k)}</div><div class="v">{_e(v)}</div></div>' for k, v in tiles)}</div>
+<p class="sub">{_e(res["repo"])} @ {_e(res["base_tag"])} (<code>{_e(res["base_commit"][:12])}</code>) ·
+Harbor {_e(res.get("harbor_version"))} · generator model {_e(res["model"])}</p>
+<div class="tiles">{"".join(f'<div class="tile"><div class="k">{_e(k)}</div><div class="v">{_e(v)}</div></div>' for k, v in tiles)}</div>
 <h2>Tasks</h2>
 <div class="tw"><table><thead><tr><th>Task</th><th>Category</th><th>F2P</th><th>nop</th><th>oracle ×3</th><th>Harbor</th>
 <th>Mutation kill</th><th>Cheater</th><th>Alignment</th><th>Difficulty</th><th>Score /10</th><th>Cost</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table></div>
-<h2>Factory funnel</h2>{_funnel(res['funnel'].get('stages', []))}
+<tbody>{"".join(rows)}</tbody></table></div>
+<h2>Factory funnel</h2>{_funnel(res["funnel"].get("stages", []))}
 <h2>Rejected candidates</h2><div class="tw"><table><thead><tr><th>Idea</th><th>Category</th><th>Stage</th><th>Reason</th></tr></thead>
-<tbody>{''.join(rej)}</tbody></table></div>
+<tbody>{"".join(rej)}</tbody></table></div>
 <h2>Hardening (always-solved tasks replaced by harder variants)</h2><div class="tw"><table><thead><tr><th>Category</th><th>Original</th><th>Original solve rate</th><th>Replacement</th><th>Replacement solve rate</th></tr></thead>
-<tbody>{''.join(f"<tr><td>{_e(h['category'])}</td><td><code>{_e(h['original'])}</code></td><td>{_meter(h['original_solve_rate'])}</td><td><code>{_e(h['replacement'])}</code></td><td>{_meter(h['replacement_solve_rate'])}</td></tr>" for h in res.get('hardening', [])) or '<tr><td colspan=5>No hardening needed.</td></tr>'}</tbody></table></div>
+<tbody>{"".join(f"<tr><td>{_e(h['category'])}</td><td><code>{_e(h['original'])}</code></td><td>{_meter(h['original_solve_rate'])}</td><td><code>{_e(h['replacement'])}</code></td><td>{_meter(h['replacement_solve_rate'])}</td></tr>" for h in res.get("hardening", [])) or "<tr><td colspan=5>No hardening needed.</td></tr>"}</tbody></table></div>
 <h2>Agent difficulty calibration</h2><div class="tw"><table><thead><tr><th>Task</th><th>Agent</th><th>Rewards</th><th>Solve rate</th></tr></thead>
-<tbody>{''.join(agent_rows) or '<tr><td colspan=4>Not run.</td></tr>'}</tbody></table></div>
+<tbody>{"".join(agent_rows) or "<tr><td colspan=4>Not run.</td></tr>"}</tbody></table></div>
 <h2>Diversity (pairwise)</h2><div class="tw"><table><thead><tr><th>A</th><th>B</th><th>TF-IDF cos</th><th>Symbol Jaccard</th><th>LLM sim</th><th>Verdict</th></tr></thead>
-<tbody>{''.join(div_rows)}</tbody></table></div>
-<h2>Cost</h2><p>{c['llm_calls']} LLM calls · {c['input_tokens']:,} input / {c['output_tokens']:,} output tokens ·
-estimated ${c['usd']:.2f} total · ${c['usd_per_validated_task']:.2f} per validated task. <small>{_e(c['note'])}</small></p>
+<tbody>{"".join(div_rows)}</tbody></table></div>
+<h2>Cost</h2><p>{c["llm_calls"]} LLM calls · {c["input_tokens"]:,} input / {c["output_tokens"]:,} output tokens ·
+estimated ${c["usd"]:.2f} total · ${c["usd_per_validated_task"]:.2f} per validated task. <small>{_e(c["note"])}</small></p>
 </main></body></html>
 """

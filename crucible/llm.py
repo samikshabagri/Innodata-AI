@@ -134,8 +134,7 @@ class LLMClient:
         if self.mode == "session":
             self.pending_dir.mkdir(parents=True, exist_ok=True)
             (self.pending_dir / f"{stage}__{key}.md").write_text(
-                f"<!-- stage={stage} key={key} model={self.model} -->\n"
-                f"# SYSTEM\n\n{system}\n\n# PROMPT\n\n{prompt}\n",
+                f"<!-- stage={stage} key={key} model={self.model} -->\n# SYSTEM\n\n{system}\n\n# PROMPT\n\n{prompt}\n",
                 encoding="utf-8",
                 newline="\n",
             )
@@ -235,7 +234,9 @@ class LLMClient:
                 if attempt == self.max_retries:
                     raise StageError(stage, f"LLM call failed after {attempt} attempts: {exc}") from exc
                 sleep = min(delay * 2 ** (attempt - 1), 60) + self._rng.uniform(0, 1)
-                log.event(stage, "LLM retry", level="warn", attempt=attempt, sleep=round(sleep, 1), error=type(exc).__name__)
+                log.event(
+                    stage, "LLM retry", level="warn", attempt=attempt, sleep=round(sleep, 1), error=type(exc).__name__
+                )
                 time.sleep(sleep)
             except anthropic.AuthenticationError as exc:
                 raise StageError(stage, "Anthropic authentication failed", hint="set ANTHROPIC_API_KEY") from exc
@@ -245,6 +246,4 @@ class LLMClient:
 def make_client(cfg: Any, mode: str) -> LLMClient:
     if mode == "live" and not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
         log.event("llm", "no ANTHROPIC_API_KEY found; the SDK will try other credential sources", level="warn")
-    return LLMClient(
-        cfg.paths.llm_cache, cfg.paths.pending, cfg.model, mode=mode, seed=int(cfg.gen["seed"])
-    )
+    return LLMClient(cfg.paths.llm_cache, cfg.paths.pending, cfg.model, mode=mode, seed=int(cfg.gen["seed"]))

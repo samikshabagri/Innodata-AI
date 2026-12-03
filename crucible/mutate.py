@@ -26,8 +26,18 @@ import random
 import re
 from dataclasses import dataclass
 
-CMP_SWAP = {ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.Lt: ast.GtE, ast.GtE: ast.Lt, ast.Gt: ast.LtE,
-            ast.LtE: ast.Gt, ast.In: ast.NotIn, ast.NotIn: ast.In, ast.Is: ast.IsNot, ast.IsNot: ast.Is}
+CMP_SWAP = {
+    ast.Eq: ast.NotEq,
+    ast.NotEq: ast.Eq,
+    ast.Lt: ast.GtE,
+    ast.GtE: ast.Lt,
+    ast.Gt: ast.LtE,
+    ast.LtE: ast.Gt,
+    ast.In: ast.NotIn,
+    ast.NotIn: ast.In,
+    ast.Is: ast.IsNot,
+    ast.IsNot: ast.Is,
+}
 ARITH_SWAP = {ast.Add: ast.Sub, ast.Sub: ast.Add, ast.Mult: ast.Div, ast.Div: ast.Mult}
 
 
@@ -39,7 +49,7 @@ class Mutant:
     line: int
     description: str
     new_source: str | None = None  # full mutated file (None for partial mutants)
-    patch: str | None = None       # for partial mutants
+    patch: str | None = None  # for partial mutants
 
 
 def added_lines(patch: str) -> dict[str, set[int]]:
@@ -111,15 +121,29 @@ def _splice(src: str, node: ast.AST, new_text: str) -> str:
 
 def _candidates(src: str, lines: set[int]) -> list[tuple[str, ast.AST, str, str]]:
     tree = ast.parse(src)
-    docstrings = {id(n.body[0].value) for n in ast.walk(tree)
-                  if isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.Module, ast.AsyncFunctionDef))
-                  and n.body and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant)}
+    docstrings = {
+        id(n.body[0].value)
+        for n in ast.walk(tree)
+        if isinstance(n, (ast.FunctionDef, ast.ClassDef, ast.Module, ast.AsyncFunctionDef))
+        and n.body
+        and isinstance(n.body[0], ast.Expr)
+        and isinstance(n.body[0].value, ast.Constant)
+    }
     docstrings |= {id(v) for n in ast.walk(tree) if isinstance(n, ast.JoinedStr) for v in n.values}
     # Type annotations are never evaluated under `from __future__ import annotations`,
     # so mutating them only produces equivalent mutants: skip every node inside one.
-    annotations = [a for n in ast.walk(tree) for a in (
-        [n.returns] if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) else
-        [n.annotation] if isinstance(n, (ast.arg, ast.AnnAssign)) else []) if a is not None]
+    annotations = [
+        a
+        for n in ast.walk(tree)
+        for a in (
+            [n.returns]
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+            else [n.annotation]
+            if isinstance(n, (ast.arg, ast.AnnAssign))
+            else []
+        )
+        if a is not None
+    ]
     docstrings |= {id(x) for a in annotations for x in ast.walk(a)}
     # Class-body annotations without a value (TypedDict fields) are declarations only.
     docstrings |= {id(n) for n in ast.walk(tree) if isinstance(n, ast.AnnAssign) and n.value is None}
@@ -182,9 +206,13 @@ def semantic_key(src: str) -> str:
     tree = ast.parse(src)
     for node in ast.walk(tree):
         body = getattr(node, "body", None)
-        if (isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))
-                and body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant)
-                and isinstance(body[0].value.value, str)):
+        if (
+            isinstance(node, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef))
+            and body
+            and isinstance(body[0], ast.Expr)
+            and isinstance(body[0].value, ast.Constant)
+            and isinstance(body[0].value.value, str)
+        ):
             node.body = body[1:] or [ast.Pass()]
     return ast.dump(tree, annotate_fields=False)
 
@@ -200,9 +228,9 @@ def _without_hunk(files: dict[str, str], header: str, hunk: str) -> tuple[str, s
     new = [ln[1:] for ln in lines[1:] if ln[:1] in (" ", "+")]
     old = [ln[1:] for ln in lines[1:] if ln[:1] in (" ", "-")]
     text = files[path].split("\n")
-    if text[start - 1:start - 1 + len(new)] != new:
+    if text[start - 1 : start - 1 + len(new)] != new:
         return None
-    return path, "\n".join(text[:start - 1] + old + text[start - 1 + len(new):])
+    return path, "\n".join(text[: start - 1] + old + text[start - 1 + len(new) :])
 
 
 def generate(files: dict[str, str], patch: str, limit: int, seed: int) -> list[Mutant]:
@@ -221,8 +249,7 @@ def generate(files: dict[str, str], patch: str, limit: int, seed: int) -> list[M
             if mutated == src or mutated in seen or semantic_key(mutated) == semantic_key(src):
                 continue  # identical or trivially equivalent (e.g. only quote style changed)
             seen.add(mutated)
-            pool.setdefault(op, []).append(
-                Mutant("", op, path, node.lineno, desc, new_source=mutated))  # type: ignore[attr-defined]
+            pool.setdefault(op, []).append(Mutant("", op, path, node.lineno, desc, new_source=mutated))  # type: ignore[attr-defined]
     headers, hunks = split_hunks(patch)
     omitted = [(h, hk) for h, hs in zip(headers, hunks, strict=True) for hk in hs]
     for (desc, p), (header, hunk) in zip(partial_patches(patch), omitted, strict=False):
