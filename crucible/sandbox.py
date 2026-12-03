@@ -7,9 +7,11 @@ import shutil
 import subprocess
 import tempfile
 import time
+import uuid
 from pathlib import Path
 from typing import Any
 
+from . import log
 from .log import StageError
 
 TEMPLATES = Path(__file__).resolve().parent / "templates"
@@ -21,17 +23,41 @@ def run(
     check: bool = True,
     timeout: int | None = None,
     input: str | None = None,
+    retries: int = 0,
 ) -> subprocess.CompletedProcess[str]:
-    proc = subprocess.run(
-        cmd,
-        cwd=str(cwd) if cwd else None,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        timeout=timeout,
-        input=input,
-    )
+    """Run ``cmd``; a timeout becomes a StageError (never a raw traceback).
+
+    ``docker run`` commands get a unique ``--name`` so that on timeout the container itself
+    is removed - killing the docker client alone would leave it running and eating CPU.
+    """
+    orig, name = cmd, None
+    if cmd[:2] == ["docker", "run"] and "--name" not in cmd:
+        name = f"crucible-{uuid.uuid4().hex[:12]}"
+        cmd = [*cmd[:2], "--name", name, *cmd[2:]]
+    try:
+        proc = subprocess.run(
+            cmd,
+            cwd=str(cwd) if cwd else None,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout,
+            input=input,
+        )
+    except subprocess.TimeoutExpired as exc:
+        if name:
+            subprocess.run(["docker", "rm", "-f", name], capture_output=True, timeout=120, check=False)
+        if retries > 0:
+            log.event("exec", f"timed out after {timeout}s; retrying ({retries} left)", level="warn",
+                      cmd=" ".join(cmd[:6]))
+            return run(orig, cwd, check, timeout, input, retries - 1)
+        raise StageError(
+            "exec",
+            f"command timed out after {timeout}s: {' '.join(cmd)[:400]}",
+            hint="Docker is overloaded or stuck: give Docker Desktop more CPU/RAM, stop other containers, "
+                 "run `python -m crucible doctor`, then re-run (finished stages are reused)",
+        ) from exc
     if check and proc.returncode != 0:
         raise StageError(
             "exec",
@@ -99,7 +125,7 @@ def image_exists(tag: str) -> bool:
     return run(["docker", "image", "inspect", tag], check=False).returncode == 0
 
 
-def run_grader(image: str, tests_dir: Path, patch: str | None, out_dir: Path, timeout: int = 1200) -> dict[str, Any]:
+def run_grader(image: str, tests_dir: Path, patch: str | None, out_dir: Path, timeout: int = 900) -> dict[str, Any]:
     """Run tests/test.sh exactly as Harbor's verifier would (offline container).
 
     ``patch`` is the agent-side diff (None/empty = unmodified repo).
@@ -120,6 +146,7 @@ def run_grader(image: str, tests_dir: Path, patch: str | None, out_dir: Path, ti
             ],
             check=False,
             timeout=timeout,
+            retries=1,
         )
         wall = round(time.time() - t0, 2)
     (out_dir / "container.log").write_text(proc.stdout + proc.stderr, encoding="utf-8", newline="\n")
@@ -146,7 +173,8 @@ def run_pytest_report(image: str, plugin_dir: Path, out_dir: Path, pytest_args: 
         run(
             ["docker", "run", "--rm", "--network", "none", "-v", f"{t.resolve()}:/x:ro",
              "-v", f"{out_dir.resolve()}:/out", image, "bash", "-c", script],
-            timeout=1800,
+            timeout=900,
+            retries=1,
         )
     path = out_dir / "test_results.json"
     if not path.exists():
