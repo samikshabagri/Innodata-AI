@@ -104,8 +104,8 @@
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 19.38,
-   "oracle_wall_sec": 17.77
+   "nop_wall_sec": 48.47,
+   "oracle_wall_sec": 65.81
   },
   "mutation": {
    "total": 12,
@@ -423,10 +423,10 @@
    "specify": 0.0,
    "implement": 0.2,
    "testgen": 0.0,
-   "validate_docker": 33.8,
-   "grader": 37.3,
-   "mutation": 69.5,
-   "anti_cheat": 20.7,
+   "validate_docker": 1.7,
+   "grader": 0.1,
+   "mutation": 15.3,
+   "anti_cheat": 1.8,
    "alignment": 0.0
   },
   "llm_usage": [
@@ -539,20 +539,20 @@
   "attempts": [
    {
     "attempt": 1,
-    "kill_rate": 1.0,
+    "kill_rate": 0.917,
     "problems": []
    }
   ],
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 18.04,
-   "oracle_wall_sec": 17.81
+   "nop_wall_sec": 42.83,
+   "oracle_wall_sec": 28.81
   },
   "mutation": {
    "total": 12,
-   "killed": 12,
-   "kill_rate": 1.0,
+   "killed": 11,
+   "kill_rate": 0.917,
    "partial_credit_mutants": 3,
    "partial_rewards": [
     0.0769,
@@ -665,10 +665,10 @@
      "file": "src/click/core.py",
      "line": 1315,
      "description": "None -> 0",
-     "reward": 0.0,
-     "killed": true,
-     "f2p_passed": 0,
-     "p2p_failed": 2434
+     "reward": 1.0,
+     "killed": false,
+     "f2p_passed": 13,
+     "p2p_failed": 0
     },
     {
      "id": "M11",
@@ -821,10 +821,10 @@
    "specify": 0.0,
    "implement": 0.2,
    "testgen": 0.0,
-   "validate_docker": 39.0,
-   "grader": 36.0,
-   "mutation": 54.5,
-   "anti_cheat": 19.6,
+   "validate_docker": 1.8,
+   "grader": 0.1,
+   "mutation": 19.7,
+   "anti_cheat": 2.0,
    "alignment": 0.0
   },
   "llm_usage": [
@@ -955,8 +955,8 @@
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 19.18,
-   "oracle_wall_sec": 18.28
+   "nop_wall_sec": 22.48,
+   "oracle_wall_sec": 32.16
   },
   "mutation": {
    "total": 12,
@@ -1246,10 +1246,10 @@
    "specify": 0.0,
    "implement": 0.2,
    "testgen": 0.0,
-   "validate_docker": 40.1,
-   "grader": 37.6,
-   "mutation": 131.9,
-   "anti_cheat": 19.1,
+   "validate_docker": 2.1,
+   "grader": 0.1,
+   "mutation": 15.8,
+   "anti_cheat": 1.9,
    "alignment": 0.0
   },
   "llm_usage": [
@@ -1396,8 +1396,8 @@
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 18.86,
-   "oracle_wall_sec": 17.63
+   "nop_wall_sec": 19.62,
+   "oracle_wall_sec": 18.28
   },
   "mutation": {
    "total": 12,
@@ -1718,11 +1718,11 @@
    "specify": 0.0,
    "implement": 0.2,
    "testgen": 0.0,
-   "validate_docker": 93.9,
-   "repair": 0.1,
-   "grader": 53.8,
-   "mutation": 141.7,
-   "anti_cheat": 19.7,
+   "validate_docker": 5.5,
+   "repair": 0.0,
+   "grader": 0.2,
+   "mutation": 43.6,
+   "anti_cheat": 1.9,
    "alignment": 0.0
   },
   "llm_usage": [
@@ -1884,8 +1884,8 @@
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 16.9,
-   "oracle_wall_sec": 16.78
+   "nop_wall_sec": 17.15,
+   "oracle_wall_sec": 16.9
   },
   "mutation": {
    "total": 12,
@@ -2156,11 +2156,11 @@
    "specify": 0.0,
    "implement": 0.2,
    "testgen": 0.0,
-   "validate_docker": 91.2,
+   "validate_docker": 5.1,
    "repair": 0.0,
-   "grader": 33.8,
-   "mutation": 62.1,
-   "anti_cheat": 19.5,
+   "grader": 0.1,
+   "mutation": 7.9,
+   "anti_cheat": 1.8,
    "alignment": 0.0
   },
   "llm_usage": [
@@ -2409,8 +2409,8 @@
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 21.45,
-   "oracle_wall_sec": 18.54
+   "nop_wall_sec": 18.11,
+   "oracle_wall_sec": 15.87
   },
   "mutation": {
    "total": 12,
@@ -2537,7 +2537,7 @@
      "reward": 0.0,
      "killed": true,
      "f2p_passed": 0,
-     "p2p_failed": 2434
+     "p2p_failed": 0
     },
     {
      "id": "M11",
@@ -2747,10 +2747,10 @@
    "specify": 0.0,
    "implement": 0.3,
    "testgen": 0.0,
-   "validate_docker": 79.2,
-   "grader": 79.0,
-   "mutation": 165.1,
-   "anti_cheat": 43.4,
+   "validate_docker": 3.5,
+   "grader": 0.2,
+   "mutation": 73.9,
+   "anti_cheat": 3.2,
    "alignment": 0.0,
    "repair": 0.0
   },
@@ -2900,8 +2900,8 @@
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 17.44,
-   "oracle_wall_sec": 17.78
+   "nop_wall_sec": 15.51,
+   "oracle_wall_sec": 16.46
   },
   "mutation": {
    "total": 12,
@@ -3168,10 +3168,10 @@
    "specify": 0.0,
    "implement": 0.2,
    "testgen": 0.0,
-   "validate_docker": 35.9,
-   "grader": 35.3,
-   "mutation": 80.8,
-   "anti_cheat": 20.4,
+   "validate_docker": 1.7,
+   "grader": 0.0,
+   "mutation": 21.9,
+   "anti_cheat": 2.0,
    "alignment": 0.0
   },
   "llm_usage": [
@@ -3308,8 +3308,8 @@
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 18.54,
-   "oracle_wall_sec": 15.51
+   "nop_wall_sec": 17.78,
+   "oracle_wall_sec": 14.66
   },
   "mutation": {
    "total": 12,
@@ -3654,13 +3654,13 @@
   },
   "timing_sec": {
    "specify": 0.0,
-   "implement": 0.1,
+   "implement": 0.2,
    "testgen": 0.0,
-   "validate_docker": 35.4,
-   "grader": 34.2,
-   "mutation": 134.1,
-   "anti_cheat": 19.6,
-   "alignment": 0.1
+   "validate_docker": 2.0,
+   "grader": 0.1,
+   "mutation": 19.6,
+   "anti_cheat": 1.9,
+   "alignment": 0.0
   },
   "llm_usage": [
    {
@@ -3796,8 +3796,8 @@
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 18.77,
-   "oracle_wall_sec": 17.31
+   "nop_wall_sec": 17.24,
+   "oracle_wall_sec": 15.41
   },
   "mutation": {
    "total": 12,
@@ -4169,10 +4169,10 @@
    "specify": 0.0,
    "implement": 0.2,
    "testgen": 0.0,
-   "validate_docker": 36.6,
-   "grader": 36.2,
-   "mutation": 134.5,
-   "anti_cheat": 18.4,
+   "validate_docker": 2.1,
+   "grader": 0.1,
+   "mutation": 38.9,
+   "anti_cheat": 1.9,
    "alignment": 0.0
   },
   "llm_usage": [
@@ -4307,8 +4307,8 @@
   "local_grader": {
    "nop_reward": 0.0,
    "oracle_reward": 1.0,
-   "nop_wall_sec": 17.34,
-   "oracle_wall_sec": 16.75
+   "nop_wall_sec": 15.95,
+   "oracle_wall_sec": 14.94
   },
   "mutation": {
    "total": 12,
@@ -4645,14 +4645,14 @@
    "ambiguities": []
   },
   "timing_sec": {
-   "specify": 0.0,
-   "implement": 0.2,
+   "specify": 0.1,
+   "implement": 0.3,
    "testgen": 0.0,
-   "validate_docker": 35.5,
-   "grader": 34.2,
-   "mutation": 66.8,
-   "anti_cheat": 17.0,
-   "alignment": 0.1
+   "validate_docker": 2.2,
+   "grader": 0.1,
+   "mutation": 18.6,
+   "anti_cheat": 1.9,
+   "alignment": 0.0
   },
   "llm_usage": [
    {

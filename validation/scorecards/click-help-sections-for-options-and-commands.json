@@ -6,9 +6,9 @@
   "test_strength": 10.0,
   "diversity_distance": 8.5,
   "difficulty": 5.0,
-  "cost": 9.1
+  "cost": 10
  },
- "overall": 8.3,
+ "overall": 8.4,
  "judge": {
   "spec_clarity": {
    "score": 9,
@@ -21,11 +21,11 @@
   "suggested_improvement": "Allow help_sections_order to also position the built-in Options/Commands sections."
  },
  "cost": {
-  "input_tokens": 85297,
-  "output_tokens": 6087,
-  "usd": 0.4629,
-  "minutes": 2.9,
-  "usage_estimated": true
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd": 0,
+  "minutes": 0.4,
+  "usage_estimated": false
  },
  "difficulty": "easy (always solved)"
 }

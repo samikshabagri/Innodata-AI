@@ -84,18 +84,34 @@ flowchart LR
 
 ## Quick start (judges: replay mode, no API key)
 
-Requirements: Docker (daemon running), Python **3.12** (Harbor 0.25 needs ≥ 3.12), git,
-make. Network is needed once, to clone click and build the image; the tests themselves run
-offline.
+Requirements: Docker (daemon running, Linux containers), Python **≥ 3.12** (Harbor 0.25
+needs it), git. No API key. Network is needed once, to clone click and build the image; the
+tests themselves run offline. Pick whichever entry point fits the machine; all of them run
+the same preflight check first and stop with a concrete fix if something is missing:
+
+| Machine | One command | Without Harbor (faster) |
+|---|---|---|
+| Linux / macOS | `./run.sh` | `SKIP_HARBOR=1 ./run.sh` |
+| Windows (PowerShell, no make/bash) | `powershell -ExecutionPolicy Bypass -File .\run.ps1` | `... .\run.ps1 -SkipHarbor` |
+| Any host with only Docker (no local Python) | `docker/run.sh` | `docker/run.sh all` |
+| With make | `make verify` | `make all` |
+
+```bash
+python -m crucible doctor   # preflight only: python, docker, harbor, cache, line endings, network
+```
+
+Step by step with make:
 
 ```bash
 git clone <this repo> crucible && cd crucible
-make all          # setup + regenerate the 5 tasks from cache/ + report  (~40 min, mostly Docker)
+make all          # setup + doctor + regenerate the 5 tasks from cache/ + report  (~40 min, mostly Docker)
 make harbor       # official Harbor runs: nop once + oracle 3x per task   (~20 min)
 make reproducible # git diff --exit-code tasks/  -> regenerated tasks are byte-identical
 ```
 
-`./run.sh` does all of the above in one go (`SKIP_HARBOR=1 ./run.sh` skips Harbor).
+`docker/run.sh` builds `docker/Dockerfile` (Python 3.12, git, Docker CLI + Compose, pinned
+deps) and drives the **host** Docker daemon through `/var/run/docker.sock`, mounting the repo
+at the same absolute path so the task containers and Harbor see the same files.
 Do not regenerate `tasks/` while `harbor`/`calibrate` is running (they read the same folders).
 Replay mode is the default: every LLM call is looked up by the SHA-256 of its prompt in
 `cache/llm/`; a missing entry is a hard, clearly explained error — never a silent API
@@ -112,6 +128,14 @@ for t in tasks/*/; do
 done
 harbor lint tasks/*
 ```
+
+### Troubleshooting
+
+- `python -m crucible doctor` checks Python ≥ 3.12, Docker (Linux containers), Harbor and the
+  replay cache, and prints a fix for anything missing.
+- `EnvironmentStartTimeoutError` from `harbor run` means Docker did not start the container in
+  time (seen once after the host had been idle for hours). It is a host problem, not a task
+  problem: restart Docker Desktop and re-run the same command.
 
 ## Live mode (regenerate with a model)
 

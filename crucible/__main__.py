@@ -73,7 +73,7 @@ def cmd_generate(cfg, llm, force: bool) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="crucible", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["all", "generate", "prepare", "harbor", "calibrate", "report",
-                                        "answer", "pending", "collect-attempts"])
+                                        "answer", "pending", "collect-attempts", "doctor"])
     ap.add_argument("--config", default=None)
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--replay", dest="mode", action="store_const", const="replay", help="use cached LLM responses only (default)")
@@ -89,6 +89,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ws", help="collect-attempts: root of blind agent workspaces")
     ap.add_argument("--provenance", default="claude-opus-5-5 via Claude Code session (no API key)")
     args = ap.parse_args(argv)
+    if args.command == "doctor":
+        from . import doctor
+        return doctor.main()
 
     cfg = load_config(args.config)
     log.configure(cfg.paths.validation / "logs" / "pipeline.jsonl")

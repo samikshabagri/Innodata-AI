@@ -6,9 +6,9 @@
   "test_strength": 9.2,
   "diversity_distance": 8.5,
   "difficulty": 5.0,
-  "cost": 8.8
+  "cost": 10
  },
- "overall": 8.1,
+ "overall": 8.3,
  "judge": {
   "spec_clarity": {
    "score": 9,
@@ -21,11 +21,11 @@
   "suggested_improvement": "Say whether prompts should list deprecated choices."
  },
  "cost": {
-  "input_tokens": 110110,
-  "output_tokens": 9023,
-  "usd": 0.6209,
-  "minutes": 2.6,
-  "usage_estimated": true
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd": 0,
+  "minutes": 0.4,
+  "usage_estimated": false
  },
  "difficulty": "easy (always solved)"
 }

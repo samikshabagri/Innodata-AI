@@ -8,11 +8,11 @@ Baseline: 2434 existing tests pass in all 3 baseline runs (flaky excluded: 0).
 
 | Task | Category | F2P | P2P | Harbor nop | Harbor oracle (3 runs) | Mutation kill | Partial-credit mutants | Cheater reward | Difficulty (solve rate) | Score |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `click-deprecated-choices-and-completion` | completion_testing | 27 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92%) | 7 | 0.1111 | easy (always solved) (1.0) | 8.1 |
-| `click-duration-type-with-iso-and-formatting` | param_type | 104 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100%) | 11 | 0.3654 | medium (0.5) | 8.8 |
-| `click-envvar-files-with-context-default` | env_defaults | 30 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92%) | 8 | 0.4333 | easy (always solved) (1.0) | 8.1 |
-| `click-help-sections-for-options-and-commands` | help_formatting | 12 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100%) | 3 | 0.0 | easy (always solved) (1.0) | 8.3 |
-| `click-option-constraints-with-required-when` | option_interactions | 30 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92%) | 7 | 0.5333 | easy (always solved) (1.0) | 8.0 |
+| `click-deprecated-choices-and-completion` | completion_testing | 27 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92%) | 7 | 0.1111 | easy (always solved) (1.0) | 8.3 |
+| `click-duration-type-with-iso-and-formatting` | param_type | 104 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100%) | 11 | 0.3654 | medium (0.5) | 9.2 |
+| `click-envvar-files-with-context-default` | env_defaults | 30 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92%) | 8 | 0.4333 | easy (always solved) (1.0) | 8.3 |
+| `click-help-sections-for-options-and-commands` | help_formatting | 12 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100%) | 3 | 0.0 | easy (always solved) (1.0) | 8.4 |
+| `click-option-constraints-with-required-when` | option_interactions | 30 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92%) | 7 | 0.5333 | easy (always solved) (1.0) | 8.1 |
 
 All Harbor checks passed: **True**
 
@@ -86,7 +86,7 @@ Accepted by the gates but not needed (lower ranked backups): param_type-02, para
 | haiku — Claude Haiku (Claude Code subagent, model alias 'haiku') | 1.0, 1.0, 1.0 | 1.0 |
 | sonnet — Claude Sonnet (Claude Code subagent, model alias 'sonnet') | 1.0, 1.0, 1.0 | 1.0 |
 
-Scorecard: spec_clarity 9, realism 8, test_strength 9.2, diversity_distance 8.5, difficulty 5.0, cost 8.8 → overall **8.1**/10
+Scorecard: spec_clarity 9, realism 8, test_strength 9.2, diversity_distance 8.5, difficulty 5.0, cost 10 → overall **8.3**/10
 
 > Judge (clarity): Every listing that hides deprecated choices is enumerated, the warning format and sources are exact, and the fallback rule is defined per candidate list.
 > Judge (realism): Deprecating individual choice values is a realistic migration need and fits click's existing deprecation features; modest, backwards-compatible change.
@@ -128,7 +128,7 @@ Scorecard: spec_clarity 9, realism 8, test_strength 9.2, diversity_distance 8.5,
 | haiku — Claude Haiku (Claude Code subagent, model alias 'haiku') | 1.0, 1.0, 0.0 | 0.667 |
 | sonnet — Claude Sonnet (Claude Code subagent, model alias 'sonnet') | 0.9712, 0.9712, 1.0 | 0.333 |
 
-Scorecard: spec_clarity 9, realism 7, test_strength 10.0, diversity_distance 9.0, difficulty 10.0, cost 8.1 → overall **8.8**/10
+Scorecard: spec_clarity 9, realism 7, test_strength 10.0, diversity_distance 9.0, difficulty 10.0, cost 10 → overall **9.2**/10
 
 > Judge (clarity): Two grammars, the sign rule, canonical formatting and the help integration are each specified with examples and verbatim messages; after the alignment repair no rule is left to interpretation.
 > Judge (realism): A Duration type with ISO input and a canonical formatter is useful and matches DateTime, but at ~240 changed lines (incl. docstrings) it is at the upper end for a single PR; maintainers might ask to split formatting/help from parsing.
@@ -168,7 +168,7 @@ Scorecard: spec_clarity 9, realism 7, test_strength 10.0, diversity_distance 9.0
 | haiku — Claude Haiku (Claude Code subagent, model alias 'haiku') | 1.0, 1.0, 1.0 | 1.0 |
 | sonnet — Claude Sonnet (Claude Code subagent, model alias 'sonnet') | 1.0, 1.0, 1.0 | 1.0 |
 
-Scorecard: spec_clarity 9, realism 8, test_strength 9.2, diversity_distance 8.5, difficulty 5.0, cost 8.9 → overall **8.1**/10
+Scorecard: spec_clarity 9, realism 8, test_strength 9.2, diversity_distance 8.5, difficulty 5.0, cost 10 → overall **8.3**/10
 
 > Judge (clarity): Precedence, inheritance, the three-state option setting, file splitting rules, help listing and errors are all spelled out.
 > Judge (realism): The *_FILE convention is widely used; a context-wide default mirrors auto_envvar_prefix and is a natural fit.
@@ -208,7 +208,7 @@ Scorecard: spec_clarity 9, realism 8, test_strength 9.2, diversity_distance 8.5,
 | haiku — Claude Haiku (Claude Code subagent, model alias 'haiku') | 1.0, 1.0, 1.0 | 1.0 |
 | sonnet — Claude Sonnet (Claude Code subagent, model alias 'sonnet') | 1.0, 1.0, 1.0 | 1.0 |
 
-Scorecard: spec_clarity 9, realism 8, test_strength 10.0, diversity_distance 8.5, difficulty 5.0, cost 9.1 → overall **8.3**/10
+Scorecard: spec_clarity 9, realism 8, test_strength 10.0, diversity_distance 8.5, difficulty 5.0, cost 10 → overall **8.4**/10
 
 > Judge (clarity): Section placement, ordering, per-section truncation and same-named sections are explicit, with a byte-exact example.
 > Judge (realism): Grouped help for options and commands is a common request and stays small and backwards compatible.
@@ -248,7 +248,7 @@ Scorecard: spec_clarity 9, realism 8, test_strength 10.0, diversity_distance 8.5
 | haiku — Claude Haiku (Claude Code subagent, model alias 'haiku') | 1.0, 1.0, 1.0 | 1.0 |
 | sonnet — Claude Sonnet (Claude Code subagent, model alias 'sonnet') | 1.0, 1.0, 1.0 | 1.0 |
 
-Scorecard: spec_clarity 9, realism 7, test_strength 9.2, diversity_distance 8.5, difficulty 5.0, cost 9.0 → overall **8.0**/10
+Scorecard: spec_clarity 9, realism 7, test_strength 9.2, diversity_distance 8.5, difficulty 5.0, cost 10 → overall **8.1**/10
 
 > Judge (clarity): The two notions of 'present' are defined precisely and contrasted with an example; check order and messages are exact.
 > Judge (realism): Declarative constraints are a long-standing request; required_when adds real value, though maintainers may debate the API surface of three new keyword arguments.
@@ -292,8 +292,8 @@ Categories distinct: True; passed: **True** (thresholds {'tfidf_cosine': 0.5, 's
 
 ## Cost and speed
 
-- LLM calls: 69; tokens in/out: 978,178/84,961; estimated cost $5.61; **$1.12 per validated task**
-- Generation wall time per stage (s): {'prepare': 58.5, 'analyse': 7.3, 'ideate': 11.4, 'select': 1056.9, 'harden': 1145.4}
+- LLM calls: 12; tokens in/out: 45,404/6,761; estimated cost $0.32; **$0.06 per validated task**
+- Generation wall time per stage (s): {'prepare': 3.3, 'analyse': 7.0, 'ideate': 10.2, 'select': 0.0, 'harden': 2.1}
 - Token counts for session-authored responses are estimated (chars/4) and priced at claude-opus-5-5 list price.
 
 ## Failures seen during development
