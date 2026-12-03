@@ -182,7 +182,7 @@ API.
 ## 7. Costs and speed
 
 For this submission, generation made **68 distinct LLM calls** (ideation, 10 specs, implementations
-and test modules, 6 repairs, 10 cheaters, 11 alignment reviews, 5 hardening proposals, 2
+and test modules, 5 repairs, 10 cheaters, 11 alignment reviews, 5 hardening proposals, 2
 diversity judges) totalling ≈ 926 k input / 85 k output tokens, **≈ $5.39 at Opus 5.5 list
 price, i.e. ≈ $1.08 per validated task** (token counts estimated, see §5; the five original
 tasks that were later hardened are included in that cost). Wall time is dominated by Docker: the
