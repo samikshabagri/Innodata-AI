@@ -6,9 +6,9 @@
   "test_strength": 10.0,
   "diversity_distance": 9.0,
   "difficulty": 10.0,
-  "cost": 10
+  "cost": 8.1
  },
- "overall": 9.2,
+ "overall": 8.8,
  "judge": {
   "spec_clarity": {
    "score": 9,
@@ -21,11 +21,11 @@
   "suggested_improvement": "Consider splitting Duration.format/help rendering into a follow-up PR."
  },
  "cost": {
-  "input_tokens": 0,
-  "output_tokens": 0,
-  "usd": 0,
-  "minutes": 0.7,
-  "usage_estimated": false
+  "input_tokens": 175419,
+  "output_tokens": 13410,
+  "usd": 0.9699,
+  "minutes": 6.1,
+  "usage_estimated": true
  },
  "difficulty": "medium"
 }

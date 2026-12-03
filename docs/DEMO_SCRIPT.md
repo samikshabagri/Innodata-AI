@@ -83,5 +83,5 @@ Show `validation/harbor_results.json` summary.
 
 **3:25 – 3:40 · Close** *(dashboard tiles)*
 
-> "Five diverse, validated feature tasks, reproducible byte-for-byte with one command, for a
-> few dollars of model time per task. That's Crucible."
+> "Five diverse, validated feature tasks, reproducible byte-for-byte with one command, for about a
+> dollar of model time per task. That's Crucible."

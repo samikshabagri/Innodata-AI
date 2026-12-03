@@ -161,7 +161,7 @@ Evaluation data for coding agents is only valuable if it is *correct*, *hard to 
 only if the reference passes and the unmodified repo fails, if ≥ 90 % of deliberately
 broken solutions are caught, if a hard-coding "cheater" cannot score 1.0, if an LLM
 reviewer finds no hidden requirement, and if real Harbor agrees. Each validated task costs
-cents of model time, and anyone can regenerate the exact same bytes without an API key.
+about a dollar of model time, and anyone can regenerate the exact same bytes without an API key.
 
 ## Team
 

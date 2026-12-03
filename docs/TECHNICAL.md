@@ -181,12 +181,13 @@ API.
 
 ## 7. Costs and speed
 
-For this submission, generation made {calls} LLM calls (ideation, specs, implementations,
-test modules, repairs, cheaters, alignment reviews, hardening and diversity judges), see
-`validation/results.json` → `cost_totals` for exact token and dollar figures (token counts
-estimated, see §5). Wall time is dominated by Docker: the
+For this submission, generation made **69 LLM calls** (ideation, 10 specs, implementations
+and test modules, 6 repairs, 10 cheaters, 11 alignment reviews, 5 hardening proposals, 2
+diversity judges) totalling ≈ 978 k input / 85 k output tokens, **≈ $5.61 at Opus 5.5 list
+price, i.e. ≈ $1.12 per validated task** (token counts estimated, see §5; the five original
+tasks that were later hardened are included in that cost). Wall time is dominated by Docker: the
 baseline (3 full suites) plus validation of five candidates — gold, clean, local nop/oracle,
-12 mutants, cheater — took **23 minutes** in a from-scratch replay on a fresh clone (22-core
+12 mutants, cheater — took **38 minutes** (including the hardening round) in a from-scratch replay on a fresh clone (22-core
 laptop, base image already pulled; building it adds ~2–3 minutes); the official Harbor runs
 add ~10 minutes (3 trials in parallel, ~75 s each). Per-task tokens, USD and minutes are
 in `validation/scorecards/`.

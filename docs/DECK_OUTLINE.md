@@ -21,7 +21,7 @@ Numbers come from `validation/results.json`; the dashboard screenshot is
 
 5. **Pipeline stages in numbers** — click 8.5.1 (`cf19179e`), 2,434 existing tests ×3
    baseline runs, 0 flaky · 30 ideas → 18 pass gates → 5 validated tasks → all 5 solved by
-   every agent → 5 hardened variants re-validated · automatic repairs: 6 (incl. one driven by
+   every agent → 5 hardened variants re-validated · automatic repairs: 5 (incl. one driven by
    the alignment reviewer) · all tests offline.
 
 6. **Sample task** — `click-duration-type-with-iso-and-formatting`: excerpt of
@@ -46,7 +46,7 @@ Numbers come from `validation/results.json`; the dashboard screenshot is
     (honest finding, next step: more hardening rounds).
 
 11. **Repeatability and cost** — `make all` in replay mode, no API key; byte-identical
-    `tasks/` (`make reproducible`); pinned image + deps; LLM cost per validated task; CI
+    `tasks/` (`make reproducible`); pinned image + deps; ≈ $1.12 of LLM cost per validated task (≈ 38 min end-to-end); CI
     runs replay + lint on every push.
 
 12. **Why it matters for Innodata / team** — high-quality, provably valid eval data at low

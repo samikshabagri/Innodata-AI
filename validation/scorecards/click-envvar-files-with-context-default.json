@@ -6,9 +6,9 @@
   "test_strength": 9.2,
   "diversity_distance": 8.5,
   "difficulty": 5.0,
-  "cost": 10
+  "cost": 8.9
  },
- "overall": 8.3,
+ "overall": 8.1,
  "judge": {
   "spec_clarity": {
    "score": 9,
@@ -21,11 +21,11 @@
   "suggested_improvement": "Clarify behaviour for undecodable (non-UTF-8) files."
  },
  "cost": {
-  "input_tokens": 0,
-  "output_tokens": 0,
-  "usd": 0,
-  "minutes": 0.3,
-  "usage_estimated": false
+  "input_tokens": 87046,
+  "output_tokens": 9053,
+  "usd": 0.5292,
+  "minutes": 3.8,
+  "usage_estimated": true
  },
  "difficulty": "easy (always solved)"
 }
