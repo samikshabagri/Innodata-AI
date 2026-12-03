@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -125,6 +126,19 @@ def image_exists(tag: str) -> bool:
     return run(["docker", "image", "inspect", tag], check=False).returncode == 0
 
 
+def hand_back(*container_paths: str) -> str:
+    """Shell suffix that gives files a container wrote into bind mounts back to the host user.
+
+    Test containers run as root. On a Linux host the files they create in mounted folders are
+    then owned by root, and the pipeline (a normal user) cannot overwrite or delete them on the
+    next run (PermissionError). Docker Desktop (Windows/macOS) maps ownership, so it is a no-op
+    there; on Windows hosts os.getuid does not exist and nothing is added.
+    """
+    if not hasattr(os, "getuid"):
+        return ""
+    return f"; chown -R {os.getuid()}:{os.getgid()} {' '.join(container_paths)} 2>/dev/null || true"
+
+
 def run_grader(image: str, tests_dir: Path, patch: str | None, out_dir: Path, timeout: int = 900) -> dict[str, Any]:
     """Run tests/test.sh exactly as Harbor's verifier would (offline container).
 
@@ -142,7 +156,7 @@ def run_grader(image: str, tests_dir: Path, patch: str | None, out_dir: Path, ti
                 "-v", f"{tests_dir.resolve()}:/tests:ro",
                 "-v", f"{pdir.resolve()}:/tmp/agent_patch:ro",
                 "-v", f"{out_dir.resolve()}:/logs/verifier",
-                image, "bash", "/tests/test.sh",
+                image, "bash", "-c", "bash /tests/test.sh; rc=$?" + hand_back("/logs/verifier") + "; exit $rc",
             ],
             check=False,
             timeout=timeout,
@@ -169,7 +183,7 @@ def run_pytest_report(image: str, plugin_dir: Path, out_dir: Path, pytest_args: 
         if extra_file is not None and dest:
             shutil.copy(extra_file, t / extra_file.name)
             script += f"cp /x/{extra_file.name} {dest}; "
-        script += "PYTHONPATH=/x CRUCIBLE_REPORT=/out/test_results.json PYTHONDONTWRITEBYTECODE=1 python -m pytest -p crucible_report " + " ".join(pytest_args) + " > /out/pytest.log 2>&1 || true"
+        script += "PYTHONPATH=/x CRUCIBLE_REPORT=/out/test_results.json PYTHONDONTWRITEBYTECODE=1 python -m pytest -p crucible_report " + " ".join(pytest_args) + " > /out/pytest.log 2>&1 || true" + hand_back("/out")
         run(
             ["docker", "run", "--rm", "--network", "none", "-v", f"{t.resolve()}:/x:ro",
              "-v", f"{out_dir.resolve()}:/out", image, "bash", "-c", script],
