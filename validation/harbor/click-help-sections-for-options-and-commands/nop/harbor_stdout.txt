@@ -1,0 +1,28 @@
+  1/1 Mean: 0.000 ---------------------------------------- 0:02:04 0:00:00
+
+adhoc • nop
+┌────────┬────────────┬───────┐
+│ Trials │ Exceptions │  Mean │
+├────────┼────────────┼───────┤
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┌────────┬───────┐
+│ Reward │ Count │
+├────────┼───────┤
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 2m 4s
+Results written to 
+C:\Users\lenovo\Desktop\innodata\jobs\click-help-sections-for-options-and-comma
+nds\nop\result.json
+Inspect results by running `harbor view 
+C:\Users\lenovo\Desktop\innodata\jobs\click-help-sections-for-options-and-comma
+nds`
+Share results by running `harbor upload 
+C:\Users\lenovo\Desktop\innodata\jobs\click-help-sections-for-options-and-comma
+nds\nop`
+
+14:38:32 - LiteLLM:WARNING: get_model_cost_map.py:448 - LiteLLM: Failed to fetch remote model cost map from https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: error fetching https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json: upstream request timed out: deadline has elapsed. Falling back to local backup.

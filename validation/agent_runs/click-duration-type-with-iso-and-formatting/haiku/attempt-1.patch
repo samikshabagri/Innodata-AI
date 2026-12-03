@@ -1,0 +1,372 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..7e3ff72 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3420,6 +3420,16 @@ class Option(Parameter):
+ 
+         return self.get_help_spec(ctx), help
+ 
++    def _convert_duration_default(self, value: t.Any, ctx: Context) -> t.Any:
++        """Convert a default for the help text with this option's
++        :class:`~click.types.Duration` type. Returns ``None`` if the default
++        cannot be converted.
++        """
++        try:
++            return self.type.convert(value, self, ctx)
++        except BadParameter:
++            return None
++
+     def get_help_extra(self, ctx: Context) -> types.OptionHelpExtra:
+         extra: types.OptionHelpExtra = {}
+ 
+@@ -3482,6 +3492,10 @@ class Option(Parameter):
+                 default_string = ""
+             elif isinstance(default_value, str) and default_value == "":
+                 default_string = '""'
++            elif isinstance(self.type, types.Duration) and (
++                duration := self._convert_duration_default(default_value, ctx)
++            ) is not None:
++                default_string = types.Duration.format(duration)
+             else:
+                 default_string = str(default_value)
+ 
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..b840dc9 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@ import abc
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -590,6 +592,309 @@ class DateTime(ParamType[datetime]):
+         return "DateTime"
+ 
+ 
++class DurationInfoDict(ParamTypeInfoDict):
++    min: timedelta | None
++    max: timedelta | None
++    allow_negative: bool
++
++
++_DURATION_NUMBER = r"[0-9]+(?:\.[0-9]+)?"
++_DURATION_BARE_RE = re.compile(_DURATION_NUMBER)
++_DURATION_COMPACT_RE = re.compile(rf"(?:{_DURATION_NUMBER}(?:ms|[wdhms]))+")
++_DURATION_COMPACT_PART_RE = re.compile(rf"({_DURATION_NUMBER})(ms|[wdhms])")
++_DURATION_ISO_WEEKS_RE = re.compile(rf"P(?P<weeks>{_DURATION_NUMBER})W")
++_DURATION_ISO_RE = re.compile(
++    rf"P(?:(?P<years>{_DURATION_NUMBER})Y)?"
++    rf"(?:(?P<months>{_DURATION_NUMBER})M)?"
++    rf"(?:(?P<days>{_DURATION_NUMBER})D)?"
++    rf"(?P<time>T(?:(?P<hours>{_DURATION_NUMBER})H)?"
++    rf"(?:(?P<minutes>{_DURATION_NUMBER})M)?"
++    rf"(?:(?P<seconds>{_DURATION_NUMBER})S)?)?"
++)
++# Microseconds per unit. ``m`` is minutes in both the compact and the ISO
++# time syntax; ISO months (``M`` before ``T``) are rejected separately.
++_DURATION_UNIT_US: dict[str, int] = {
++    "w": 604_800_000_000,
++    "d": 86_400_000_000,
++    "h": 3_600_000_000,
++    "m": 60_000_000,
++    "s": 1_000_000,
++    "ms": 1_000,
++}
++_DURATION_UNIT_RANK: dict[str, int] = {
++    "w": 0,
++    "d": 1,
++    "h": 2,
++    "m": 3,
++    "s": 4,
++    "ms": 5,
++}
++
++
++class _UnfixedLengthError(ValueError):
++    """An ISO 8601 duration uses years or months."""
++
++
++def _duration_from_parts(parts: list[tuple[str, int]]) -> timedelta:
++    """Sum ``(amount, microseconds_per_unit)`` pairs exactly, where ``amount``
++    is a non-negative decimal string, and round the result to the nearest
++    microsecond (ties to even).
++    """
++    scale = 10 ** max((len(amount.partition(".")[2]) for amount, _m in parts), default=0)
++    total = 0
++
++    for amount, unit_us in parts:
++        whole, _point, frac = amount.partition(".")
++        digits = int(whole + frac)
++        total += digits * unit_us * (scale // 10 ** len(frac))
++
++    micros, rem = divmod(total, scale)
++
++    if 2 * rem > scale or (2 * rem == scale and micros % 2 == 1):
++        micros += 1
++
++    return timedelta(microseconds=micros)
++
++
++class Duration(ParamType[timedelta]):
++    """The Duration type converts compact (``1h30m``, ``90s``) and ISO 8601
++    (``PT1H30M``) strings, as well as numbers of seconds and
++    :class:`datetime.timedelta` objects, into :class:`datetime.timedelta`
++    values.
++
++    :param min: The inclusive lower bound of accepted durations.
++    :param max: The inclusive upper bound of accepted durations.
++    :param allow_negative: Accept negative durations. A leading ``-`` negates
++        the whole value.
++
++    .. versionadded:: 8.5
++    """
++
++    name = "duration"
++
++    min: timedelta | None
++    max: timedelta | None
++    allow_negative: bool
++
++    def __init__(
++        self,
++        min: timedelta | None = None,
++        max: timedelta | None = None,
++        allow_negative: bool = False,
++    ) -> None:
++        self.min = min
++        self.max = max
++        self.allow_negative = allow_negative
++
++    def to_info_dict(self) -> DurationInfoDict:
++        return {
++            "min": self.min,
++            "max": self.max,
++            "allow_negative": self.allow_negative,
++            **super().to_info_dict(),
++        }
++
++    @staticmethod
++    def format(value: timedelta) -> str:
++        """Return the canonical compact form of a duration, such as ``1h30m``
++        or ``1.0005s``.
++        """
++        if value == timedelta(0):
++            return "0s"
++
++        if value < timedelta(0):
++            return f"-{Duration.format(-value)}"
++
++        total_us = value // timedelta(microseconds=1)
++        weeks, rem = divmod(total_us, _DURATION_UNIT_US["w"])
++        days, rem = divmod(rem, _DURATION_UNIT_US["d"])
++        hours, rem = divmod(rem, _DURATION_UNIT_US["h"])
++        minutes, rem = divmod(rem, _DURATION_UNIT_US["m"])
++        parts = [
++            f"{count}{unit}"
++            for count, unit in ((weeks, "w"), (days, "d"), (hours, "h"), (minutes, "m"))
++            if count
++        ]
++
++        if rem % 1_000 == 0:
++            whole_seconds, millis = divmod(rem // 1_000, 1_000)
++            if whole_seconds:
++                parts.append(f"{whole_seconds}s")
++            if millis:
++                parts.append(f"{millis}ms")
++        else:
++            whole_seconds, micros = divmod(rem, 1_000_000)
++            fraction = f"{micros:06d}".rstrip("0")
++            parts.append(f"{whole_seconds}.{fraction}s")
++
++        return "".join(parts)
++
++    def _parse_compact(self, text: str) -> timedelta:
++        parts: list[tuple[str, int]] = []
++        last_rank = -1
++
++        for amount, unit in _DURATION_COMPACT_PART_RE.findall(text):
++            rank = _DURATION_UNIT_RANK[unit]
++
++            if rank <= last_rank:
++                raise ValueError(text)
++
++            last_rank = rank
++            parts.append((amount, _DURATION_UNIT_US[unit]))
++
++        return _duration_from_parts(parts)
++
++    def _parse_iso(self, text: str) -> timedelta:
++        weeks = _DURATION_ISO_WEEKS_RE.fullmatch(text)
++
++        if weeks is not None:
++            return _duration_from_parts(
++                [(weeks.group("weeks"), _DURATION_UNIT_US["w"])]
++            )
++
++        match = _DURATION_ISO_RE.fullmatch(text)
++
++        if match is None:
++            raise ValueError(text)
++
++        years = match.group("years")
++        months = match.group("months")
++        days = match.group("days")
++        time = match.group("time")
++        hours = match.group("hours")
++        minutes = match.group("minutes")
++        seconds = match.group("seconds")
++
++        if all(part is None for part in (years, months, days, time)):
++            raise ValueError(text)
++
++        if time is not None and all(
++            part is None for part in (hours, minutes, seconds)
++        ):
++            raise ValueError(text)
++
++        if years is not None or months is not None:
++            raise _UnfixedLengthError(text)
++
++        parts: list[tuple[str, int]] = []
++
++        for amount, unit in (
++            (days, "d"),
++            (hours, "h"),
++            (minutes, "m"),
++            (seconds, "s"),
++        ):
++            if amount is not None:
++                parts.append((amount, _DURATION_UNIT_US[unit]))
++
++        return _duration_from_parts(parts)
++
++    def _parse_text(self, text: str) -> timedelta:
++        """Parse a string without its sign and surrounding whitespace."""
++        if text.startswith("P"):
++            return self._parse_iso(text)
++
++        if _DURATION_BARE_RE.fullmatch(text):
++            return _duration_from_parts([(text, 1_000_000)])
++
++        if _DURATION_COMPACT_RE.fullmatch(text):
++            return self._parse_compact(text)
++
++        raise ValueError(text)
++
++    def _convert_str(
++        self, value: str, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        text = value.strip()
++        negative = text.startswith("-")
++
++        if negative:
++            if not self.allow_negative:
++                self.fail(
++                    _(
++                        "{value!r} is negative, but negative durations are not allowed."
++                    ).format(value=value),
++                    param,
++                    ctx,
++                )
++
++            text = text[1:]
++
++        try:
++            result = self._parse_text(text)
++        except _UnfixedLengthError:
++            self.fail(
++                _("{value!r} uses years or months, which have no fixed length.").format(
++                    value=value
++                ),
++                param,
++                ctx,
++            )
++        except (ValueError, OverflowError):
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        return -result if negative else result
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, str):
++            result = self._convert_str(value, param, ctx)
++        elif isinstance(value, timedelta):
++            result = value
++        elif isinstance(value, (int, float)) and not isinstance(value, bool):
++            try:
++                result = timedelta(seconds=value)
++            except (OverflowError, ValueError):
++                self.fail(
++                    _("{value!r} is not a valid duration.").format(value=value),
++                    param,
++                    ctx,
++                )
++        else:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value),
++                param,
++                ctx,
++            )
++
++        if result < timedelta(0) and not self.allow_negative:
++            self.fail(
++                _(
++                    "{value!r} is negative, but negative durations are not allowed."
++                ).format(value=value),
++                param,
++                ctx,
++            )
++
++        if self.min is not None and result < self.min:
++            self.fail(
++                _("{value} is shorter than the minimum duration {min}.").format(
++                    value=Duration.format(result), min=Duration.format(self.min)
++                ),
++                param,
++                ctx,
++            )
++
++        if self.max is not None and result > self.max:
++            self.fail(
++                _("{value} is longer than the maximum duration {max}.").format(
++                    value=Duration.format(result), max=Duration.format(self.max)
++                ),
++                param,
++                ctx,
++            )
++
++        return result
++
++    def __repr__(self) -> str:
++        return "Duration"
++
++
+ class _NumberParamTypeBase(
+     ParamType[_ValueT_co], t.Generic[_ValueT_contra, _ValueT_co]
+ ):

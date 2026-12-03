@@ -1,0 +1,163 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..d813983 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -957,6 +957,29 @@ class Context:
+         return self._parameter_source.get(name)
+ 
+ 
++def _order_help_sections(
++    groups: cabc.Mapping[str, t.Any], preferred: cabc.Sequence[str]
++) -> list[str]:
++    """Return the named help sections in display order.
++
++    Names in ``preferred`` that are present come first, in that order. The
++    remaining names follow in the order they were first used, which is the
++    insertion order of ``groups``. Names in ``preferred`` that are not used are
++    ignored.
++    """
++    order: list[str] = []
++
++    for name in preferred:
++        if name in groups and name not in order:
++            order.append(name)
++
++    for name in groups:
++        if name not in order:
++            order.append(name)
++
++    return order
++
++
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+     Click.  A basic command handles command line parsing and might dispatch
+@@ -1047,6 +1070,8 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
++        help_sections_order: cabc.Sequence[str] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1101,12 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: The name of the help section this command is listed under in its
++        #: parent group's help.
++        self.help_group = help_group
++        #: The order of the named help sections when rendering this command's
++        #: help. Names listed here come first, in this order.
++        self.help_sections_order: tuple[str, ...] = tuple(help_sections_order or ())
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1294,17 +1325,35 @@ class Command:
+                 formatter.write_text(text)
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes all the options into the formatter if they exist."""
++        """Writes all the options into the formatter if they exist.
++
++        Options without a ``help_group`` go in the ``Options:`` section. Options
++        with a ``help_group`` go in a section named after the group, written after
++        ``Options:``, in the order given by :attr:`help_sections_order`.
++        """
+         opts = []
++        groups: dict[str, list[tuple[str, str]]] = {}
++
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
++            if rv is None or isinstance(param, Argument):
++                continue
++
++            group = getattr(param, "help_group", None)
++
++            if group is None:
+                 opts.append(rv)
++            else:
++                groups.setdefault(group, []).append(rv)
+ 
+         if opts:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        for name in _order_help_sections(groups, self.help_sections_order):
++            with formatter.section(name):
++                formatter.write_dl(groups[name])
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -1980,6 +2029,8 @@ class Group(Command):
+         after the options.
+         """
+         commands = []
++        groups: dict[str, list[tuple[str, Command]]] = {}
++
+         for subcommand in self.list_commands(ctx):
+             cmd = self.get_command(ctx, subcommand)
+             # What is this, the tool lied about a command.  Ignore it
+@@ -1988,21 +2039,33 @@ class Group(Command):
+             if cmd.hidden:
+                 continue
+ 
+-            commands.append((subcommand, cmd))
++            group = getattr(cmd, "help_group", None)
++
++            if group is None:
++                commands.append((subcommand, cmd))
++            else:
++                groups.setdefault(group, []).append((subcommand, cmd))
+ 
+         # allow for 3 times the default spacing
+         if len(commands):
+-            limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
+-
+-            rows = []
+-            for subcommand, cmd in commands:
+-                help = cmd.get_short_help_str(limit)
+-                rows.append((subcommand, help))
++            rows = self._format_command_rows(formatter, commands)
+ 
+             if rows:
+                 with formatter.section(_("Commands")):
+                     formatter.write_dl(rows)
+ 
++        for name in _order_help_sections(groups, self.help_sections_order):
++            with formatter.section(name):
++                formatter.write_dl(self._format_command_rows(formatter, groups[name]))
++
++    @staticmethod
++    def _format_command_rows(
++        formatter: HelpFormatter, commands: list[tuple[str, Command]]
++    ) -> list[tuple[str, str]]:
++        """Builds the ``(name, short help)`` rows for one command section."""
++        limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
++        return [(name, cmd.get_short_help_str(limit)) for name, cmd in commands]
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+@@ -2999,6 +3062,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3074,10 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        #: The name of the help section this option is listed under. Options
++        #: without a group stay in the ``Options:`` section.
++        self.help_group = help_group
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:

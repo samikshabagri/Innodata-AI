@@ -1,0 +1,199 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..cad3917 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -334,6 +334,7 @@ class Context:
+     token_normalize_func: t.Callable[[str], str] | None
+     resilient_parsing: bool
+     auto_envvar_prefix: str | None
++    auto_envvar_file_suffix: str | None
+     color: bool | None
+     show_default: bool | None
+     _close_callbacks: list[t.Callable[[], t.Any]]
+@@ -360,6 +361,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        auto_envvar_file_suffix: str | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -495,6 +497,15 @@ class Context:
+ 
+         self.auto_envvar_prefix = auto_envvar_prefix
+ 
++        # Suffix used to look up environment variables holding a file path, e.g.
++        # ``APP_TOKEN_FILE``. An empty string means "no suffix"; when unset, the
++        # parent context's suffix applies.
++        if auto_envvar_file_suffix == "":
++            auto_envvar_file_suffix = None
++        if auto_envvar_file_suffix is None and parent is not None:
++            auto_envvar_file_suffix = parent.auto_envvar_file_suffix
++        self.auto_envvar_file_suffix = auto_envvar_file_suffix
++
+         if color is None and parent is not None:
+             color = parent.color
+ 
+@@ -2979,6 +2990,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    envvar_file_suffix: str | t.Literal[False] | None
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3011,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        envvar_file_suffix: str | t.Literal[False] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3054,6 +3067,13 @@ class Option(Parameter):
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
+ 
++        # ``False`` disables file lookup, ``None`` inherits the context's suffix, and an
++        # empty string means no suffix, stored as ``None``.
++        if envvar_file_suffix is False:
++            self.envvar_file_suffix = False
++        else:
++            self.envvar_file_suffix = envvar_file_suffix or None
++
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+ 
+@@ -3435,9 +3455,15 @@ class Option(Parameter):
+ 
+             if envvar:
+                 if isinstance(envvar, str):
+-                    extra["envvars"] = (envvar,)
++                    names = [envvar]
+                 else:
+-                    extra["envvars"] = tuple(str(d) for d in envvar)
++                    names = [str(d) for d in envvar]
++
++                suffix = self._effective_envvar_file_suffix(ctx)
++                if suffix:
++                    names = [item for n in names for item in (n, f"{n}{suffix}")]
++
++                extra["envvars"] = tuple(names)
+ 
+         # Temporarily enable resilient parsing to avoid type casting
+         # failing for the default. Might be possible to extend this to
+@@ -3562,19 +3588,82 @@ class Option(Parameter):
+ 
+         :meta private:
+         """
+-        rv = super().resolve_envvar_value(ctx)
++        return self._resolve_envvar_source(ctx)[0]
+ 
+-        if rv is not None:
+-            return rv
++    def _effective_envvar_file_suffix(self, ctx: Context) -> str | None:
++        """The suffix used to find file-valued environment variables for this option,
++        or ``None`` if file lookup is disabled.
++        """
++        if self.envvar_file_suffix is False:
++            return None
++
++        if self.envvar_file_suffix is not None:
++            return self.envvar_file_suffix
++
++        return ctx.auto_envvar_file_suffix
++
++    def _envvar_names(self, ctx: Context) -> list[str]:
++        """The ordered environment variable names consulted for this option."""
++        names: list[str] = []
++
++        if self.envvar:
++            if isinstance(self.envvar, str):
++                names.append(self.envvar)
++            else:
++                names.extend(self.envvar)
+ 
+         if self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name:
+-            envvar = f"{ctx.auto_envvar_prefix}_{self.name.upper()}"
+-            rv = os.environ.get(envvar)
++            names.append(f"{ctx.auto_envvar_prefix}_{self.name.upper()}")
++
++        return names
++
++    def _resolve_envvar_source(self, ctx: Context) -> tuple[str | None, bool]:
++        """Return ``(raw value, from_file)`` for this option's environment variables.
++
++        A directly set variable wins over its ``NAME + suffix`` file variant, earlier
++        names win over later ones.
++        """
++        suffix = self._effective_envvar_file_suffix(ctx)
++
++        for name in self._envvar_names(ctx):
++            rv = os.environ.get(name)
+ 
+             if rv:
+-                return rv
++                return rv, False
+ 
+-        return None
++            if suffix:
++                file_var = f"{name}{suffix}"
++                path = os.environ.get(file_var)
++
++                if path:
++                    content = self._read_envvar_file(ctx, path, file_var)
++
++                    if content:
++                        return content, True
++
++        return None, False
++
++    def _read_envvar_file(self, ctx: Context, path: str, file_var: str) -> str:
++        """Read the value stored in a file referenced by an environment variable."""
++        try:
++            with open(path, encoding="utf-8", newline="") as f:
++                content = f.read()
++        except (OSError, UnicodeDecodeError):
++            raise BadParameter(
++                _("Could not read '{path}' given by environment variable {name}.").format(
++                    path=path, name=file_var
++                ),
++                ctx=ctx,
++                param=self,
++            ) from None
++
++        # Remove exactly one trailing line ending.
++        if content.endswith("\r\n"):
++            content = content[:-2]
++        elif content.endswith("\n"):
++            content = content[:-1]
++
++        return content
+ 
+     def value_from_envvar(self, ctx: Context) -> t.Any:
+         """For :class:`Option`, this method processes the raw environment variable
+@@ -3589,7 +3678,7 @@ class Option(Parameter):
+ 
+         :meta private:
+         """
+-        rv = self.resolve_envvar_value(ctx)
++        rv, from_file = self._resolve_envvar_source(ctx)
+ 
+         # Absent environment variable or an empty string is interpreted as unset.
+         if rv is None:
+@@ -3616,7 +3705,14 @@ class Option(Parameter):
+         # Split the envvar value if it is allowed to be repeated.
+         value_depth = (self.nargs != 1) + bool(self.multiple)
+         if value_depth > 0:
+-            multi_rv = self.type.split_envvar_value(rv)
++            if from_file:
++                # File values hold one value per line; blank lines are ignored.
++                lines = [
++                    line[:-1] if line.endswith("\r") else line for line in rv.split("\n")
++                ]
++                multi_rv: t.Any = [line for line in lines if line.strip()]
++            else:
++                multi_rv = self.type.split_envvar_value(rv)
+             if self.multiple and self.nargs != 1:
+                 multi_rv = batch(multi_rv, self.nargs)  # type: ignore[assignment]
+ 

@@ -1,0 +1,44 @@
+{
+ "reward": 0.0,
+ "fail_to_pass": {
+  "total": 30,
+  "passed": 0,
+  "failing": [
+   "tests/test_feature_option_constraints_with_required_when.py::test_arguments_can_be_named",
+   "tests/test_feature_option_constraints_with_required_when.py::test_attributes_are_tuples",
+   "tests/test_feature_option_constraints_with_required_when.py::test_checks_run_after_all_parameters_processed",
+   "tests/test_feature_option_constraints_with_required_when.py::test_conflict_declared_on_one_side_only",
+   "tests/test_feature_option_constraints_with_required_when.py::test_conflict_is_a_usage_error",
+   "tests/test_feature_option_constraints_with_required_when.py::test_conflicts_checked_before_dependencies",
+   "tests/test_feature_option_constraints_with_required_when.py::test_conflicts_reported_before_required_when_of_later_option",
+   "tests/test_feature_option_constraints_with_required_when.py::test_default_does_not_count_as_provided",
+   "tests/test_feature_option_constraints_with_required_when.py::test_default_map_does_not_count_as_provided",
+   "tests/test_feature_option_constraints_with_required_when.py::test_dependency_missing",
+   "tests/test_feature_option_constraints_with_required_when.py::test_environment_counts_as_provided",
+   "tests/test_feature_option_constraints_with_required_when.py::test_error_hint_includes_envvar_when_shown",
+   "tests/test_feature_option_constraints_with_required_when.py::test_first_violation_in_parameter_order",
+   "tests/test_feature_option_constraints_with_required_when.py::test_options_alone_are_fine",
+   "tests/test_feature_option_constraints_with_required_when.py::test_other_parameter_named_by_its_error_hint",
+   "tests/test_feature_option_constraints_with_required_when.py::test_own_default_does_not_satisfy_required_when",
+   "tests/test_feature_option_constraints_with_required_when.py::test_prompt_counts_as_provided",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_any_entry_and_order",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_compares_converted_value",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_condition_not_met",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_default_map_counts_as_value",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_environment_and_prompt_count_as_provided",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_satisfied_by_providing_option",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_skipped_with_resilient_parsing",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_triggered_by_default_value",
+   "tests/test_feature_option_constraints_with_required_when.py::test_required_when_with_flag_and_argument",
+   "tests/test_feature_option_constraints_with_required_when.py::test_resilient_parsing_skips_checks",
+   "tests/test_feature_option_constraints_with_required_when.py::test_unknown_name_raises_type_error[conflicts_with]",
+   "tests/test_feature_option_constraints_with_required_when.py::test_unknown_name_raises_type_error[depends_on]",
+   "tests/test_feature_option_constraints_with_required_when.py::test_unknown_name_raises_type_error[required_when]"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "passed": 2434,
+  "failing": []
+ }
+}

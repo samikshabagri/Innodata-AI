@@ -1,0 +1,194 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..4701b99 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -5,6 +5,7 @@ import enum
+ import errno
+ import inspect
+ import os
++import re
+ import sys
+ import typing as t
+ from abc import ABC
+@@ -235,6 +236,9 @@ class Context:
+                                from environment variables is disabled.  This
+                                does not affect manually set environment
+                                variables which are always read.
++    :param auto_envvar_file_suffix: suffix for environment variables naming a
++                               file whose content provides an option's value.
++                               Inherited from the parent context if ``None``.
+     :param default_map: a dictionary (like object) with default values
+                         for parameters.
+     :param terminal_width: the width of the terminal.  The default is
+@@ -334,6 +338,7 @@ class Context:
+     token_normalize_func: t.Callable[[str], str] | None
+     resilient_parsing: bool
+     auto_envvar_prefix: str | None
++    auto_envvar_file_suffix: str | None
+     color: bool | None
+     show_default: bool | None
+     _close_callbacks: list[t.Callable[[], t.Any]]
+@@ -360,6 +365,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        auto_envvar_file_suffix: str | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -495,6 +501,15 @@ class Context:
+ 
+         self.auto_envvar_prefix = auto_envvar_prefix
+ 
++        if not auto_envvar_file_suffix:
++            auto_envvar_file_suffix = None
++            if parent is not None:
++                auto_envvar_file_suffix = parent.auto_envvar_file_suffix
++
++        #: Suffix appended to environment variable names to find files whose
++        #: content provides the value (e.g. ``_FILE``).
++        self.auto_envvar_file_suffix = auto_envvar_file_suffix
++
+         if color is None and parent is not None:
+             color = parent.color
+ 
+@@ -2999,6 +3014,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        envvar_file_suffix: str | bool | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3069,9 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.envvar_file_suffix: str | bool | None = (
++            False if envvar_file_suffix is False else (envvar_file_suffix or None)
++        )
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3439,6 +3458,14 @@ class Option(Parameter):
+                 else:
+                     extra["envvars"] = tuple(str(d) for d in envvar)
+ 
++                suffix = self._effective_file_suffix(ctx)
++                if suffix:
++                    extra["envvars"] = tuple(
++                        name
++                        for var in extra["envvars"]
++                        for name in (var, f"{var}{suffix}")
++                    )
++
+         # Temporarily enable resilient parsing to avoid type casting
+         # failing for the default. Might be possible to extend this to
+         # help formatting in general.
+@@ -3552,29 +3579,68 @@ class Option(Parameter):
+             **prompt_kwargs,
+         )
+ 
++    def _effective_file_suffix(self, ctx: Context) -> str | None:
++        if self.envvar_file_suffix is False:
++            return None
++        if self.envvar_file_suffix:
++            return t.cast(str, self.envvar_file_suffix)
++        return ctx.auto_envvar_file_suffix
++
++    def _resolve_envvar(self, ctx: Context) -> tuple[str | None, bool]:
++        """Return ``(value, from_file)`` for the environment lookup."""
++        names: list[str] = []
++        if self.envvar:
++            if isinstance(self.envvar, str):
++                names.append(self.envvar)
++            else:
++                names.extend(self.envvar)
++
++        if self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name:
++            names.append(f"{ctx.auto_envvar_prefix}_{self.name.upper()}")
++
++        suffix = self._effective_file_suffix(ctx)
++
++        for name in names:
++            rv = os.environ.get(name)
++            if rv:
++                return rv, False
++
++            if suffix:
++                file_name = f"{name}{suffix}"
++                path = os.environ.get(file_name)
++                if path:
++                    try:
++                        with open(path, encoding="utf-8", newline="") as f:
++                            content = f.read()
++                    except (OSError, ValueError) as e:
++                        raise BadParameter(
++                            _(
++                                "Could not read '{path}' given by environment"
++                                " variable {name}."
++                            ).format(path=path, name=file_name),
++                            ctx=ctx,
++                            param=self,
++                        ) from e
++
++                    if content.endswith("\r\n"):
++                        content = content[:-2]
++                    elif content.endswith("\n"):
++                        content = content[:-1]
++
++                    if content:
++                        return content, True
++
++        return None, False
++
+     def resolve_envvar_value(self, ctx: Context) -> str | None:
+         """:class:`Option` resolves its environment variable the same way as
+         :func:`Parameter.resolve_envvar_value`, but it also supports
+-        :attr:`Context.auto_envvar_prefix`. If we could not find an environment from
+-        the :attr:`envvar` property, we fallback on :attr:`Context.auto_envvar_prefix`
+-        to build dynamiccaly the environment variable name using the
+-        :python:`{ctx.auto_envvar_prefix}_{self.name.upper()}` template.
++        :attr:`Context.auto_envvar_prefix` and file variables named with the
++        effective file suffix.
+ 
+         :meta private:
+         """
+-        rv = super().resolve_envvar_value(ctx)
+-
+-        if rv is not None:
+-            return rv
+-
+-        if self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name:
+-            envvar = f"{ctx.auto_envvar_prefix}_{self.name.upper()}"
+-            rv = os.environ.get(envvar)
+-
+-            if rv:
+-                return rv
+-
+-        return None
++        return self._resolve_envvar(ctx)[0]
+ 
+     def value_from_envvar(self, ctx: Context) -> t.Any:
+         """For :class:`Option`, this method processes the raw environment variable
+@@ -3589,7 +3655,7 @@ class Option(Parameter):
+ 
+         :meta private:
+         """
+-        rv = self.resolve_envvar_value(ctx)
++        rv, from_file = self._resolve_envvar(ctx)
+ 
+         # Absent environment variable or an empty string is interpreted as unset.
+         if rv is None:
+@@ -3616,7 +3682,10 @@ class Option(Parameter):
+         # Split the envvar value if it is allowed to be repeated.
+         value_depth = (self.nargs != 1) + bool(self.multiple)
+         if value_depth > 0:
+-            multi_rv = self.type.split_envvar_value(rv)
++            if from_file:
++                multi_rv = [x for x in re.split(r"\r?\n", rv) if x.strip()]
++            else:
++                multi_rv = self.type.split_envvar_value(rv)
+             if self.multiple and self.nargs != 1:
+                 multi_rv = batch(multi_rv, self.nargs)  # type: ignore[assignment]
+ 

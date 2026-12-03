@@ -2,7 +2,7 @@
  "harbor_version": "0.25.0",
  "lint": "[]",
  "tasks": {
-  "click-completion-skip-deprecated": {
+  "click-deprecated-choices-and-completion": {
    "nop_reward": 0.0,
    "oracle_rewards": [
     1.0,
@@ -11,67 +11,21 @@
    ],
    "oracle_identical": true,
    "passed": true,
-   "nop_wall_sec": 87.9,
+   "nop_wall_sec": 107.6,
    "oracle_wall_sec": [
-    75.7,
-    72.3,
-    72.7
-   ],
-   "exceptions": [],
-   "commands": [
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-completion-skip-deprecated -a nop -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-completion-skip-deprecated --no-delete -y -q --job-name nop",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-completion-skip-deprecated -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-completion-skip-deprecated --no-delete -y -q --job-name oracle-1",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-completion-skip-deprecated -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-completion-skip-deprecated --no-delete -y -q --job-name oracle-2",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-completion-skip-deprecated -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-completion-skip-deprecated --no-delete -y -q --job-name oracle-3"
-   ]
-  },
-  "click-duration-param-type": {
-   "nop_reward": 0.0,
-   "oracle_rewards": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "oracle_identical": true,
-   "passed": true,
-   "nop_wall_sec": 87.9,
-   "oracle_wall_sec": [
-    72.6,
-    82.2,
-    82.7
-   ],
-   "exceptions": [],
-   "commands": [
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-duration-param-type -a nop -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-duration-param-type --no-delete -y -q --job-name nop",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-duration-param-type -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-duration-param-type --no-delete -y -q --job-name oracle-1",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-duration-param-type -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-duration-param-type --no-delete -y -q --job-name oracle-2",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-duration-param-type -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-duration-param-type --no-delete -y -q --job-name oracle-3"
-   ]
-  },
-  "click-envvar-file-indirection": {
-   "nop_reward": 0.0,
-   "oracle_rewards": [
-    1.0,
-    1.0,
-    1.0
-   ],
-   "oracle_identical": true,
-   "passed": true,
-   "nop_wall_sec": 87.8,
-   "oracle_wall_sec": [
-    82.7,
-    80.2,
+    155.9,
+    83.0,
     80.9
    ],
    "exceptions": [],
    "commands": [
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-envvar-file-indirection -a nop -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-envvar-file-indirection --no-delete -y -q --job-name nop",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-envvar-file-indirection -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-envvar-file-indirection --no-delete -y -q --job-name oracle-1",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-envvar-file-indirection -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-envvar-file-indirection --no-delete -y -q --job-name oracle-2",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-envvar-file-indirection -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-envvar-file-indirection --no-delete -y -q --job-name oracle-3"
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-deprecated-choices-and-completion -a nop -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-deprecated-choices-and-completion --no-delete -y -q --job-name nop",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-deprecated-choices-and-completion -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-deprecated-choices-and-completion --no-delete -y -q --job-name oracle-1",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-deprecated-choices-and-completion -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-deprecated-choices-and-completion --no-delete -y -q --job-name oracle-2",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-deprecated-choices-and-completion -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-deprecated-choices-and-completion --no-delete -y -q --job-name oracle-3"
    ]
   },
-  "click-option-conflicts-and-dependencies": {
+  "click-duration-type-with-iso-and-formatting": {
    "nop_reward": 0.0,
    "oracle_rewards": [
     1.0,
@@ -80,21 +34,21 @@
    ],
    "oracle_identical": true,
    "passed": true,
-   "nop_wall_sec": 74.5,
+   "nop_wall_sec": 108.3,
    "oracle_wall_sec": [
-    78.6,
-    79.1,
-    80.3
+    82.3,
+    95.1,
+    93.2
    ],
    "exceptions": [],
    "commands": [
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-option-conflicts-and-dependencies -a nop -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-option-conflicts-and-dependencies --no-delete -y -q --job-name nop",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-option-conflicts-and-dependencies -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-option-conflicts-and-dependencies --no-delete -y -q --job-name oracle-1",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-option-conflicts-and-dependencies -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-option-conflicts-and-dependencies --no-delete -y -q --job-name oracle-2",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-option-conflicts-and-dependencies -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-option-conflicts-and-dependencies --no-delete -y -q --job-name oracle-3"
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-duration-type-with-iso-and-formatting -a nop -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-duration-type-with-iso-and-formatting --no-delete -y -q --job-name nop",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-duration-type-with-iso-and-formatting -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-duration-type-with-iso-and-formatting --no-delete -y -q --job-name oracle-1",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-duration-type-with-iso-and-formatting -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-duration-type-with-iso-and-formatting --no-delete -y -q --job-name oracle-2",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-duration-type-with-iso-and-formatting -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-duration-type-with-iso-and-formatting --no-delete -y -q --job-name oracle-3"
    ]
   },
-  "click-option-help-groups": {
+  "click-envvar-files-with-context-default": {
    "nop_reward": 0.0,
    "oracle_rewards": [
     1.0,
@@ -103,18 +57,64 @@
    ],
    "oracle_identical": true,
    "passed": true,
-   "nop_wall_sec": 74.1,
+   "nop_wall_sec": 111.3,
    "oracle_wall_sec": [
-    78.2,
-    68.5,
-    66.9
+    90.8,
+    84.3,
+    85.0
    ],
    "exceptions": [],
    "commands": [
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-option-help-groups -a nop -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-option-help-groups --no-delete -y -q --job-name nop",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-option-help-groups -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-option-help-groups --no-delete -y -q --job-name oracle-1",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-option-help-groups -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-option-help-groups --no-delete -y -q --job-name oracle-2",
-    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-option-help-groups -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-option-help-groups --no-delete -y -q --job-name oracle-3"
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-envvar-files-with-context-default -a nop -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-envvar-files-with-context-default --no-delete -y -q --job-name nop",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-envvar-files-with-context-default -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-envvar-files-with-context-default --no-delete -y -q --job-name oracle-1",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-envvar-files-with-context-default -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-envvar-files-with-context-default --no-delete -y -q --job-name oracle-2",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-envvar-files-with-context-default -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-envvar-files-with-context-default --no-delete -y -q --job-name oracle-3"
+   ]
+  },
+  "click-help-sections-for-options-and-commands": {
+   "nop_reward": 0.0,
+   "oracle_rewards": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "oracle_identical": true,
+   "passed": true,
+   "nop_wall_sec": 155.5,
+   "oracle_wall_sec": [
+    84.3,
+    95.9,
+    95.4
+   ],
+   "exceptions": [],
+   "commands": [
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-help-sections-for-options-and-commands -a nop -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-help-sections-for-options-and-commands --no-delete -y -q --job-name nop",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-help-sections-for-options-and-commands -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-help-sections-for-options-and-commands --no-delete -y -q --job-name oracle-1",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-help-sections-for-options-and-commands -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-help-sections-for-options-and-commands --no-delete -y -q --job-name oracle-2",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-help-sections-for-options-and-commands -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-help-sections-for-options-and-commands --no-delete -y -q --job-name oracle-3"
+   ]
+  },
+  "click-option-constraints-with-required-when": {
+   "nop_reward": 0.0,
+   "oracle_rewards": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "oracle_identical": true,
+   "passed": true,
+   "nop_wall_sec": 159.4,
+   "oracle_wall_sec": [
+    94.6,
+    88.6,
+    89.2
+   ],
+   "exceptions": [],
+   "commands": [
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-option-constraints-with-required-when -a nop -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-option-constraints-with-required-when --no-delete -y -q --job-name nop",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-option-constraints-with-required-when -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-option-constraints-with-required-when --no-delete -y -q --job-name oracle-1",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-option-constraints-with-required-when -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-option-constraints-with-required-when --no-delete -y -q --job-name oracle-2",
+    "harbor run -p C:\\Users\\lenovo\\Desktop\\innodata\\tasks\\click-option-constraints-with-required-when -a oracle -k 1 -o C:\\Users\\lenovo\\Desktop\\innodata\\jobs\\click-option-constraints-with-required-when --no-delete -y -q --job-name oracle-3"
    ]
   }
  },

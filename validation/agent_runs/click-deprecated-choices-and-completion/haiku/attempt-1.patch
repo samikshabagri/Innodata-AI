@@ -1,0 +1,286 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..ca646a8 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -60,6 +60,19 @@ V = t.TypeVar("V")
+ _HELP_OPTION_STORAGE_NAME = "_click_default_help"
+ 
+ 
++def _apply_deprecated_fallback(
++    items: cabc.Sequence[tuple[CompletionItem, bool]],
++) -> list[CompletionItem]:
++    """Completion candidates that are not deprecated, or all candidates if every
++    one of them is deprecated. ``items`` pairs each candidate with its deprecation
++    status.
++    """
++    if any(not deprecated for _, deprecated in items):
++        return [item for item, deprecated in items if not deprecated]
++
++    return [item for item, _ in items]
++
++
+ def _complete_visible_commands(
+     ctx: Context, incomplete: str
+ ) -> cabc.Iterator[tuple[str, Command]]:
+@@ -1430,6 +1443,8 @@ class Command:
+         results: list[CompletionItem] = []
+ 
+         if incomplete and not incomplete[0].isalnum():
++            option_items: list[tuple[CompletionItem, bool]] = []
++
+             for param in self.get_params(ctx):
+                 if (
+                     not isinstance(param, Option)
+@@ -1442,21 +1457,30 @@ class Command:
+                 ):
+                     continue
+ 
+-                results.extend(
+-                    CompletionItem(name, help=param.help)
++                option_items.extend(
++                    (
++                        CompletionItem(name, help=param.help),
++                        bool(param.deprecated),
++                    )
+                     for name in [*param.opts, *param.secondary_opts]
+                     if name.startswith(incomplete)
+                 )
+ 
++            results.extend(_apply_deprecated_fallback(option_items))
++
+         while ctx.parent is not None:
+             ctx = ctx.parent
+ 
+             if isinstance(ctx.command, Group) and ctx.command.chain:
+-                results.extend(
+-                    CompletionItem(name, help=command.get_short_help_str())
++                sibling_items = [
++                    (
++                        CompletionItem(name, help=command.get_short_help_str()),
++                        bool(command.deprecated),
++                    )
+                     for name, command in _complete_visible_commands(ctx, incomplete)
+                     if name not in ctx._protected_args
+-                )
++                ]
++                results.extend(_apply_deprecated_fallback(sibling_items))
+ 
+         return results
+ 
+@@ -2123,10 +2147,14 @@ class Group(Command):
+         """
+         from click.shell_completion import CompletionItem
+ 
+-        results = [
+-            CompletionItem(name, help=command.get_short_help_str())
++        subcommand_items = [
++            (
++                CompletionItem(name, help=command.get_short_help_str()),
++                bool(command.deprecated),
++            )
+             for name, command in _complete_visible_commands(ctx, incomplete)
+         ]
++        results = _apply_deprecated_fallback(subcommand_items)
+         results.extend(super().shell_complete(ctx, incomplete))
+         return results
+ 
+@@ -2760,6 +2788,38 @@ class Parameter(ABC):
+ 
+         return rv
+ 
++    def _warn_deprecated_choices(self, value: t.Any, source: ParameterSource) -> None:
++        """Warn about each distinct deprecated choice in an explicitly given
++        value of a parameter whose type is a :class:`~click.types.Choice`.
++
++        :meta private:
++        """
++        if not isinstance(self.type, types.Choice) or not self.type.deprecated_choices:
++            return
++
++        if value is None or value is UNSET or source >= ParameterSource.DEFAULT_MAP:
++            return
++
++        if self.multiple or self.nargs != 1:
++            values = value
++        else:
++            values = (value,)
++
++        warned: list[t.Any] = []
++
++        for choice in values:
++            if choice in self.type.deprecated_choices and choice not in warned:
++                warned.append(choice)
++                message = _(
++                    "DeprecationWarning: The choice {choice!r} of {param_type}"
++                    " {name!r} is deprecated."
++                ).format(
++                    choice=choice,
++                    param_type=self.param_type_name,
++                    name=self.name,
++                )
++                echo(style(message, fg="red"), err=True)
++
+     def handle_parse_result(
+         self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]
+     ) -> tuple[t.Any, list[str]]:
+@@ -2817,6 +2877,8 @@ class Parameter(ABC):
+                 # to UNSET, which will be interpreted as a missing value.
+                 value = UNSET
+ 
++            self._warn_deprecated_choices(value, source)
++
+         # Arbitrate the slot when several parameters target the same variable name
+         # (feature-switch groups).
+         slot_empty = existing_value is UNSET
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..4dbe6cc 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -352,6 +352,13 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     :param case_sensitive: Set to false to make choices case
+         insensitive. Defaults to true.
++    :param deprecated_choices: An iterable of values from ``choices`` that are
++        deprecated. They are still accepted, but a warning is shown when they
++        are used, and they are hidden from help and error messages while other
++        choices remain, and offered by shell completion only as a fallback.
++
++    .. versionchanged:: 8.4.0
++        Added the ``deprecated_choices`` parameter.
+ 
+     .. versionchanged:: 8.4.0
+         Now generic in the choice value type. Parameterize with the type of
+@@ -371,12 +378,23 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    deprecated_choices: tuple[_ValueT_co, ...]
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        deprecated_choices: cabc.Iterable[_ValueT_co] = (),
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.deprecated_choices = tuple(deprecated_choices)
++
++        for value in self.deprecated_choices:
++            if value not in self.choices:
++                raise ValueError(
++                    f"Deprecated choice {value!r} is not one of the choices."
++                )
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -385,8 +403,15 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+             **super().to_info_dict(),
+         }
+ 
++    def _listed_choices(self) -> tuple[_ValueT_co, ...]:
++        """The choices shown in help and error messages: all choices except the
++        deprecated ones, unless every choice is deprecated.
++        """
++        listed = tuple(c for c in self.choices if c not in self.deprecated_choices)
++        return listed or self.choices
++
+     def _normalized_mapping(
+-        self, ctx: Context | None = None
++        self, ctx: Context | None = None, listed: bool = False
+     ) -> cabc.Mapping[_ValueT_co, str]:
+         """
+         Returns mapping where keys are the original choices and the values are
+@@ -394,13 +419,17 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+         This is a simple wrapper around :meth:`normalize_choice`, use that
+         instead which is supported.
++
++        If ``listed`` is true, deprecated choices are left out (see
++        :meth:`_listed_choices`).
+         """
++        choices = self._listed_choices() if listed else self.choices
+         return {
+             choice: self.normalize_choice(
+                 choice=choice,
+                 ctx=ctx,
+             )
+-            for choice in self.choices
++            for choice in choices
+         }
+ 
+     def normalize_choice(self, choice: object, ctx: Context | None) -> str:
+@@ -426,12 +455,16 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
+         if param.param_type_name == "option" and not param.show_choices:  # type: ignore[attr-defined]
+             choice_metavars = [
+-                convert_type(type(choice)).name.upper() for choice in self.choices
++                convert_type(type(choice)).name.upper()
++                for choice in self._listed_choices()
+             ]
+             choices_str = "|".join([*dict.fromkeys(choice_metavars)])
+         else:
+             choices_str = "|".join(
+-                [str(i) for i in self._normalized_mapping(ctx=ctx).values()]
++                [
++                    str(i)
++                    for i in self._normalized_mapping(ctx=ctx, listed=True).values()
++                ]
+             )
+ 
+         # Use curly braces to indicate a required argument.
+@@ -448,7 +481,9 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         .. versionchanged:: 8.2.0 Added ``ctx`` argument.
+         """
+         return _("Choose from:\n\t{choices}").format(
+-            choices=",\n\t".join(self._normalized_mapping(ctx=ctx).values())
++            choices=",\n\t".join(
++                self._normalized_mapping(ctx=ctx, listed=True).values()
++            )
+         )
+ 
+     def convert(
+@@ -482,11 +517,12 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+         .. versionadded:: 8.2
+         """
+-        choices_str = ", ".join(map(repr, self._normalized_mapping(ctx=ctx).values()))
++        listed = self._normalized_mapping(ctx=ctx, listed=True)
++        choices_str = ", ".join(map(repr, listed.values()))
+         return ngettext(
+             "{value!r} is not {choice}.",
+             "{value!r} is not one of {choices}.",
+-            len(self.choices),
++            len(listed),
+         ).format(value=value, choice=choices_str, choices=choices_str)
+ 
+     def __repr__(self) -> str:
+@@ -505,14 +541,23 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         """
+         from click.shell_completion import CompletionItem
+ 
+-        str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]
++        str_choices = [
++            (self.normalize_choice(choice, ctx), choice in self.deprecated_choices)
++            for choice in self.choices
++        ]
+         if self.case_sensitive:
+-            matched = (c for c in str_choices if c.startswith(incomplete))
++            matched = [(c, d) for c, d in str_choices if c.startswith(incomplete)]
+         else:
+             incomplete = incomplete.lower()
+-            matched = (c for c in str_choices if c.lower().startswith(incomplete))
++            matched = [
++                (c, d) for c, d in str_choices if c.lower().startswith(incomplete)
++            ]
++
++        # Deprecated choices are only offered when nothing else matches.
++        if any(not d for _, d in matched):
++            matched = [(c, d) for c, d in matched if not d]
+ 
+-        return [CompletionItem(c) for c in matched]
++        return [CompletionItem(c) for c, _ in matched]
+ 
+ 
+ class DateTimeInfoDict(ParamTypeInfoDict):

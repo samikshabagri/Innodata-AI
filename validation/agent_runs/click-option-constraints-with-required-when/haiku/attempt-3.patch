@@ -1,0 +1,113 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..ad763a2 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -171,6 +171,13 @@ def iter_params_for_processing(
+     return sorted(declaration_order, key=sort_key)
+ 
+ 
++def _normalize_names(names: str | cabc.Sequence[str]) -> tuple[str, ...]:
++    if isinstance(names, str):
++        return (names,)
++
++    return tuple(names)
++
++
+ class ParameterSource(enum.IntEnum):
+     """This is an :class:`~enum.IntEnum` that indicates the source of a
+     parameter's value.
+@@ -1364,6 +1371,60 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    def _check_option_constraints(self, ctx: Context) -> None:
++        """Validate ``conflicts_with``, ``depends_on`` and ``required_when`` of
++        the options of this command, after all parameters were processed.
++        """
++        params = self.get_params(ctx)
++        by_name = {param.name: param for param in params}
++        provided_sources = (
++            ParameterSource.COMMANDLINE,
++            ParameterSource.ENVIRONMENT,
++            ParameterSource.PROMPT,
++        )
++
++        def _is_provided(name: str) -> bool:
++            return ctx.get_parameter_source(name) in provided_sources
++
++        options = [param for param in params if isinstance(param, Option)]
++
++        for option in options:
++            referenced = (*option.conflicts_with, *option.depends_on)
++            for name in (*referenced, *option.required_when):
++                if name not in by_name:
++                    raise TypeError(
++                        f"Option {option.name!r} refers to unknown parameter {name!r}."
++                    )
++
++        if ctx.resilient_parsing:
++            return
++
++        for option in options:
++            if _is_provided(option.name):
++                for name in option.conflicts_with:
++                    if _is_provided(name):
++                        raise UsageError(
++                            f"Option {option.get_error_hint(ctx)} cannot be used"
++                            f" together with {by_name[name].get_error_hint(ctx)}.",
++                            ctx,
++                        )
++
++                for name in option.depends_on:
++                    if not _is_provided(name):
++                        raise UsageError(
++                            f"Option {option.get_error_hint(ctx)} requires"
++                            f" {by_name[name].get_error_hint(ctx)}.",
++                            ctx,
++                        )
++            else:
++                for name, value in option.required_when.items():
++                    if name in ctx.params and ctx.params[name] == value:
++                        raise UsageError(
++                            f"Option {option.get_error_hint(ctx)} is required when"
++                            f" {by_name[name].get_error_hint(ctx)} is {value!r}.",
++                            ctx,
++                        )
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+@@ -1384,6 +1445,8 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        self._check_option_constraints(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -2999,6 +3062,9 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: str | cabc.Sequence[str] = (),
++        depends_on: str | cabc.Sequence[str] = (),
++        required_when: cabc.Mapping[str, t.Any] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3076,14 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        # Constraints against other parameters of the same command. They are
++        # checked by ``Command._check_option_constraints``.
++        self.conflicts_with: tuple[str, ...] = _normalize_names(conflicts_with)
++        self.depends_on: tuple[str, ...] = _normalize_names(depends_on)
++        self.required_when: dict[str, t.Any] = (
++            dict(required_when) if required_when is not None else {}
++        )
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:

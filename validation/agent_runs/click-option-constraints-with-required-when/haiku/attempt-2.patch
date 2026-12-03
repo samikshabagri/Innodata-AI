@@ -1,0 +1,122 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..8d31812 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1364,6 +1364,71 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
++    def _check_option_constraints(self, ctx: Context) -> None:
++        """Check the ``conflicts_with``, ``depends_on`` and ``required_when``
++        constraints of the options, once all parameters have been processed.
++        """
++        params = self.get_params(ctx)
++        by_name: dict[str, Parameter] = {}
++
++        for param in params:
++            by_name.setdefault(param.name, param)  # type: ignore[arg-type]
++
++        provided_sources = (
++            ParameterSource.COMMANDLINE,
++            ParameterSource.ENVIRONMENT,
++            ParameterSource.PROMPT,
++        )
++
++        def is_provided(name: str) -> bool:
++            return ctx.get_parameter_source(name) in provided_sources
++
++        for param in params:
++            if not isinstance(param, Option):
++                continue
++
++            for other_name in (
++                *param.conflicts_with,
++                *param.depends_on,
++                *param.required_when,
++            ):
++                if other_name not in by_name:
++                    raise TypeError(
++                        f"Option {param.name!r} refers to unknown parameter"
++                        f" {other_name!r}."
++                    )
++
++            if ctx.resilient_parsing:
++                continue
++
++            option_hint = param.get_error_hint(ctx)
++
++            if is_provided(param.name):  # type: ignore[arg-type]
++                for other_name in param.conflicts_with:
++                    if is_provided(other_name):
++                        other_hint = by_name[other_name].get_error_hint(ctx)
++                        raise UsageError(
++                            f"Option {option_hint} cannot be used together with"
++                            f" {other_hint}.",
++                            ctx,
++                        )
++
++                for other_name in param.depends_on:
++                    if not is_provided(other_name):
++                        other_hint = by_name[other_name].get_error_hint(ctx)
++                        raise UsageError(
++                            f"Option {option_hint} requires {other_hint}.", ctx
++                        )
++            else:
++                for other_name, value in param.required_when.items():
++                    if other_name in ctx.params and ctx.params[other_name] == value:
++                        other_hint = by_name[other_name].get_error_hint(ctx)
++                        raise UsageError(
++                            f"Option {option_hint} is required when {other_hint}"
++                            f" is {value!r}.",
++                            ctx,
++                        )
++
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+@@ -1384,6 +1449,8 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        self._check_option_constraints(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -2979,6 +3046,9 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    conflicts_with: tuple[str, ...]
++    depends_on: tuple[str, ...]
++    required_when: dict[str, t.Any]
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3069,9 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: str | cabc.Sequence[str] = (),
++        depends_on: str | cabc.Sequence[str] = (),
++        required_when: cabc.Mapping[str, t.Any] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3083,16 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        # Declarative constraints on other parameters of the same command. They are
++        # checked by ``Command._check_option_constraints`` after parsing.
++        self.conflicts_with = (
++            (conflicts_with,) if isinstance(conflicts_with, str) else tuple(conflicts_with)
++        )
++        self.depends_on = (
++            (depends_on,) if isinstance(depends_on, str) else tuple(depends_on)
++        )
++        self.required_when = dict(required_when) if required_when is not None else {}
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:

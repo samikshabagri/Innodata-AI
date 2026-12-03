@@ -1,0 +1,44 @@
+{
+ "reward": 0.0,
+ "fail_to_pass": {
+  "total": 30,
+  "passed": 0,
+  "failing": [
+   "tests/test_feature_envvar_files_with_context_default.py::test_attribute",
+   "tests/test_feature_envvar_files_with_context_default.py::test_auto_envvar_prefix_name",
+   "tests/test_feature_envvar_files_with_context_default.py::test_command_line_wins",
+   "tests/test_feature_envvar_files_with_context_default.py::test_context_suffix_applies_to_group_and_subcommands",
+   "tests/test_feature_envvar_files_with_context_default.py::test_context_suffix_inherited_through_nested_groups",
+   "tests/test_feature_envvar_files_with_context_default.py::test_crlf_line_ending_removed",
+   "tests/test_feature_envvar_files_with_context_default.py::test_custom_suffix",
+   "tests/test_feature_envvar_files_with_context_default.py::test_direct_variable_wins_over_file",
+   "tests/test_feature_envvar_files_with_context_default.py::test_directory_is_unreadable",
+   "tests/test_feature_envvar_files_with_context_default.py::test_empty_file_continues_lookup",
+   "tests/test_feature_envvar_files_with_context_default.py::test_error_hint_unchanged",
+   "tests/test_feature_envvar_files_with_context_default.py::test_explicit_envvar_before_auto_name",
+   "tests/test_feature_envvar_files_with_context_default.py::test_file_is_read_as_utf8",
+   "tests/test_feature_envvar_files_with_context_default.py::test_flag_from_file",
+   "tests/test_feature_envvar_files_with_context_default.py::test_help_lists_file_variants",
+   "tests/test_feature_envvar_files_with_context_default.py::test_help_unchanged_without_suffix",
+   "tests/test_feature_envvar_files_with_context_default.py::test_multiple_values_from_file_are_lines",
+   "tests/test_feature_envvar_files_with_context_default.py::test_names_checked_in_order",
+   "tests/test_feature_envvar_files_with_context_default.py::test_nargs_values_from_file",
+   "tests/test_feature_envvar_files_with_context_default.py::test_no_auto_name_when_autoenv_disabled",
+   "tests/test_feature_envvar_files_with_context_default.py::test_only_one_trailing_newline_removed",
+   "tests/test_feature_envvar_files_with_context_default.py::test_option_false_attribute_and_context_attribute",
+   "tests/test_feature_envvar_files_with_context_default.py::test_option_false_opts_out",
+   "tests/test_feature_envvar_files_with_context_default.py::test_option_suffix_overrides_context",
+   "tests/test_feature_envvar_files_with_context_default.py::test_source_is_environment",
+   "tests/test_feature_envvar_files_with_context_default.py::test_subcommand_context_setting_overrides_parent",
+   "tests/test_feature_envvar_files_with_context_default.py::test_unreadable_file_is_bad_parameter",
+   "tests/test_feature_envvar_files_with_context_default.py::test_value_is_type_converted_and_split",
+   "tests/test_feature_envvar_files_with_context_default.py::test_value_read_from_file",
+   "tests/test_feature_envvar_files_with_context_default.py::test_without_suffix_file_variables_are_ignored"
+  ]
+ },
+ "pass_to_pass": {
+  "total": 2434,
+  "passed": 2434,
+  "failing": []
+ }
+}

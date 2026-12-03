@@ -1,0 +1,120 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..d76dbd4 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1047,7 +1047,14 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
++        help_sections_order: cabc.Sequence[str] | None = None,
+     ) -> None:
++        #: the name of the section this command is listed under in its
++        #: parent group's help.
++        self.help_group = help_group
++        #: explicit order of the named help sections of this command.
++        self.help_sections_order: tuple[str, ...] = tuple(help_sections_order or ())
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+         #: with this information.  You should instead use the
+@@ -1293,18 +1300,36 @@ class Command:
+             with formatter.indentation():
+                 formatter.write_text(text)
+ 
++    def _order_help_sections(self, names: cabc.Iterable[str]) -> list[str]:
++        """Order section names: explicit order first, then first use."""
++        seen = list(dict.fromkeys(names))
++        first = [n for n in dict.fromkeys(self.help_sections_order) if n in seen]
++        return first + [n for n in seen if n not in first]
++
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all the options into the formatter if they exist."""
+         opts = []
++        grouped: dict[str, list[tuple[str, str]]] = {}
+         for param in self.get_params(ctx):
++            if isinstance(param, Argument):
++                continue
+             rv = param.get_help_record(ctx)
+-            if rv is not None and not isinstance(param, Argument):
++            if rv is None:
++                continue
++            group = getattr(param, "help_group", None)
++            if group is None:
+                 opts.append(rv)
++            else:
++                grouped.setdefault(group, []).append(rv)
+ 
+         if opts:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        for name in self._order_help_sections(grouped):
++            with formatter.section(name):
++                formatter.write_dl(grouped[name])
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -1979,7 +2004,8 @@ class Group(Command):
+         """Extra format methods for multi methods that adds all the commands
+         after the options.
+         """
+-        commands = []
++        default: list[tuple[str, Command]] = []
++        grouped: dict[str, list[tuple[str, Command]]] = {}
+         for subcommand in self.list_commands(ctx):
+             cmd = self.get_command(ctx, subcommand)
+             # What is this, the tool lied about a command.  Ignore it
+@@ -1988,10 +2014,19 @@ class Group(Command):
+             if cmd.hidden:
+                 continue
+ 
+-            commands.append((subcommand, cmd))
++            if cmd.help_group is None:
++                default.append((subcommand, cmd))
++            else:
++                grouped.setdefault(cmd.help_group, []).append((subcommand, cmd))
++
++        sections: list[tuple[str, list[tuple[str, Command]]]] = []
++        if default:
++            sections.append((_("Commands"), default))
++        for name in self._order_help_sections(grouped):
++            sections.append((name, grouped[name]))
+ 
+-        # allow for 3 times the default spacing
+-        if len(commands):
++        for title, commands in sections:
++            # allow for 3 times the default spacing
+             limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
+ 
+             rows = []
+@@ -1999,9 +2034,8 @@ class Group(Command):
+                 help = cmd.get_short_help_str(limit)
+                 rows.append((subcommand, help))
+ 
+-            if rows:
+-                with formatter.section(_("Commands")):
+-                    formatter.write_dl(rows)
++            with formatter.section(title):
++                formatter.write_dl(rows)
+ 
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+@@ -2999,6 +3033,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3045,9 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        #: the name of the help section this option is listed under.
++        self.help_group = help_group
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:
