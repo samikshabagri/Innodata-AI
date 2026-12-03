@@ -1,0 +1,31 @@
+{
+ "task": "click-option-constraints-with-required-when",
+ "scores": {
+  "spec_clarity": 9,
+  "realism": 7,
+  "test_strength": 9.2,
+  "diversity_distance": 8.5,
+  "difficulty": 5.0,
+  "cost": 10
+ },
+ "overall": 8.1,
+ "judge": {
+  "spec_clarity": {
+   "score": 9,
+   "why": "The two notions of 'present' are defined precisely and contrasted with an example; check order and messages are exact."
+  },
+  "realism": {
+   "score": 7,
+   "why": "Declarative constraints are a long-standing request; required_when adds real value, though maintainers may debate the API surface of three new keyword arguments."
+  },
+  "suggested_improvement": "Mention interaction with feature-switch options sharing a name."
+ },
+ "cost": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd": 0,
+  "minutes": 0.2,
+  "usage_estimated": false
+ },
+ "difficulty": "easy (always solved)"
+}

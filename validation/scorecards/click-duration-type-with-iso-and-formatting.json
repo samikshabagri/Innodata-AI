@@ -1,0 +1,31 @@
+{
+ "task": "click-duration-type-with-iso-and-formatting",
+ "scores": {
+  "spec_clarity": 9,
+  "realism": 7,
+  "test_strength": 10.0,
+  "diversity_distance": 9.0,
+  "difficulty": 10.0,
+  "cost": 10
+ },
+ "overall": 9.2,
+ "judge": {
+  "spec_clarity": {
+   "score": 9,
+   "why": "Two grammars, the sign rule, canonical formatting and the help integration are each specified with examples and verbatim messages; after the alignment repair no rule is left to interpretation."
+  },
+  "realism": {
+   "score": 7,
+   "why": "A Duration type with ISO input and a canonical formatter is useful and matches DateTime, but at ~240 changed lines (incl. docstrings) it is at the upper end for a single PR; maintainers might ask to split formatting/help from parsing."
+  },
+  "suggested_improvement": "Consider splitting Duration.format/help rendering into a follow-up PR."
+ },
+ "cost": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd": 0,
+  "minutes": 0.7,
+  "usage_estimated": false
+ },
+ "difficulty": "medium"
+}

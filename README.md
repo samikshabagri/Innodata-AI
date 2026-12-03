@@ -15,26 +15,31 @@ accepted.
 
 | Task | Category | What the agent must build |
 |---|---|---|
-| [`click-duration-param-type`](tasks/click-duration-param-type/instruction.md) | new parameter type | `click.Duration` → `timedelta` (`1h30m`, units, bounds, exact errors) |
-| [`click-option-help-groups`](tasks/click-option-help-groups/instruction.md) | help formatting | `Option(help_group=...)` renders options under custom `--help` sections |
-| [`click-option-conflicts-and-dependencies`](tasks/click-option-conflicts-and-dependencies/instruction.md) | option interactions | `conflicts_with=` / `depends_on=` constraints checked after parsing |
-| [`click-envvar-file-indirection`](tasks/click-envvar-file-indirection/instruction.md) | env-var / default resolution | `envvar_file_suffix="_FILE"` reads values from files (Docker-secrets convention) |
-| [`click-completion-skip-deprecated`](tasks/click-completion-skip-deprecated/instruction.md) | shell completion | deprecated options/commands become a completion *fallback* |
+| [`click-duration-type-with-iso-and-formatting`](tasks/click-duration-type-with-iso-and-formatting/instruction.md) | new parameter type | `click.Duration`: compact (`1h30m`) and ISO 8601 (`PT1H30M`) input, negatives, canonical `Duration.format`, `--help` defaults |
+| [`click-help-sections-for-options-and-commands`](tasks/click-help-sections-for-options-and-commands/instruction.md) | help formatting | `help_group` for options *and* subcommands, `help_sections_order`, per-section short-help width |
+| [`click-option-constraints-with-required-when`](tasks/click-option-constraints-with-required-when/instruction.md) | option interactions | `conflicts_with` / `depends_on` (provided-ness) and `required_when` (final values incl. defaults) |
+| [`click-envvar-files-with-context-default`](tasks/click-envvar-files-with-context-default/instruction.md) | env-var / default resolution | `*_FILE` variables per option and context-wide (`auto_envvar_file_suffix`), line-split multi-values, help listing |
+| [`click-deprecated-choices-and-completion`](tasks/click-deprecated-choices-and-completion/instruction.md) | shell completion | `Choice(deprecated_choices=...)` warnings and hiding, deprecated items as completion *fallbacks* |
+
+These are the **hardened** versions: the pipeline's first five tasks were solved by every
+calibration agent in every attempt, so its harden stage generated a deeper variant of each
+feature and re-ran every gate (the originals are documented in the validation report).
 
 ### Results at a glance
 
-| Task | F2P tests | Harbor nop | Harbor oracle ×3 | Mutants killed | Cheater reward | Agent solve rate (Sonnet/Haiku, k=3) |
+| Task | F2P tests | Harbor nop | Harbor oracle ×3 | Mutants killed | Cheater reward | Blind agent solves (Sonnet + Haiku, k=3 each) |
 |---|---|---|---|---|---|---|
-| click-duration-param-type | 47 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92 %) | 0.57 | 6/6 |
-| click-option-help-groups | 13 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92 %) | 0.31 | 6/6 |
-| click-option-conflicts-and-dependencies | 18 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100 %) | 0.61 | 6/6 |
-| click-envvar-file-indirection | 19 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100 %) | 0.63 | 6/6 |
-| click-completion-skip-deprecated | 14 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100 %) | 0.07 | 6/6 |
+| click-duration-type-with-iso-and-formatting | 104 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100 %) | 0.37 | **3/6** (Sonnet 1/3, Haiku 2/3) |
+| click-help-sections-for-options-and-commands | 12 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100 %) | 0.00 | 6/6 |
+| click-option-constraints-with-required-when | 30 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92 %) | 0.53 | 6/6 |
+| click-envvar-files-with-context-default | 30 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92 %) | 0.43 | 6/6 |
+| click-deprecated-choices-and-completion | 27 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92 %) | 0.11 | 6/6 |
 
 Every task keeps all **2,434** existing click tests as pass-to-pass. 30 ideas → 18 passed the
-automatic gates → 5 validated tasks (4 automatic repairs on 2 tasks), all pairwise diverse.
-Honest caveat: both Claude agents solved every task in every attempt, so the tasks are
-*valid and well specified* but **easy for current frontier agents** — see
+automatic gates → 5 validated tasks → 5 hardened variants (all re-validated, diverse).
+Honest caveat on difficulty: after one hardening round only the Duration task is
+"hard but solvable" for current Claude agents; the other four are valid and well specified
+but still solved in every attempt — see
 [docs/TECHNICAL.md §8](docs/TECHNICAL.md#8-limitations-and-future-work).
 
 Full details: **[validation/VALIDATION_REPORT.md](validation/VALIDATION_REPORT.md)**, the
@@ -68,7 +73,9 @@ flowchart LR
     AC --> AL[LLM spec-test<br/>alignment review]
     AL --> D{diversity<br/>TF-IDF + symbols + LLM}
     D -->|too similar| P4
-    D --> P8[8 package<br/>Harbor task folder]
+    D --> HD{harden<br/>always solved by<br/>calibration agents?}
+    HD -->|yes: deeper variant,<br/>all gates again| P4
+    HD --> P8[8 package<br/>Harbor task folder]
     P8 --> H[9 harbor run<br/>nop x1, oracle x3]
     P8 --> CAL[D1 calibrate<br/>real coding agents, k=3]
     H --> REP[10 report<br/>results.json, report,<br/>scorecards, dashboard]
@@ -83,12 +90,13 @@ offline.
 
 ```bash
 git clone <this repo> crucible && cd crucible
-make all          # setup + regenerate the 5 tasks from cache/ + report  (~25 min, mostly Docker)
+make all          # setup + regenerate the 5 tasks from cache/ + report  (~40 min, mostly Docker)
 make harbor       # official Harbor runs: nop once + oracle 3x per task   (~20 min)
 make reproducible # git diff --exit-code tasks/  -> regenerated tasks are byte-identical
 ```
 
 `./run.sh` does all of the above in one go (`SKIP_HARBOR=1 ./run.sh` skips Harbor).
+Do not regenerate `tasks/` while `harbor`/`calibrate` is running (they read the same folders).
 Replay mode is the default: every LLM call is looked up by the SHA-256 of its prompt in
 `cache/llm/`; a missing entry is a hard, clearly explained error — never a silent API
 call.

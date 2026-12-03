@@ -1,0 +1,31 @@
+{
+ "task": "click-deprecated-choices-and-completion",
+ "scores": {
+  "spec_clarity": 9,
+  "realism": 8,
+  "test_strength": 9.2,
+  "diversity_distance": 8.5,
+  "difficulty": 5.0,
+  "cost": 10
+ },
+ "overall": 8.3,
+ "judge": {
+  "spec_clarity": {
+   "score": 9,
+   "why": "Every listing that hides deprecated choices is enumerated, the warning format and sources are exact, and the fallback rule is defined per candidate list."
+  },
+  "realism": {
+   "score": 8,
+   "why": "Deprecating individual choice values is a realistic migration need and fits click's existing deprecation features; modest, backwards-compatible change."
+  },
+  "suggested_improvement": "Say whether prompts should list deprecated choices."
+ },
+ "cost": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd": 0,
+  "minutes": 0.2,
+  "usage_estimated": false
+ },
+ "difficulty": "easy (always solved)"
+}

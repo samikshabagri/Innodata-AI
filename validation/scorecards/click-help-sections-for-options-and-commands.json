@@ -1,0 +1,31 @@
+{
+ "task": "click-help-sections-for-options-and-commands",
+ "scores": {
+  "spec_clarity": 9,
+  "realism": 8,
+  "test_strength": 10.0,
+  "diversity_distance": 8.5,
+  "difficulty": 5.0,
+  "cost": 10
+ },
+ "overall": 8.4,
+ "judge": {
+  "spec_clarity": {
+   "score": 9,
+   "why": "Section placement, ordering, per-section truncation and same-named sections are explicit, with a byte-exact example."
+  },
+  "realism": {
+   "score": 8,
+   "why": "Grouped help for options and commands is a common request and stays small and backwards compatible."
+  },
+  "suggested_improvement": "Allow help_sections_order to also position the built-in Options/Commands sections."
+ },
+ "cost": {
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "usd": 0,
+  "minutes": 0.2,
+  "usage_estimated": false
+ },
+ "difficulty": "easy (always solved)"
+}

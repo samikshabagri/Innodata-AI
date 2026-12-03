@@ -35,6 +35,7 @@ be re-run on its own and re-runs are idempotent.
 | 6 | test-gen | `author.py` | one new pytest module (existing tests are never touched) |
 | 7 | validate | `validate.py` | Docker fast loop + repair, mutation, anti-cheat, alignment |
 | — | diversity | `diversity.py` | pairwise similarity; regenerate from the next idea if too similar |
+| — | harden | `harden.py` | tasks solved in every calibration attempt get a deeper variant that re-runs every gate and replaces the original |
 | 8 | package | `package.py` | Harbor task folder |
 | 9 | harbor | `harbor_run.py` | official `harbor run` nop ×1, oracle ×3 per task |
 | 10 | report | `report.py`, `dashboard.py` | `results.json`, `VALIDATION_REPORT.md`, scorecards, `dashboard.html` |
@@ -67,13 +68,18 @@ For each candidate, in Docker, with the exact base image:
    `True`/`False`/`None` flips, altered string literals (messages, defaults), arithmetic
    swaps, negated `if`, removed branch, `return None`, removed statement — plus
    **partial-solution** mutants that omit one hunk of the patch. 12 per task, chosen
-   round-robin across operators with a fixed seed. A mutant is killed when the real grader
+   round-robin across operators with a fixed seed. Mutants inside type annotations, and
+   mutants whose AST (docstrings removed) equals the solution's — e.g. a partial mutant that
+   only drops a docstring hunk, or a string literal that only changes quote style — are
+   discarded as trivially equivalent. A mutant is killed when the real grader
    gives reward < 1.0; ≥ 90 % must be killed. Partial rewards (e.g. 0.55) show the
    fractional reward rule working.
 5. **Repair loop**: any failure (edit block does not apply, a test fails with the
-   solution, a test passes without it, existing tests break, kill rate < 90 %) is sent
-   back to the LLM with the error output; up to 3 repairs; every attempt is logged in the
-   candidate record and the report.
+   solution, a test passes without it, existing tests break, kill rate < 90 %, or the
+   alignment reviewer rejects the tests) is sent back to the LLM with the error output (the
+   feature request itself is authoritative and never changes); up to 3 repairs; every
+   attempt is logged in the candidate record and the report. Failure text is normalised
+   (wall-clock times removed) so repair prompts are byte-identical across machines.
 6. **Anti-cheat**: an LLM is asked to write the laziest solution that special-cases the
    examples in `instruction.md`; it must **not** reach 1.0. Tests are analysed for
    held-out inputs (literals that never appear in the instruction). A leakage check looks
@@ -175,10 +181,10 @@ API.
 
 ## 7. Costs and speed
 
-For this submission: 35 generation-time LLM calls (ideation, 5 specs, 5 implementations,
-5 test modules, 4 repairs, 5 cheaters, 5 alignment reviews, 1 diversity judge) totalling
-≈ 417 k input / 37 k output tokens, **≈ $2.41 at Opus 5.5 list price, i.e. ≈ $0.48 per
-validated task** (token counts estimated, see §5). Wall time is dominated by Docker: the
+For this submission, generation made {calls} LLM calls (ideation, specs, implementations,
+test modules, repairs, cheaters, alignment reviews, hardening and diversity judges), see
+`validation/results.json` → `cost_totals` for exact token and dollar figures (token counts
+estimated, see §5). Wall time is dominated by Docker: the
 baseline (3 full suites) plus validation of five candidates — gold, clean, local nop/oracle,
 12 mutants, cheater — took **23 minutes** in a from-scratch replay on a fresh clone (22-core
 laptop, base image already pulled; building it adds ~2–3 minutes); the official Harbor runs
@@ -187,14 +193,16 @@ in `validation/scorecards/`.
 
 ## 8. Limitations and future work
 
-- **Difficulty target not met.** Calibration graded 30 blind attempts (Claude Sonnet and
-  Claude Haiku, 3 each per task) through real Harbor: every attempt scored 1.0. The tasks are
-  valid and fully specified, but easy for current frontier coding agents that can run the
-  repo's tests while working. The brief asks to regenerate such tasks as harder; we have not
-  done that yet. The calibrate stage already labels them `easy (always solved)`; the
-  natural next step is a "harden" loop that feeds this signal back into ideation (prefer
-  larger 150–200-line ideas, multi-module features, or interactions between two existing
-  subsystems), keeping every other gate unchanged.
+- **Difficulty target only partly met.** Calibration graded 30 blind attempts per task set
+  (Claude Sonnet and Claude Haiku, 3 each per task) through real Harbor. The first five
+  tasks were solved in every attempt, so the harden stage replaced each with a deeper
+  variant and calibration was repeated (another 30 attempts). After one round, the Duration
+  task is "hard but solvable" (3/6 solved; Sonnet 1/3, Haiku 2/3; failures were genuine
+  edge-case misses and one attempt that broke existing tests), while the other four are
+  still solved every time. They remain valid, well-specified tasks, but they are easy for
+  frontier agents that can run the repository's tests while working. Next steps: run more
+  hardening rounds automatically until a target solve band is reached, rank ideas by
+  predicted difficulty during ideation, and calibrate with weaker agents too.
 - The cache was authored in session mode (see §5); a live API rerun would produce
   different (but equally validated) tasks. The cache also contains a few superseded
   responses from development (e.g. repair prompts keyed before failure text was normalised);

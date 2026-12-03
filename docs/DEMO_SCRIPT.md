@@ -48,22 +48,23 @@ Point at the mutant table; highlight a partial reward like 0.55:
 
 > "Partial solutions earn partial credit, exactly as the reward rule says."
 
-> "When something fails, the error goes back to the model. Here the env-var task needed
-> two repairs: one test was not fail-to-pass, and mutation testing exposed dead code in
-> the reference itself."
+> "When something fails, the error goes back to the model. The env-var task needed two
+> repairs — one test was not fail-to-pass, and mutation testing exposed dead code in the
+> reference itself — and the hardened Duration task was repaired after the alignment
+> reviewer caught a test contradicting the spec."
 
 **1:55 – 2:25 · Anti-cheat and alignment** *(report)*
 
 > "A red-team model writes the laziest solution that hard-codes the examples in the issue.
-> It scores between 0.07 and 0.63 — never 1.0 — because most tests use held-out inputs. An
+> It scores between 0.0 and 0.53 — never 1.0 — because most tests use held-out inputs. An
 > LLM reviewer checks every hidden assertion against the spec, and a leakage check makes
 > sure the spec doesn't contain the solution."
 
 **2:25 – 3:00 · Real Harbor** *(terminal)*
 
 ```bash
-harbor run -p tasks/click-duration-param-type -a nop    -k 1 -o jobs --no-delete -y
-harbor run -p tasks/click-duration-param-type -a oracle -k 1 -o jobs --no-delete -y
+harbor run -p tasks/click-duration-type-with-iso-and-formatting -a nop    -k 1 -o jobs --no-delete -y
+harbor run -p tasks/click-duration-type-with-iso-and-formatting -a oracle -k 1 -o jobs --no-delete -y
 ```
 
 > "Grading is real Harbor 0.25: a separate, network-less verifier container that only sees
@@ -75,8 +76,10 @@ Show `validation/harbor_results.json` summary.
 **3:00 – 3:25 · Difficulty calibration** *(dashboard, agents table)*
 
 > "We then hand each instruction to real Claude coding agents — Sonnet and Haiku, three
-> blind attempts each — and grade their patches through Harbor. The solve rates tell us
-> how hard each task really is."
+> blind attempts each — and grade their patches through Harbor. Our first five tasks were
+> solved every time, so the harden stage asked for deeper variants and re-ran every gate.
+> Duration dropped to three of six solved; the other four are still easy — we report that
+> as it is."
 
 **3:25 – 3:40 · Close** *(dashboard tiles)*
 

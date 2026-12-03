@@ -8,11 +8,11 @@ Baseline: 2434 existing tests pass in all 3 baseline runs (flaky excluded: 0).
 
 | Task | Category | F2P | P2P | Harbor nop | Harbor oracle (3 runs) | Mutation kill | Partial-credit mutants | Cheater reward | Difficulty (solve rate) | Score |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `click-completion-skip-deprecated` | completion_testing | 14 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100%) | 2 | 0.0714 | easy (always solved) (1.0) | 8.3 |
-| `click-duration-param-type` | param_type | 47 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92%) | 10 | 0.5745 | easy (always solved) (1.0) | 8.4 |
-| `click-envvar-file-indirection` | env_defaults | 19 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100%) | 12 | 0.6316 | easy (always solved) (1.0) | 8.2 |
-| `click-option-conflicts-and-dependencies` | option_interactions | 18 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100%) | 7 | 0.6111 | easy (always solved) (1.0) | 8.0 |
-| `click-option-help-groups` | help_formatting | 13 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100%) | 4 | 0.3077 | easy (always solved) (1.0) | 8.2 |
+| `click-deprecated-choices-and-completion` | completion_testing | 27 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92%) | 7 | 0.1111 | easy (always solved) (1.0) | 8.3 |
+| `click-duration-type-with-iso-and-formatting` | param_type | 104 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100%) | 11 | 0.3654 | medium (0.5) | 9.2 |
+| `click-envvar-files-with-context-default` | env_defaults | 30 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92%) | 8 | 0.4333 | easy (always solved) (1.0) | 8.3 |
+| `click-help-sections-for-options-and-commands` | help_formatting | 12 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 12/12 (100%) | 3 | 0.0 | easy (always solved) (1.0) | 8.4 |
+| `click-option-constraints-with-required-when` | option_interactions | 30 | 2434 | 0.0 | 1.0, 1.0, 1.0 | 11/12 (92%) | 7 | 0.5333 | easy (always solved) (1.0) | 8.1 |
 
 All Harbor checks passed: **True**
 
@@ -21,8 +21,10 @@ All Harbor checks passed: **True**
 ```text
 ideas proposed                                                 ######################################## 30
 passed gates (novelty, scope, bug-fix, network, deprecated)    ########################                 18
-specified + implemented + tested                               #######                                  5
-passed validation (fail/pass, mutation, anti-cheat, alignment) #######                                  5
+specified + implemented + tested                               #############                            10
+passed validation (fail/pass, mutation, anti-cheat, alignment) #############                            10
+hardening variants of always-solved tasks                      #######                                  5
+hardened variants validated (replace originals)                #######                                  5
 passed diversity                                               #######                                  5
 final tasks                                                    #######                                  5
 ```
@@ -41,76 +43,39 @@ final tasks                                                    #######          
 | report-parameter-source | env_defaults | ideate | novelty: already exists upstream (get_parameter_source) |
 | isolated-filesystem-seed-files | completion_testing | ideate | deprecated: builds on deprecated API ['isolated_filesystem'] |
 | clirunner-terminal-width | completion_testing | ideate | novelty: already exists upstream (terminal_width) |
+| duration-param-type | param_type | harden | hardened: replaced by click-duration-type-with-iso-and-formatting |
+| option-help-groups | help_formatting | harden | hardened: replaced by click-help-sections-for-options-and-commands |
+| option-conflicts-and-dependencies | option_interactions | harden | hardened: replaced by click-option-constraints-with-required-when |
+| envvar-file-indirection | env_defaults | harden | hardened: replaced by click-envvar-files-with-context-default |
+| completion-skip-deprecated | completion_testing | harden | hardened: replaced by click-deprecated-choices-and-completion |
 
 Accepted by the gates but not needed (lower ranked backups): param_type-02, param_type-06, help_formatting-02, help_formatting-03, option_interactions-02, option_interactions-03, option_interactions-04, option_interactions-06, env_defaults-02, env_defaults-05, completion_testing-03, completion_testing-05, completion_testing-06
 
-## `click-completion-skip-deprecated` — Stop suggesting deprecated options and commands in shell completion
+## `click-deprecated-choices-and-completion` — Deprecated Choice values and deprecated items as a completion fallback
 
 - Category: **completion_testing** (Shell completion or CliRunner testing-utility behaviour)
-- Reference solution: 44 changed lines in src/click/core.py
-- Tests: 14 fail-to-pass, 2434 pass-to-pass
+- Reference solution: 133 changed lines in src/click/core.py, src/click/types.py
+- Tests: 27 fail-to-pass, 2434 pass-to-pass
 - Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 87.9s / oracle [75.7, 72.3, 72.7]s
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 107.6s / oracle [155.9, 83.0, 80.9]s
 
 | Mutant | Operator | Location | Change | Reward | Killed |
 |---|---|---|---|---|---|
-| M01 | bool_flip | `src/click/core.py:91` | and <-> or | 0.0 | yes |
-| M02 | drop_stmt | `src/click/core.py:2155` | statement removed | 0.0 | yes |
-| M03 | not_drop | `src/click/core.py:90` | drop `not` | 0.0 | yes |
-| M04 | off_by_one | `src/click/core.py:90` | 1 -> 2 | 0.0 | yes |
-| M05 | partial | `*` | hunk 1 of src/click/core.py omitted | 0.0 | yes |
-| M06 | return_none | `src/click/core.py:91` | return value replaced by None | 0.0 | yes |
-| M07 | drop_stmt | `src/click/core.py:1451` | statement removed | 0.0 | yes |
-| M08 | partial | `*` | hunk 5 of src/click/core.py omitted | 0.4286 | yes |
-| M09 | drop_stmt | `src/click/core.py:1485` | statement removed | 0.0 | yes |
-| M10 | partial | `*` | hunk 4 of src/click/core.py omitted | 0.3571 | yes |
-| M11 | drop_stmt | `src/click/core.py:1465` | statement removed | 0.0 | yes |
-| M12 | partial | `*` | hunk 3 of src/click/core.py omitted | 0.0 | yes |
+| M01 | bool_flip | `src/click/core.py:91` | and <-> or | 0.4815 | yes |
+| M02 | cmp_flip | `src/click/types.py:462` | In -> NotIn | 0.0 | yes |
+| M03 | const_flip | `src/click/core.py:2914` | True -> False | 0.8519 | yes |
+| M04 | drop_branch | `src/click/core.py:2898` | if-branch body removed | 0.963 | yes |
+| M05 | drop_stmt | `src/click/core.py:1480` | statement removed | 0.0 | yes |
+| M06 | negate_if | `src/click/core.py:2906` | if-condition negated | 0.8148 | yes |
+| M07 | not_drop | `src/click/core.py:90` | drop `not` | 0.4815 | yes |
+| M08 | off_by_one | `src/click/core.py:90` | 1 -> 2 | 0.0 | yes |
+| M09 | partial | `*` | hunk 6 of src/click/types.py omitted | 0.8889 | yes |
+| M10 | return_none | `src/click/core.py:91` | return value replaced by None | 0.0 | yes |
+| M11 | str_change | `src/click/core.py:2891` | string literal altered | 0.8519 | yes |
+| M12 | bool_flip | `src/click/core.py:2893` | and <-> or | 1.0 | **no** |
 
-- Anti-cheat: hard-coding "cheater" solution scored **0.0714** (1/14 feature tests) — blocked: True
-- Held-out tests (use inputs absent from instruction.md): 11/14 (0.786)
-- Leakage check clean: True; integrity: True
-- Spec–test alignment review: **pass**
-- Generation attempts: 3
-  - attempt 1: 2 problem(s) — with the reference solution these feature tests do not pass: ['tests/test_feature_completion_skip_deprecated.py::test_chained_siblings']; repaired ['tests']: The implementation is correct. test_chained_siblings assumed click offers a chained sibling that was already typed again; it does not (`ctx._protected_args` excludes it), so after `build` the non-deprecated siblings are 
-  - attempt 2: 1 problem(s) — these feature tests already pass on unmodified click (not fail-to-pass): ['tests/test_feature_completion_skip_deprecated.py::test_deprecated_option_offered_as_fallback']; repaired ['tests']: The implementation is correct. test_deprecated_option_offered_as_fallback only checked prefixes that match a deprecated option alone, which unmodified click also returns, so it was not fail-to-pass. It now first checks t
-  - attempt 3: passed (kill rate 1.0)
-
-| Agent | Attempts (rewards) | Solve rate |
-|---|---|---|
-| haiku — Claude Haiku (Claude Code subagent, model alias 'haiku') | 1.0, 1.0, 1.0 | 1.0 |
-| sonnet — Claude Sonnet (Claude Code subagent, model alias 'sonnet') | 1.0, 1.0, 1.0 | 1.0 |
-
-Scorecard: spec_clarity 9, realism 8, test_strength 10.0, diversity_distance 9.0, difficulty 5.0, cost 9.0 → overall **8.3**/10
-
-> Judge (clarity): The fallback rule is stated per candidate list with a before/after table; hidden-item and value-completion behaviour are explicitly unchanged.
-> Judge (realism): Small, behaviour-only change that improves UX of the existing deprecated feature with no new API; very plausible as a PR.
-
-## `click-duration-param-type` — Add a Duration parameter type that converts strings like 1h30m into timedelta
-
-- Category: **param_type** (New parameter type or validation rule)
-- Reference solution: 116 changed lines in src/click/__init__.py, src/click/types.py
-- Tests: 47 fail-to-pass, 2434 pass-to-pass
-- Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 87.9s / oracle [72.6, 82.2, 82.7]s
-
-| Mutant | Operator | Location | Change | Reward | Killed |
-|---|---|---|---|---|---|
-| M01 | arith_flip | `src/click/types.py:659` | Mult swapped | 0.5532 | yes |
-| M02 | bool_flip | `src/click/types.py:672` | and <-> or | 0.1702 | yes |
-| M03 | cmp_flip | `src/click/types.py:693` | IsNot -> Is | 0.5957 | yes |
-| M04 | const_flip | `src/click/types.py:656` | None -> 0 | 0.9362 | yes |
-| M05 | drop_branch | `src/click/types.py:694` | if-branch body removed | 0.9362 | yes |
-| M06 | drop_stmt | `src/click/types.py:660` | statement removed | 0.6809 | yes |
-| M07 | negate_if | `src/click/types.py:655` | if-condition negated | 0.6809 | yes |
-| M08 | not_drop | `src/click/types.py:672` | drop `not` | 0.9149 | yes |
-| M09 | off_by_one | `src/click/types.py:653` | 2 -> 3 | 0.5532 | yes |
-| M10 | partial | `*` | hunk 1 of src/click/__init__.py omitted | 0.0 | yes |
-| M11 | return_none | `src/click/types.py:705` | return value replaced by None | 1.0 | **no** |
-| M12 | str_change | `src/click/types.py:681` | string literal altered | 0.4468 | yes |
-
-- Anti-cheat: hard-coding "cheater" solution scored **0.5745** (27/47 feature tests) — blocked: True
-- Held-out tests (use inputs absent from instruction.md): 16/19 (0.842)
+- Anti-cheat: hard-coding "cheater" solution scored **0.1111** (3/27 feature tests) — blocked: True
+- Held-out tests (use inputs absent from instruction.md): 19/27 (0.704)
 - Leakage check clean: True; integrity: True
 - Spec–test alignment review: **pass**
 - Generation attempts: 1
@@ -121,118 +86,118 @@ Scorecard: spec_clarity 9, realism 8, test_strength 10.0, diversity_distance 9.0
 | haiku — Claude Haiku (Claude Code subagent, model alias 'haiku') | 1.0, 1.0, 1.0 | 1.0 |
 | sonnet — Claude Sonnet (Claude Code subagent, model alias 'sonnet') | 1.0, 1.0, 1.0 | 1.0 |
 
-Scorecard: spec_clarity 9, realism 8, test_strength 9.2, diversity_distance 9.5, difficulty 5.0, cost 9.5 → overall **8.4**/10
+Scorecard: spec_clarity 9, realism 8, test_strength 9.2, diversity_distance 8.5, difficulty 5.0, cost 10 → overall **8.3**/10
 
-> Judge (clarity): The grammar is spelled out rule by rule with valid/invalid examples, conversion of non-string values, inclusive bounds and verbatim messages.
-> Judge (realism): A Duration type mirrors the existing DateTime type and replaces common hand-rolled callbacks; scope and naming fit click.
+> Judge (clarity): Every listing that hides deprecated choices is enumerated, the warning format and sources are exact, and the fallback rule is defined per candidate list.
+> Judge (realism): Deprecating individual choice values is a realistic migration need and fits click's existing deprecation features; modest, backwards-compatible change.
 
-## `click-envvar-file-indirection` — Read option values from files named by *_FILE environment variables
+## `click-duration-type-with-iso-and-formatting` — Duration parameter type with ISO 8601 input, negative values and canonical formatting
 
-- Category: **env_defaults** (Context, environment-variable and default-value resolution)
-- Reference solution: 62 changed lines in src/click/core.py
-- Tests: 19 fail-to-pass, 2434 pass-to-pass
+- Category: **param_type** (New parameter type or validation rule)
+- Reference solution: 244 changed lines in src/click/__init__.py, src/click/core.py, src/click/types.py
+- Tests: 104 fail-to-pass, 2434 pass-to-pass
 - Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 87.8s / oracle [82.7, 80.2, 80.9]s
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 108.3s / oracle [82.3, 95.1, 93.2]s
 
 | Mutant | Operator | Location | Change | Reward | Killed |
 |---|---|---|---|---|---|
-| M01 | bool_flip | `src/click/core.py:3064` | and <-> or | 0.1579 | yes |
-| M02 | cmp_flip | `src/click/core.py:3604` | IsNot -> Is | 0.8947 | yes |
-| M03 | const_flip | `src/click/core.py:3639` | None -> 0 | 0.8421 | yes |
-| M04 | drop_branch | `src/click/core.py:3632` | if-branch body removed | 0.9474 | yes |
-| M05 | drop_stmt | `src/click/core.py:3614` | statement removed | 0.1579 | yes |
-| M06 | negate_if | `src/click/core.py:3601` | if-condition negated | 0.7895 | yes |
-| M07 | not_drop | `src/click/core.py:3616` | drop `not` | 0.1579 | yes |
-| M08 | off_by_one | `src/click/core.py:3632` | 2 -> 3 | 0.9474 | yes |
-| M09 | partial | `*` | hunk 5 of src/click/core.py omitted | 0.2105 | yes |
-| M10 | return_none | `src/click/core.py:3611` | return value replaced by None | 0.7895 | yes |
-| M11 | str_change | `src/click/core.py:3625` | string literal altered | 0.8947 | yes |
-| M12 | bool_flip | `src/click/core.py:3604` | and <-> or | 0.9474 | yes |
+| M01 | arith_flip | `src/click/types.py:689` | Add swapped | 0.8269 | yes |
+| M02 | bool_flip | `src/click/types.py:736` | and <-> or | 0.9519 | yes |
+| M03 | cmp_flip | `src/click/types.py:706` | LtE -> Gt | 0.8269 | yes |
+| M04 | const_flip | `src/click/types.py:702` | None -> 0 | 0.9327 | yes |
+| M05 | drop_branch | `src/click/types.py:681` | if-branch body removed | 0.8942 | yes |
+| M06 | drop_stmt | `src/click/types.py:793` | statement removed | 0.5577 | yes |
+| M07 | negate_if | `src/click/types.py:706` | if-condition negated | 0.8269 | yes |
+| M08 | not_drop | `src/click/types.py:773` | drop `not` | 0.9423 | yes |
+| M09 | off_by_one | `src/click/types.py:698` | 0 -> 1 | 0.7788 | yes |
+| M10 | partial | `*` | hunk 1 of src/click/types.py omitted | 0.0 | yes |
+| M11 | return_none | `src/click/types.py:823` | return value replaced by None | 0.6346 | yes |
+| M12 | str_change | `src/click/types.py:654` | string literal altered | 0.9904 | yes |
 
-- Anti-cheat: hard-coding "cheater" solution scored **0.6316** (12/19 feature tests) — blocked: True
-- Held-out tests (use inputs absent from instruction.md): 18/19 (0.947)
+- Anti-cheat: hard-coding "cheater" solution scored **0.3654** (38/104 feature tests) — blocked: True
+- Held-out tests (use inputs absent from instruction.md): 18/20 (0.9)
 - Leakage check clean: True; integrity: True
 - Spec–test alignment review: **pass**
 - Generation attempts: 3
-  - attempt 1: 1 problem(s) — these feature tests already pass on unmodified click (not fail-to-pass): ['tests/test_feature_envvar_file_indirection.py::test_without_suffix_file_variables_are_ignored']; repaired ['tests']: The implementation is correct. test_without_suffix_file_variables_are_ignored only checked that an option without envvar_file_suffix ignores CREDS_FILE, which is also true on unmodified click, so it was not fail-to-pass.
-  - attempt 2: 1 problem(s) — mutation kill rate 0.833 < 0.9; the tests do not detect these broken implementations (strengthen the tests, only with behaviour stated in the request):; repaired ['implementation']: The tests are right; the reference implementation had dead code. Files were opened in text mode with universal newlines, which already turns CRLF into LF, so the branch that strips a trailing CRLF could never run (both s
+  - attempt 1: passed (kill rate 1.0)
+  - attempt 2: 1 problem(s) — The spec-test alignment reviewer rejected the task. The feature request is authoritative and will not change; make the tests and/or the implementation match it exactly.; repaired ['implementation', 'tests']: The reviewer is right: the request says that with allow_negative=False ANY input with a leading "-" is rejected with the negative-duration error, even if the rest is malformed. The implementation only rejected negatives 
   - attempt 3: passed (kill rate 1.0)
 
 | Agent | Attempts (rewards) | Solve rate |
 |---|---|---|
-| haiku — Claude Haiku (Claude Code subagent, model alias 'haiku') | 1.0, 1.0, 1.0 | 1.0 |
-| sonnet — Claude Sonnet (Claude Code subagent, model alias 'sonnet') | 1.0, 1.0, 1.0 | 1.0 |
+| haiku — Claude Haiku (Claude Code subagent, model alias 'haiku') | 1.0, 1.0, 0.0 | 0.667 |
+| sonnet — Claude Sonnet (Claude Code subagent, model alias 'sonnet') | 0.9712, 0.9712, 1.0 | 0.333 |
 
-Scorecard: spec_clarity 9, realism 8, test_strength 10.0, diversity_distance 8.5, difficulty 5.0, cost 8.9 → overall **8.2**/10
+Scorecard: spec_clarity 9, realism 7, test_strength 10.0, diversity_distance 9.0, difficulty 10.0, cost 10 → overall **9.2**/10
 
-> Judge (clarity): Lookup order, precedence, trailing-newline handling, error text and the source reported are all specified; the only unstated edge is embedded CR characters, which no test checks.
-> Judge (realism): The *_FILE convention is widespread (official Docker images) and opt-in per option keeps it safe; maintainers might prefer a context-level setting, but the API fits click's envvar handling.
+> Judge (clarity): Two grammars, the sign rule, canonical formatting and the help integration are each specified with examples and verbatim messages; after the alignment repair no rule is left to interpretation.
+> Judge (realism): A Duration type with ISO input and a canonical formatter is useful and matches DateTime, but at ~240 changed lines (incl. docstrings) it is at the upper end for a single PR; maintainers might ask to split formatting/help from parsing.
 
-## `click-option-conflicts-and-dependencies` — Declare options that conflict with or depend on other options
+## `click-envvar-files-with-context-default` — *_FILE environment variables with a context-wide default, line-based multi-values and help listing
 
-- Category: **option_interactions** (Decorator / option behaviour and interactions between options)
-- Reference solution: 73 changed lines in src/click/core.py
-- Tests: 18 fail-to-pass, 2434 pass-to-pass
+- Category: **env_defaults** (Context, environment-variable and default-value resolution)
+- Reference solution: 114 changed lines in src/click/core.py
+- Tests: 30 fail-to-pass, 2434 pass-to-pass
 - Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 74.5s / oracle [78.6, 79.1, 80.3]s
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 111.3s / oracle [90.8, 84.3, 85.0]s
 
 | Mutant | Operator | Location | Change | Reward | Killed |
 |---|---|---|---|---|---|
-| M01 | bool_flip | `src/click/core.py:1433` | and <-> or | 0.6111 | yes |
-| M02 | cmp_flip | `src/click/core.py:1427` | NotIn -> In | 0.0556 | yes |
-| M03 | const_flip | `src/click/core.py:1433` | None -> 0 | 0.0 | yes |
-| M04 | drop_branch | `src/click/core.py:1448` | if-branch body removed | 0.6667 | yes |
-| M05 | drop_stmt | `src/click/core.py:3123` | statement removed | 0.0 | yes |
-| M06 | negate_if | `src/click/core.py:1437` | if-condition negated | 0.3333 | yes |
-| M07 | not_drop | `src/click/core.py:1447` | drop `not` | 0.6667 | yes |
-| M08 | partial | `*` | hunk 2 of src/click/core.py omitted | 0.0 | yes |
-| M09 | return_none | `src/click/core.py:1419` | return value replaced by None | 0.2778 | yes |
-| M10 | str_change | `src/click/core.py:1425` | string literal altered | 0.0 | yes |
-| M11 | cmp_flip | `src/click/core.py:1433` | Is -> IsNot | 0.2778 | yes |
-| M12 | drop_branch | `src/click/core.py:1423` | if-branch body removed | 0.0 | yes |
+| M01 | bool_flip | `src/click/core.py:3637` | and <-> or | 0.9667 | yes |
+| M02 | cmp_flip | `src/click/core.py:3076` | Eq -> NotEq | 0.3333 | yes |
+| M03 | const_flip | `src/click/core.py:3695` | None -> 0 | 0.0 | yes |
+| M04 | drop_branch | `src/click/core.py:3671` | if-branch body removed | 0.9667 | yes |
+| M05 | drop_stmt | `src/click/core.py:3729` | statement removed | 0.0 | yes |
+| M06 | negate_if | `src/click/core.py:3624` | if-condition negated | 0.2333 | yes |
+| M07 | not_drop | `src/click/core.py:3655` | drop `not` | 0.1667 | yes |
+| M08 | off_by_one | `src/click/core.py:3671` | 2 -> 3 | 0.9667 | yes |
+| M09 | partial | `*` | hunk 10 of src/click/core.py omitted | 0.0 | yes |
+| M10 | return_none | `src/click/core.py:3604` | return value replaced by None | 1.0 | **no** |
+| M11 | str_change | `src/click/core.py:3467` | string literal altered | 0.9667 | yes |
+| M12 | bool_flip | `src/click/core.py:519` | and <-> or | 0.7333 | yes |
 
-- Anti-cheat: hard-coding "cheater" solution scored **0.6111** (11/18 feature tests) — blocked: True
-- Held-out tests (use inputs absent from instruction.md): 13/17 (0.765)
+- Anti-cheat: hard-coding "cheater" solution scored **0.4333** (13/30 feature tests) — blocked: True
+- Held-out tests (use inputs absent from instruction.md): 29/30 (0.967)
 - Leakage check clean: True; integrity: True
 - Spec–test alignment review: **pass**
 - Generation attempts: 1
-  - attempt 1: passed (kill rate 1.0)
+  - attempt 1: passed (kill rate 0.917)
 
 | Agent | Attempts (rewards) | Solve rate |
 |---|---|---|
 | haiku — Claude Haiku (Claude Code subagent, model alias 'haiku') | 1.0, 1.0, 1.0 | 1.0 |
 | sonnet — Claude Sonnet (Claude Code subagent, model alias 'sonnet') | 1.0, 1.0, 1.0 | 1.0 |
 
-Scorecard: spec_clarity 9, realism 7, test_strength 10.0, diversity_distance 8.0, difficulty 5.0, cost 9.1 → overall **8.0**/10
+Scorecard: spec_clarity 9, realism 8, test_strength 9.2, diversity_distance 8.5, difficulty 5.0, cost 10 → overall **8.3**/10
 
-> Judge (clarity): Provided/not-provided is defined precisely via ParameterSource, check order and first-violation rule are explicit, and message formats reuse get_error_hint with examples.
-> Judge (realism): Option constraints are a long-standing request; maintainers have historically pointed users to callbacks or third-party packages, so acceptance would need discussion, but the design is minimal and declarative.
+> Judge (clarity): Precedence, inheritance, the three-state option setting, file splitting rules, help listing and errors are all spelled out.
+> Judge (realism): The *_FILE convention is widely used; a context-wide default mirrors auto_envvar_prefix and is a natural fit.
 
-## `click-option-help-groups` — Group options under custom headings in --help output
+## `click-help-sections-for-options-and-commands` — Custom help sections for options and subcommands with explicit section order
 
 - Category: **help_formatting** (Help and usage formatting output)
-- Reference solution: 33 changed lines in src/click/core.py
-- Tests: 13 fail-to-pass, 2434 pass-to-pass
+- Reference solution: 75 changed lines in src/click/core.py
+- Tests: 12 fail-to-pass, 2434 pass-to-pass
 - Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 74.1s / oracle [78.2, 68.5, 66.9]s
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 155.5s / oracle [84.3, 95.9, 95.4]s
 
 | Mutant | Operator | Location | Change | Reward | Killed |
 |---|---|---|---|---|---|
-| M01 | bool_flip | `src/click/core.py:1310` | and <-> or | 0.0 | yes |
-| M02 | cmp_flip | `src/click/core.py:1315` | Is -> IsNot | 0.0 | yes |
-| M03 | const_flip | `src/click/core.py:3029` | None -> 0 | 0.0 | yes |
-| M04 | drop_branch | `src/click/core.py:1316` | if-branch body removed | 0.0 | yes |
-| M05 | drop_stmt | `src/click/core.py:1326` | statement removed | 0.4615 | yes |
-| M06 | negate_if | `src/click/core.py:1315` | if-condition negated | 0.0 | yes |
-| M07 | partial | `*` | hunk 1 of src/click/core.py omitted | 0.1538 | yes |
-| M08 | str_change | `src/click/core.py:1313` | string literal altered | 0.1538 | yes |
-| M09 | cmp_flip | `src/click/core.py:1310` | Is -> IsNot | 0.0 | yes |
-| M10 | const_flip | `src/click/core.py:1315` | None -> 0 | 0.0 | yes |
-| M11 | drop_branch | `src/click/core.py:1311` | if-branch body removed | 0.0 | yes |
-| M12 | drop_stmt | `src/click/core.py:3084` | statement removed | 0.0769 | yes |
+| M01 | arith_flip | `src/click/core.py:2042` | Sub swapped | 0.0 | yes |
+| M02 | bool_flip | `src/click/core.py:1085` | and <-> or | 0.0 | yes |
+| M03 | cmp_flip | `src/click/core.py:1093` | NotIn -> In | 0.25 | yes |
+| M04 | const_flip | `src/click/core.py:2045` | None -> 0 | 0.0 | yes |
+| M05 | drop_branch | `src/click/core.py:1331` | if-branch body removed | 0.0 | yes |
+| M06 | drop_stmt | `src/click/core.py:1341` | statement removed | 0.8333 | yes |
+| M07 | negate_if | `src/click/core.py:1330` | if-condition negated | 0.0 | yes |
+| M08 | not_drop | `src/click/core.py:2038` | drop `not` | 0.0 | yes |
+| M09 | off_by_one | `src/click/core.py:2042` | 6 -> 7 | 0.0 | yes |
+| M10 | partial | `*` | hunk 1 of src/click/core.py omitted | 0.0 | yes |
+| M11 | return_none | `src/click/core.py:1093` | return value replaced by None | 0.0 | yes |
+| M12 | str_change | `src/click/core.py:1328` | string literal altered | 0.5833 | yes |
 
-- Anti-cheat: hard-coding "cheater" solution scored **0.3077** (4/13 feature tests) — blocked: True
-- Held-out tests (use inputs absent from instruction.md): 12/13 (0.923)
+- Anti-cheat: hard-coding "cheater" solution scored **0.0** (0/12 feature tests) — blocked: True
+- Held-out tests (use inputs absent from instruction.md): 12/12 (1.0)
 - Leakage check clean: True; integrity: True
 - Spec–test alignment review: **pass**
 - Generation attempts: 1
@@ -243,10 +208,62 @@ Scorecard: spec_clarity 9, realism 7, test_strength 10.0, diversity_distance 8.0
 | haiku — Claude Haiku (Claude Code subagent, model alias 'haiku') | 1.0, 1.0, 1.0 | 1.0 |
 | sonnet — Claude Sonnet (Claude Code subagent, model alias 'sonnet') | 1.0, 1.0, 1.0 | 1.0 |
 
-Scorecard: spec_clarity 9, realism 8, test_strength 10.0, diversity_distance 8.0, difficulty 5.0, cost 9.1 → overall **8.2**/10
+Scorecard: spec_clarity 9, realism 8, test_strength 10.0, diversity_distance 8.5, difficulty 5.0, cost 10 → overall **8.4**/10
 
-> Judge (clarity): Section order, heading format, hidden options, empty sections and the Commands section are all specified, with a byte-exact example.
-> Judge (realism): Grouped help is a common request and the change is small and backwards compatible; maintainers may ask for group ordering control later.
+> Judge (clarity): Section placement, ordering, per-section truncation and same-named sections are explicit, with a byte-exact example.
+> Judge (realism): Grouped help for options and commands is a common request and stays small and backwards compatible.
+
+## `click-option-constraints-with-required-when` — Option constraints: conflicts, dependencies and value-conditional requirements
+
+- Category: **option_interactions** (Decorator / option behaviour and interactions between options)
+- Reference solution: 95 changed lines in src/click/core.py
+- Tests: 30 fail-to-pass, 2434 pass-to-pass
+- Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 159.4s / oracle [94.6, 88.6, 89.2]s
+
+| Mutant | Operator | Location | Change | Reward | Killed |
+|---|---|---|---|---|---|
+| M01 | bool_flip | `src/click/core.py:3150` | and <-> or | 0.0 | yes |
+| M02 | cmp_flip | `src/click/core.py:1421` | In -> NotIn | 0.2333 | yes |
+| M03 | const_flip | `src/click/core.py:3089` | None -> 0 | 1.0 | **no** |
+| M04 | drop_branch | `src/click/core.py:1439` | if-branch body removed | 0.6 | yes |
+| M05 | drop_stmt | `src/click/core.py:1412` | statement removed | 0.0 | yes |
+| M06 | negate_if | `src/click/core.py:1453` | if-condition negated | 0.5667 | yes |
+| M07 | not_drop | `src/click/core.py:1424` | drop `not` | 0.0 | yes |
+| M08 | partial | `*` | hunk 1 of src/click/core.py omitted | 0.2333 | yes |
+| M09 | return_none | `src/click/core.py:1421` | return value replaced by None | 0.3667 | yes |
+| M10 | str_change | `src/click/core.py:1427` | string literal altered | 0.0 | yes |
+| M11 | bool_flip | `src/click/core.py:1435` | and <-> or | 0.9333 | yes |
+| M12 | cmp_flip | `src/click/core.py:1435` | Is -> IsNot | 0.3333 | yes |
+
+- Anti-cheat: hard-coding "cheater" solution scored **0.5333** (16/30 feature tests) — blocked: True
+- Held-out tests (use inputs absent from instruction.md): 22/28 (0.786)
+- Leakage check clean: True; integrity: True
+- Spec–test alignment review: **pass**
+- Generation attempts: 1
+  - attempt 1: passed (kill rate 0.917)
+
+| Agent | Attempts (rewards) | Solve rate |
+|---|---|---|
+| haiku — Claude Haiku (Claude Code subagent, model alias 'haiku') | 1.0, 1.0, 1.0 | 1.0 |
+| sonnet — Claude Sonnet (Claude Code subagent, model alias 'sonnet') | 1.0, 1.0, 1.0 | 1.0 |
+
+Scorecard: spec_clarity 9, realism 7, test_strength 9.2, diversity_distance 8.5, difficulty 5.0, cost 10 → overall **8.1**/10
+
+> Judge (clarity): The two notions of 'present' are defined precisely and contrasted with an example; check order and messages are exact.
+> Judge (realism): Declarative constraints are a long-standing request; required_when adds real value, though maintainers may debate the API surface of three new keyword arguments.
+
+## Hardening (difficulty feedback loop)
+
+Tasks that every calibration agent solved in every attempt were sent back to the model for a harder variant of the same feature; each variant passed the full set of gates again and replaced the original.
+
+| Category | Original task | Original solve rate | Replacement | Replacement solve rate | Difficulty |
+|---|---|---|---|---|---|
+| param_type | `click-duration-param-type` | 1.0 | `click-duration-type-with-iso-and-formatting` | 0.5 | medium |
+| help_formatting | `click-option-help-groups` | 1.0 | `click-help-sections-for-options-and-commands` | 1.0 | easy (always solved) |
+| option_interactions | `click-option-conflicts-and-dependencies` | 1.0 | `click-option-constraints-with-required-when` | 1.0 | easy (always solved) |
+| env_defaults | `click-envvar-file-indirection` | 1.0 | `click-envvar-files-with-context-default` | 1.0 | easy (always solved) |
+| completion_testing | `click-completion-skip-deprecated` | 1.0 | `click-deprecated-choices-and-completion` | 1.0 | easy (always solved) |
 
 ## Diversity check
 
@@ -254,31 +271,29 @@ Categories distinct: True; passed: **True** (thresholds {'tfidf_cosine': 0.5, 's
 
 | A | B | TF-IDF cosine | Symbol Jaccard | LLM similarity | Too similar |
 |---|---|---|---|---|---|
-| click-completion-skip-deprecated | click-duration-param-type | 0.006 | 0.0 | 0.05 | False |
-| click-completion-skip-deprecated | click-envvar-file-indirection | 0.013 | 0.0 | 0.05 | False |
-| click-completion-skip-deprecated | click-option-conflicts-and-dependencies | 0.014 | 0.143 | 0.1 | False |
-| click-completion-skip-deprecated | click-option-help-groups | 0.059 | 0.2 | 0.1 | False |
-| click-duration-param-type | click-envvar-file-indirection | 0.019 | 0.0 | 0.05 | False |
-| click-duration-param-type | click-option-conflicts-and-dependencies | 0.036 | 0.0 | 0.05 | False |
-| click-duration-param-type | click-option-help-groups | 0.008 | 0.0 | 0.05 | False |
-| click-envvar-file-indirection | click-option-conflicts-and-dependencies | 0.046 | 0.2 | 0.15 | False |
-| click-envvar-file-indirection | click-option-help-groups | 0.04 | 0.333 | 0.1 | False |
-| click-option-conflicts-and-dependencies | click-option-help-groups | 0.032 | 0.5 | 0.2 | False |
+| click-deprecated-choices-and-completion | click-duration-type-with-iso-and-formatting | 0.009 | 0.0 | 0.1 | False |
+| click-deprecated-choices-and-completion | click-envvar-files-with-context-default | 0.025 | 0.0 | 0.05 | False |
+| click-deprecated-choices-and-completion | click-help-sections-for-options-and-commands | 0.033 | 0.182 | 0.15 | False |
+| click-deprecated-choices-and-completion | click-option-constraints-with-required-when | 0.024 | 0.083 | 0.05 | False |
+| click-duration-type-with-iso-and-formatting | click-envvar-files-with-context-default | 0.022 | 0.062 | 0.05 | False |
+| click-duration-type-with-iso-and-formatting | click-help-sections-for-options-and-commands | 0.012 | 0.067 | 0.1 | False |
+| click-duration-type-with-iso-and-formatting | click-option-constraints-with-required-when | 0.019 | 0.067 | 0.05 | False |
+| click-envvar-files-with-context-default | click-help-sections-for-options-and-commands | 0.03 | 0.125 | 0.1 | False |
+| click-envvar-files-with-context-default | click-option-constraints-with-required-when | 0.031 | 0.125 | 0.15 | False |
+| click-help-sections-for-options-and-commands | click-option-constraints-with-required-when | 0.016 | 0.333 | 0.15 | False |
 
 ## Novelty evidence
 
-- `duration-param-type` term `Duration`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
-- `duration-param-type` term `timedelta`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
-- `option-help-groups` term `help_group`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
-- `option-conflicts-and-dependencies` term `conflicts_with`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
-- `option-conflicts-and-dependencies` term `depends_on`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
-- `envvar-file-indirection` term `envvar_file_suffix`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
-- `completion-skip-deprecated` term `complete_deprecated`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
+- `click-duration-type-with-iso-and-formatting` term `allow_negative`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
+- `click-help-sections-for-options-and-commands` term `help_sections_order`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
+- `click-option-constraints-with-required-when` term `required_when`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
+- `click-envvar-files-with-context-default` term `auto_envvar_file_suffix`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
+- `click-deprecated-choices-and-completion` term `deprecated_choices`: base source 0 hits, upstream main (08b803cf32ce) source 0 hits, upstream changelog 0 hits
 
 ## Cost and speed
 
-- LLM calls: 35; tokens in/out: 417,697/36,839; estimated cost $2.41; **$0.48 per validated task**
-- Generation wall time per stage (s): {'prepare': 49.9, 'analyse': 2.8, 'ideate': 4.6, 'select': 1337.3}
+- LLM calls: 12; tokens in/out: 45,404/6,761; estimated cost $0.32; **$0.06 per validated task**
+- Generation wall time per stage (s): {'prepare': 2.3, 'analyse': 4.3, 'ideate': 6.5, 'select': 0.0, 'harden': 1.2}
 - Token counts for session-authored responses are estimated (chars/4) and priced at claude-opus-5-5 list price.
 
 ## Failures seen during development
@@ -299,5 +314,9 @@ pipeline code and the outputs were regenerated; no generated task was edited by 
 | 9 | implement | Mutation testing of `click-envvar-file-indirection` left 2 survivors on the `\r\n`-stripping branch: text-mode `open()` already translates CRLF, so the branch was dead code in the reference solution. | Repair loop changed the reference to `open(..., newline="")`; the existing CRLF test now kills both mutants. |
 | 10 | anti-cheat/leakage | The leakage check flagged `click-duration-param-type` and `click-envvar-file-indirection` because the instruction contains `class Duration(ParamType[timedelta]):`, the `__init__` signature and `envvar_file_suffix: str \| None` — public API the spec is required to state. | Declaration-only lines (signatures, imports, annotated attributes) are reported separately as `api_surface_in_instruction`; only implementation-logic lines count as leakage. |
 | 11 | validate/memo | The from-scratch replay on a fresh clone (the judge path) stopped with a cache miss on a repair prompt. Cause: the Docker-result memo restored pass/fail outcomes but not `pytest.log`, so on a memo hit the repair prompt quoted a stale log left on disk by a later run. The fresh clone produced the correct prompt; the development cache held a prompt with the wrong log. | The memo now stores the log with the results and restores it on every hit; the stale cache entry was deleted and the repair re-answered from the correct prompt. A full fresh-clone replay is now part of the acceptance checks. |
+| 12 | session mode (operator) | While answering the hardened variants' implement/test-gen prompts, a broken shell mapping stored 10 empty responses in the cache. | Detected immediately from the mapping log; the 10 entries were deleted, the pipeline re-emitted identical prompts (same hashes) and they were answered again. `crucible answer` now refuses empty responses. |
+| 13 | validate/mutation | Two hardened variants failed the 90 % gate (10/12) only because of equivalent mutants: a partial mutant dropping a docstring-only hunk, and a string mutant that merely changed quote style (`", "` → `', '`). | The mutator now discards any mutant whose AST (docstrings removed) equals the solution's, including partial-hunk mutants (checked by reverse-applying the hunk). Remaining survivors are reported as-is. |
+| 14 | validate/alignment | A blind agent attempt on the hardened Duration task exposed a real spec inconsistency: the spec says *any* input with a leading `-` gets the negative-duration error, but the reference and tests treated `--1h` as "not a valid duration". Before, an alignment failure could only reject the variant. | Alignment failures now feed the repair loop (spec stays authoritative) while the attempt budget lasts. |
+| 15 | operator / Windows | Running a replay regeneration while calibration was grading agent attempts through Harbor: `emit_tasks` deleted a task directory that a Harbor trial was reading (Windows file lock), giving one null reward. The replay itself completed every validation step with no cache misses. | Task restored from git; that task's calibration re-run from scratch. Rule recorded in README: never regenerate `tasks/` while `harbor`/`calibrate` is running. |
 
 

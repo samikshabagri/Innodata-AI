@@ -56,8 +56,10 @@ def cmd_generate(cfg, llm, force: bool) -> None:
     ids = pipeline.emit_tasks(cfg, sel["chosen"])
     pipeline.save(cfg, "diversity.json", sel["diversity"])
     pipeline.save(cfg, "funnel.json", pipeline.funnel(cfg, ideas, sel))
-    pipeline.save(cfg, "novelty.json", {i["slug"]: i["novelty_evidence"] for i in ideas["ideas"]
-                                        if i["id"] in {c["id"] for c in sel["chosen"].values()}})
+    # Read evidence from the chosen candidates themselves: hardened variants get new ids
+    # that are not in ideas["ideas"], so filtering the idea list by id would drop them.
+    pipeline.save(cfg, "novelty.json", {c["task_id"]: c["idea"].get("novelty_evidence", {})
+                                        for c in sel["chosen"].values()})
     cands = {r["id"]: {k: v for k, v in r.items() if k not in ("patch", "tests", "instruction", "p2p")}
              for r in sel["results"].values()}
     pipeline.save(cfg, "candidates.json", cands)
