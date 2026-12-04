@@ -93,8 +93,21 @@ the same preflight check first and stop with a concrete fix if something is miss
 |---|---|---|
 | Linux / macOS | `./run.sh` | `SKIP_HARBOR=1 ./run.sh` |
 | Windows (PowerShell, no make/bash) | `powershell -ExecutionPolicy Bypass -File .\run.ps1` | `... .\run.ps1 -SkipHarbor` |
-| Any host with only Docker (no local Python) | `docker/run.sh` (Windows PowerShell: `.\dockerun.ps1`) | `docker/run.sh all` |
+| Any host with only Docker (no local Python) | `docker/run.sh` (Windows PowerShell: `.\docker\run.ps1`) | `docker/run.sh all` |
 | With make | `make verify` | `make all` |
+
+Example on Windows (PowerShell), from nothing to the dashboard:
+
+```powershell
+git clone https://github.com/samikshabagri/Innodata-AI.git crucible
+cd crucible
+powershell -ExecutionPolicy Bypass -File .\run.ps1   # ~55 min with Harbor; ends with "tasks/ reproduced byte-for-byte"
+start validation\dashboard.html                       # open the dashboard in the browser
+```
+
+On Linux/macOS open it with `xdg-open validation/dashboard.html` (Linux) or
+`open validation/dashboard.html` (macOS). The run also writes
+`validation/VALIDATION_REPORT.md` and `validation/results.json`.
 
 ```bash
 python -m crucible doctor   # preflight only: python, docker, harbor, cache, line endings, network
