@@ -1,4 +1,4 @@
-  1/1 Mean: 1.000 ---------------------------------------- 0:00:54 0:00:00
+  1/1 Mean: 1.000 ---------------------------------------- 0:01:05 0:00:00
 
 adhoc • oracle
 ┌────────┬────────────┬───────┐
@@ -14,7 +14,7 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 54s
+Total runtime: 1m 5s
 Results written to 
 C:\Users\lenovo\Desktop\innodata\jobs\click-deprecated-choices-and-completion\o
 racle-2\result.json

@@ -1,8 +1,8 @@
 {
-    "id": "d6d7a5dd-50a7-432c-8c46-39b57f301ef7",
-    "started_at": "2026-12-04T00:59:00.288002",
-    "updated_at": "2026-12-04T00:59:56.677036",
-    "finished_at": "2026-12-04T00:59:56.677036",
+    "id": "648a01c5-14f7-4541-8fe8-5e0dce7510cc",
+    "started_at": "2026-12-04T02:57:37.854830",
+    "updated_at": "2026-12-04T02:58:46.768820",
+    "finished_at": "2026-12-04T02:58:46.768820",
     "n_total_trials": 1,
     "stats": {
         "n_completed_trials": 1,
@@ -24,7 +24,7 @@
                 "reward_stats": {
                     "reward": {
                         "1.0": [
-                            "click-duration-type-with-iso-and__n2Hm4VZ"
+                            "click-duration-type-with-iso-and__5CNvTmQ"
                         ]
                     }
                 },

@@ -146,6 +146,9 @@ harbor lint tasks/*
 
 - `python -m crucible doctor` checks Python ≥ 3.12, Docker (Linux containers), Harbor and the
   replay cache, and prints a fix for anything missing.
+- `[FAIL] docker daemon running`: Docker Desktop is installed but not started. `run.ps1` now
+  starts it and waits up to 4 minutes; otherwise start Docker Desktop yourself, wait until it
+  says "Engine running", and re-run.
 - `EnvironmentStartTimeoutError` from `harbor run` means Docker did not start the container in
   time (seen once after the host had been idle for hours). It is a host problem, not a task
   problem: restart Docker Desktop and re-run the same command.

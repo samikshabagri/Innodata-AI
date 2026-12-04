@@ -1,4 +1,4 @@
-  1/1 Mean: 0.000 ---------------------------------------- 0:00:52 0:00:00
+  1/1 Mean: 0.000 ---------------------------------------- 0:01:09 0:00:00
 
 adhoc • nop
 ┌────────┬────────────┬───────┐
@@ -14,7 +14,7 @@ adhoc • nop
 └────────┴───────┘
 
 Job Info
-Total runtime: 53s
+Total runtime: 1m 9s
 Results written to 
 C:\Users\lenovo\Desktop\innodata\jobs\click-help-sections-for-options-and-comma
 nds\nop\result.json

@@ -57,7 +57,7 @@ Accepted by the gates but not needed (lower ranked backups): param_type-02, para
 - Reference solution: 133 changed lines in src/click/core.py, src/click/types.py
 - Tests: 27 fail-to-pass, 2434 pass-to-pass
 - Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 80.6s / oracle [65.9, 67.9, 67.5]s
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 75.2s / oracle [90.2, 93.7, 91.2]s
 
 | Mutant | Operator | Location | Change | Reward | Killed |
 |---|---|---|---|---|---|
@@ -97,7 +97,7 @@ Scorecard: spec_clarity 9, realism 8, test_strength 9.2, diversity_distance 8.5,
 - Reference solution: 244 changed lines in src/click/__init__.py, src/click/core.py, src/click/types.py
 - Tests: 104 fail-to-pass, 2434 pass-to-pass
 - Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 80.6s / oracle [65.5, 69.4, 69.6]s
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 75.5s / oracle [91.1, 95.8, 95.1]s
 
 | Mutant | Operator | Location | Change | Reward | Killed |
 |---|---|---|---|---|---|
@@ -139,7 +139,7 @@ Scorecard: spec_clarity 9, realism 7, test_strength 10.0, diversity_distance 9.0
 - Reference solution: 114 changed lines in src/click/core.py
 - Tests: 30 fail-to-pass, 2434 pass-to-pass
 - Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 81.8s / oracle [68.2, 70.4, 71.2]s
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 75.9s / oracle [92.5, 105.2, 104.9]s
 
 | Mutant | Operator | Location | Change | Reward | Killed |
 |---|---|---|---|---|---|
@@ -179,7 +179,7 @@ Scorecard: spec_clarity 9, realism 8, test_strength 9.2, diversity_distance 8.5,
 - Reference solution: 75 changed lines in src/click/core.py
 - Tests: 12 fail-to-pass, 2434 pass-to-pass
 - Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 66.6s / oracle [69.9, 82.1, 82.8]s
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 90.9s / oracle [104.4, 111.0, 111.0]s
 
 | Mutant | Operator | Location | Change | Reward | Killed |
 |---|---|---|---|---|---|
@@ -219,7 +219,7 @@ Scorecard: spec_clarity 9, realism 8, test_strength 10.0, diversity_distance 8.5
 - Reference solution: 95 changed lines in src/click/core.py
 - Tests: 30 fail-to-pass, 2434 pass-to-pass
 - Local grader (same `tests/test.sh`): nop=0.0, oracle=1.0
-- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 70.1s / oracle [81.5, 89.6, 89.2]s
+- Harbor: nop=0.0, oracle=[1.0, 1.0, 1.0], identical=True, runtime nop 90.6s / oracle [111.1, 112.1, 111.4]s
 
 | Mutant | Operator | Location | Change | Reward | Killed |
 |---|---|---|---|---|---|

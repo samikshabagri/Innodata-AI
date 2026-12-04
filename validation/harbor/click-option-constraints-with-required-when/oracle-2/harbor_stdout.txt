@@ -1,4 +1,4 @@
-  1/1 Mean: 1.000 ---------------------------------------- 0:01:04 0:00:00
+  1/1 Mean: 1.000 ---------------------------------------- 0:01:32 0:00:00
 
 adhoc • oracle
 ┌────────┬────────────┬───────┐
@@ -14,7 +14,7 @@ adhoc • oracle
 └────────┴───────┘
 
 Job Info
-Total runtime: 1m 4s
+Total runtime: 1m 32s
 Results written to 
 C:\Users\lenovo\Desktop\innodata\jobs\click-option-constraints-with-required-wh
 en\oracle-2\result.json

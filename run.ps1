@@ -38,6 +38,21 @@ if (-not (Test-Path $venvPy)) {
 & $venvPy -m pip install -q --disable-pip-version-check -r requirements.txt
 if ($LASTEXITCODE -ne 0) { throw 'pip install failed (check network / proxy)' }
 
+# Docker Desktop is often installed but not running: start it and wait for the engine.
+function Test-DockerEngine {
+    try { docker info --format '{{.ServerVersion}}' *> $null; return ($LASTEXITCODE -eq 0) } catch { return $false }
+}
+if (-not (Test-DockerEngine)) {
+    $dd = Join-Path $env:ProgramFiles 'Docker\Docker\Docker Desktop.exe'
+    if (Test-Path $dd) {
+        Write-Host 'Docker engine is not running; starting Docker Desktop (waiting up to 4 minutes)...'
+        Start-Process -FilePath $dd | Out-Null
+        $deadline = (Get-Date).AddMinutes(4)
+        while (-not (Test-DockerEngine) -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 5 }
+        if (Test-DockerEngine) { Write-Host 'Docker engine is up.' -ForegroundColor Green }
+    }
+}
+
 & $venvPy -m crucible doctor
 if ($LASTEXITCODE -ne 0) { throw 'Preflight failed: fix the FAIL lines above and re-run.' }
 

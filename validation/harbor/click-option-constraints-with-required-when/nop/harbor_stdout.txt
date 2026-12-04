@@ -1,4 +1,4 @@
-  1/1 Mean: 0.000 ---------------------------------------- 0:00:55 0:00:00
+  1/1 Mean: 0.000 ---------------------------------------- 0:01:10 0:00:00
 
 adhoc • nop
 ┌────────┬────────────┬───────┐
@@ -14,7 +14,7 @@ adhoc • nop
 └────────┴───────┘
 
 Job Info
-Total runtime: 55s
+Total runtime: 1m 10s
 Results written to 
 C:\Users\lenovo\Desktop\innodata\jobs\click-option-constraints-with-required-wh
 en\nop\result.json
