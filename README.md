@@ -208,8 +208,7 @@ about a dollar of model time, and anyone can regenerate the exact same bytes wit
 
 ## Team
 
-Team **Crucible** — members: _add names and roles here before submitting_.
-Built with Claude Code (Claude Opus 5.5) as the engineering assistant; all models and
+Team **Crucible** — members: Samiksha Bagri and Natik Juyal .All models and
 tools are declared in [docs/TECHNICAL.md](docs/TECHNICAL.md).
 
 ## License
