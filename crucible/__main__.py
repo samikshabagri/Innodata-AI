@@ -121,6 +121,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--force", action="store_true", help="rebuild image and baseline")
     ap.add_argument("--tasks", nargs="*", help="limit harbor/calibrate to these task ids")
     ap.add_argument("--repeats", type=int, default=3, help="oracle repetitions for the flakiness check")
+    ap.add_argument(
+        "--workers", type=int, default=None, help="harbor: parallel trials (default: fit to Docker CPUs/memory, max 8)"
+    )
     ap.add_argument("--pending-file", help="answer: path of the pending prompt file")
     ap.add_argument("--response-file", help="answer: file holding the model response")
     ap.add_argument("--ws", help="collect-attempts: root of blind agent workspaces")
@@ -149,7 +152,7 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "harbor":
             from .stages import harbor_run
 
-            harbor_run.main(cfg, args.tasks, args.repeats)
+            harbor_run.main(cfg, args.tasks, args.repeats, args.workers)
         elif args.command == "calibrate":
             from .stages import calibrate
 

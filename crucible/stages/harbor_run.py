@@ -100,7 +100,25 @@ def run_one(
     return res
 
 
-def main(cfg: Config, tasks: list[str] | None, repeats: int = 3) -> dict[str, Any]:
+TRIAL_CPUS = 2  # matches [environment] cpus / memory_mb in every task.toml
+TRIAL_MEM_BYTES = 4096 * 1024 * 1024
+MAX_WORKERS = 8
+
+
+def auto_workers() -> int:
+    """How many Harbor trials fit side by side in the Docker engine (2 CPUs + 4 GB each)."""
+    info = run(["docker", "info", "--format", "{{.NCPU}} {{.MemTotal}}"], check=False)
+    try:
+        ncpu, mem = (int(x) for x in info.stdout.split())
+    except ValueError:
+        return 3
+    if ncpu <= 0 or mem <= 0:  # engine not reachable / not reporting: keep the old default
+        return 3
+    # 3 was the long-standing fixed value and is known to work on small machines: never go below it.
+    return max(3, min(MAX_WORKERS, ncpu // TRIAL_CPUS, mem // TRIAL_MEM_BYTES))
+
+
+def main(cfg: Config, tasks: list[str] | None, repeats: int = 3, workers: int | None = None) -> dict[str, Any]:
     require_docker(STAGE)
     task_dirs = sorted(d for d in cfg.paths.tasks.iterdir() if (d / "task.toml").exists())
     if tasks:
@@ -112,7 +130,9 @@ def main(cfg: Config, tasks: list[str] | None, repeats: int = 3) -> dict[str, An
     plan = [(d, "nop", "nop") for d in task_dirs] + [
         (d, "oracle", f"oracle-{i}") for d in task_dirs for i in range(1, repeats + 1)
     ]
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    workers = min(len(plan), workers or auto_workers())
+    log.event(STAGE, f"running {len(plan)} Harbor trials, {workers} at a time")
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         runs = list(pool.map(lambda p: run_one(cfg, p[0], p[1], p[2], jobs_root), plan))
     summary: dict[str, Any] = {
         "harbor_version": run([harbor_bin(), "--version"], check=False).stdout.strip(),
